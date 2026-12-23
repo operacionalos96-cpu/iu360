@@ -15,7 +15,7 @@
 <meta property="og:description" content="Mais de 255 milhões de perfis de pessoas físicas e 70 milhões de empresas mapeadas na origem, com inteligência analítica para varejo, cobrança, crédito e risco.">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"IU360 Data Solutions","description":"Dados direto da fonte e inteligência analítica para marketing, vendas, expansão, cobrança e risco.","parentOrganization":{"@type":"Organization","name":"Grupo 360"},"sameAs":["https://www.instagram.com/iu360_br/"]}</script>
-<script>(function(){var d=document.documentElement;try{if(matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches){d.classList.add('cel');if(matchMedia('(prefers-color-scheme:dark)').matches){var t=document.querySelector('meta[name=theme-color]');if(t)t.content='#181818';}var s=localStorage.getItem('iu360-lens');if(s==='varejo'||s==='financeiro')d.setAttribute('data-lens',s);}}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;try{if(matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches){d.classList.add('cel');if(matchMedia('(prefers-color-scheme:dark)').matches){var t=document.querySelector('meta[name=theme-color]');if(t)t.content='#181818';}}}catch(e){}})();</script>
 <link rel="preload" href="vendor/fonts/gantari-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/lenis.min.js" as="script">
 <style>@font-face{font-family:'Gantari';font-style:normal;font-weight:300 700;font-display:swap;src:url(vendor/fonts/gantari-latin-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -1838,6 +1838,224 @@ html.cel .m-door strong{color:#F4F4F4}
 .m-marq .cli.sf{padding:0 14px;background:none}.m-marq .cli.sf .lgx{filter:brightness(0) invert(1);opacity:.92}
 .m-marq .cli .lgp{display:block;height:54px;width:auto;border-radius:16px}
 </style>
+<style id="conversao">
+/* Primeira tela: oferta à esquerda, formulário à direita, números embaixo */
+#s-hero{max-width:1320px}
+#inicio .hero-ndl{display:none}
+#inicio .split .wi{transition:transform .7s var(--ease-x);transition-delay:calc(var(--wi,0)*22ms)}
+.reveal #inicio .a{transition-duration:.55s!important;transition-delay:calc(var(--d,0)*45ms)!important}
+.hx{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4.5vw,76px);align-items:center;width:100%}
+.hx-l{display:grid;gap:clamp(12px,2.2vh,22px);justify-items:start;text-align:left}
+#s-hero h1{font-size:clamp(32px,min(4vw,6.6vh),64px);max-width:15ch;text-wrap:balance}
+#s-hero .lead{max-width:48ch;margin:0}
+#s-hero .stats{margin-top:clamp(10px,2.4vh,26px)}
+.top>.btn{display:inline-flex!important;margin-left:auto;transition:opacity .4s,transform .6s var(--ease-x),box-shadow .6s var(--ease-x)}
+body.at-start .top>.btn{opacity:0;pointer-events:none}
+.cls{display:grid;gap:clamp(16px,2.6vh,28px);justify-items:center;text-align:center;max-width:760px;margin-inline:auto}
+.cls .steps{text-align:left}
+@media(max-width:980px){.hx{grid-template-columns:minmax(0,1fr);justify-items:center}.hx-l{justify-items:center;text-align:center}#s-hero .lead{margin-inline:auto}.hx-r{width:100%;max-width:560px}}
+/* Celular: formulário logo abaixo do título e do apoio */
+.m-hero{min-height:0;padding-bottom:40px}
+.m-hform{width:100%;max-width:480px;margin-top:8px;text-align:left}
+#cel .m-hero .stats{width:100%;margin-top:14px}
+.m-row{grid-template-columns:minmax(0,1fr);gap:6px}
+.m-row .btn-p{order:-1}
+#cel form .m-back{width:100%;min-height:44px;background:none;box-shadow:none;font-size:14.5px}
+</style>
+<style id="secoes-abertas">
+/* Desktop · Desafios: os 5 lado a lado */
+.ch-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.2vw,20px);overflow:visible;scroll-snap-type:none;cursor:auto;user-select:auto;-webkit-user-select:auto;padding:0!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+.ch,.ch:not(.cur){flex:none;min-height:0;opacity:1;transform:none;filter:none;cursor:auto;gap:16px;padding:10px 10px 22px;border-radius:24px;grid-template-rows:auto 1fr}
+.ch:not(.cur):hover{opacity:1;filter:none}
+.ch:hover,.ch:not(.cur):hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 1.5px rgba(242,147,0,.55),0 30px 60px -36px rgba(63,63,63,.42)}
+.ch-art{min-height:0;aspect-ratio:3/2;padding:12px 8px 8px;border-radius:16px}
+.ch-body{padding:0 10px;align-content:start;gap:8px}
+.ch h3{font-size:clamp(17px,1.35vw,20px)}
+.ch p{font-size:14px;line-height:1.5}
+@media(max-width:1180px){.ch-track{grid-template-columns:repeat(6,minmax(0,1fr))}.ch,.ch:not(.cur){grid-column:span 2}.ch:nth-child(4){grid-column:2/span 2}}
+/* Desktop · Quatro motivos: grade 2 x 2 */
+.mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;height:auto;container-type:normal}
+.mv-p,.mv-p.on{flex:none;display:block;box-shadow:inset 0 0 0 1px rgba(244,244,244,.12)!important}
+.mv-b{position:relative;inset:auto;opacity:1;visibility:visible;height:100%}
+.mv-in{width:auto;height:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;gap:clamp(14px,1.6vw,26px);padding:clamp(18px,1.8vw,28px)}
+.mv-copy{align-content:start;gap:14px}
+.mv-big{display:block;font-size:clamp(38px,3.4vw,54px)}
+.mv-copy h3{display:block;font-size:clamp(20px,1.7vw,26px);margin-bottom:8px}
+.mv-copy p{font-size:14.5px}
+.mv-facts{margin-top:14px;padding-top:12px;gap:8px 24px}
+.mv-facts dt{font-size:clamp(20px,1.7vw,26px)}
+.mv-vis{min-height:210px;height:auto}
+@media(max-width:1100px){.mv{height:auto}.mv-in{grid-template-columns:1fr}}
+/* Desktop · Ecossistema: lista das empresas */
+.ec-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.8vh,30px) clamp(20px,2.6vw,40px)}
+.ec-it{position:relative;display:grid;gap:5px;align-content:start;padding-left:18px}
+.ec-it::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:2px;border-radius:2px;background:var(--line-2);transition:background .5s}
+.ec-it.on::before{background:var(--orange)}
+.ec-ct{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.ec-it h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.ec-it p{font-size:14px;line-height:1.5;color:var(--ink-2);max-width:34ch}
+@media(max-width:860px){.ec-list{grid-template-columns:1fr}}
+/* Desktop · Dúvidas: perguntas e respostas à vista */
+.fqo{display:grid;gap:clamp(22px,3.6vh,40px);width:100%}
+.fqo-hd{display:grid;gap:12px}
+.fqo-l{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,72px)}
+.fqo-i{display:grid;gap:8px;align-content:start;padding:clamp(16px,2.4vh,24px) 0;border-top:1px solid var(--line-2)}
+.fqo-i dt{display:grid;grid-template-columns:30px minmax(0,1fr);font-size:clamp(16px,1.25vw,18.5px);font-weight:600;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
+.fqo-i dt span{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--orange);padding-top:.3em}
+.fqo-i dd{margin:0 0 0 30px;font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:60ch}
+.fqo-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-top:clamp(14px,2vh,22px);border-top:1px solid var(--line-2);font-size:14.5px;color:var(--ink-2)}
+.fqo-cta b{display:block;font-weight:600;color:var(--ink)}
+@media(max-width:860px){.fqo-l{grid-template-columns:1fr}}
+/* Desktop · Dimensões: as 4 juntas, esfera à direita */
+.dx{display:grid;gap:clamp(22px,4vh,44px);align-content:center;flex:1;min-height:0;width:min(56%,640px)}
+.dx-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.4vh,36px) clamp(22px,3vw,48px)}
+.dx-i{position:relative;display:grid;gap:8px;align-content:start;padding-top:14px;border-top:1px solid var(--line-2)}
+.dx-i::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease-x)}
+.dx-i.on::before{transform:scaleX(1)}
+.dx-i .mono{color:var(--orange)}
+.dx-i h3{font-size:clamp(20px,1.9vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+.dx-i h3 em{font-style:normal;color:var(--orange)}
+.dx-i p{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.dx-f{display:grid;gap:2px;margin-top:4px}
+.dx-f strong{font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.dx-f span{font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+@media(max-width:860px){.dx{width:100%;padding-top:30vh}}
+/* Celular · Desafios em lista */
+.m-car{display:grid;gap:10px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+.m-ch{flex:none;grid-template-rows:none;grid-template-columns:34% minmax(0,1fr)}
+.m-ch .m-art{aspect-ratio:auto;height:100%;min-height:112px;border-bottom:0;border-right:1px solid var(--line)}
+.m-ch-b{padding:14px 16px 16px;gap:6px}
+#cel .m-ch-b h3{font-size:15.5px;line-height:1.25}
+.m-ch-b p{font-size:14px;line-height:1.45}
+@media(min-width:620px){html.cel .m-ch{flex-basis:auto}}
+/* Celular · Diferença com os dois lados */
+.m-field-s{min-height:0}
+.m-field-s.n{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.m-field-s.n .ic{width:15px;height:15px;margin-top:3px;stroke-width:2.2;color:var(--orange)}
+.m-vs-k{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 6px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.m-vs-k span{display:inline-flex;align-items:center;gap:7px}
+.m-vs-k .ic,.m-vs .v .ic{width:14px;height:14px;stroke-width:2.2;flex:none}
+.m-vs-k .n .ic,.m-vs .v.n .ic{color:var(--orange)}
+.m-vs li{grid-template-columns:minmax(0,1fr);gap:6px}
+.m-vs .v{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px}
+.m-vs .v .ic{margin-top:3px}
+.m-vs .v.t{color:var(--ink-3)}
+/* Celular · Soluções em lista */
+.m-mods{list-style:none;padding:0;display:grid;gap:10px}
+.m-mods li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:5px 14px;padding:16px;align-content:start}
+.m-mods .m-ic{grid-row:1/4;width:40px;height:40px;border-radius:14px}
+#cel .m-mods h3{font-size:15.5px;line-height:1.25;letter-spacing:-.02em}
+.m-mods p{font-size:14px;line-height:1.45;color:var(--ink-2)}
+.m-mods .m-kpi{grid-column:2;justify-self:start;margin:4px 0 0}
+/* Celular · Cases */
+.m-how-k{padding:13px 2px 2px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+/* Celular · Grupo 360 */
+.m-orbit{pointer-events:none}
+.m-ecl{list-style:none;padding:4px 18px;display:grid}
+.m-ecl li{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.m-ecl li:first-child{border-top:0}
+.m-ecl .m-ec-cat{font-size:11px}
+#cel .m-ecl .m-ec-name{font-size:17px!important;font-weight:600;letter-spacing:-.02em}
+.m-ecl .m-ec-desc{font-size:14px;line-height:1.45}
+/* Celular · Dúvidas */
+.m-qas{display:grid}
+.m-qa{display:grid;gap:6px;padding:16px 2px;border-top:1px solid var(--line)}
+.m-qa:first-child{border-top:0;padding-top:0}
+#cel .m-qa h3{font-size:15.5px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
+.m-qa p{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+</style>
+<style id="celular-claro">
+#cel .m-sec{padding-top:72px;gap:26px}
+#cel .m-hero{padding-top:calc(86px + env(safe-area-inset-top));gap:14px}
+#cel .m-dark{margin-top:72px;padding:46px 18px 38px}
+#cel .m-faq-box{margin-top:72px;padding:44px 20px 14px}
+#cel .m-hd{gap:14px}
+#cel .m-dark .m-hd,#cel .m-faq-box .m-hd{padding-inline:0}
+#cel .m-hd .m-kick{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:14px;border-bottom:1px solid var(--line-2);font-size:11.5px;letter-spacing:.14em;color:var(--ink-2)}
+#cel .m-hd .m-kick::before{content:attr(data-n);width:auto;height:auto;border-radius:0;background:none;box-shadow:none;color:var(--orange)}
+#cel h2{font-size:clamp(29px,8.2vw,36px);line-height:1.12}
+#cel .m-lead{font-size:17px;line-height:1.55}
+#cel .m-hero .m-lead{font-size:16.5px;max-width:36ch}
+#cel .m-form-in .m-lead{font-size:15.5px;line-height:1.5}
+/* Desafios: número, título, texto e a ilustração como apoio */
+#cel .m-car{gap:0}
+#cel .m-ch{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 0 32px;border-top:1px solid var(--line-2);background:none;box-shadow:none;border-radius:0;overflow:visible}
+#cel .m-ch:first-child{border-top:0;padding-top:0}
+#cel .m-ch:last-child{padding-bottom:0}
+#cel .m-ch .m-ch-b{order:1;padding:0;gap:10px}
+#cel .m-ch .m-art{order:2;aspect-ratio:240/150;height:auto;min-height:0;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+#cel .m-ch-b span{font-size:46px;font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--orange)}
+#cel .m-ch-b h3{font-size:22px;line-height:1.18;letter-spacing:-.025em;font-weight:600}
+#cel .m-ch-b p{font-size:16.5px;line-height:1.55}
+/* Diferença */
+#cel .m-field{padding:22px 18px 20px;gap:16px}
+#cel .m-field-s{font-size:16px;line-height:1.5}
+#cel .m-vs{padding:0}
+#cel .m-vs-k{padding:0;font-size:13.5px}
+#cel .m-vs li{padding:18px 0;gap:8px}
+#cel .m-vs .k{font-size:11.5px;letter-spacing:.12em}
+#cel .m-vs .v{font-size:16.5px;line-height:1.45}
+#cel .m-vs .v.n{font-weight:500}
+#cel .m-vs .v.t{font-size:15.5px}
+#cel .m-vs .v .ic{margin-top:5px}
+/* Dimensões */
+#cel .m-dims{gap:0}
+#cel .m-dims li{gap:10px;padding:28px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--line-2)}
+#cel .m-dims li:first-child{border-top:0;padding-top:0}
+#cel .m-dims li:last-child{padding-bottom:0}
+#cel .m-dims .n{font-size:11.5px}
+#cel .m-dims h3{font-size:23px;font-weight:600;line-height:1.15}
+#cel .m-dims p{font-size:16.5px;line-height:1.55}
+#cel .m-dims .m-dim-f{margin-top:8px;padding-top:0;border-top:0;gap:4px}
+#cel .m-dims .m-dim-f b{font-size:32px;font-weight:400;letter-spacing:-.04em;line-height:1.05}
+#cel .m-dims .m-dim-f span{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+/* Soluções e Quatro motivos: linhas com ícone, sem caixa */
+#cel .m-mods,#cel .m-four{grid-template-columns:minmax(0,1fr);gap:0}
+#cel .m-mods li,#cel .m-four li,#cel .m-four li:nth-child(1){grid-template-columns:44px minmax(0,1fr);gap:6px 16px;min-height:0;padding:22px 0;background:none;color:inherit;box-shadow:none;border-radius:0;border-top:1px solid var(--line-2)}
+#cel .m-mods li:first-child,#cel .m-four li:first-child{border-top:0;padding-top:0}
+#cel .m-mods .m-ic,#cel .m-four .m-ic{grid-row:1/4;width:44px;height:44px;border-radius:14px;margin:0}
+#cel .m-four .n{display:none}
+#cel .m-mods h3,#cel .m-four h3{font-size:18.5px;line-height:1.25;font-weight:600;align-self:center}
+#cel .m-mods p,#cel .m-four p,#cel .m-four li:nth-child(1) p{grid-column:2;font-size:16px;line-height:1.5;color:var(--ink-2)}
+#cel .m-mods .m-kpi{font-size:13.5px;margin-top:6px}
+#cel .m-note{font-size:16px;line-height:1.5;text-align:left;padding:0}
+/* Cases */
+#cel .m-case{gap:16px;padding:24px 20px}
+#cel .m-cap{font-size:16px}
+#cel .m-res{font-size:16px;line-height:1.4;padding:15px 16px}
+#cel .m-how-k{font-size:12px;letter-spacing:.12em;padding-top:16px}
+#cel .m-how ol{gap:12px}
+#cel .m-how li{font-size:16px;line-height:1.35}
+#cel .m-auth{font-size:16.5px;line-height:1.55;text-align:left;padding:8px 0 0}
+/* Grupo 360 */
+#cel .m-ecl{padding:0;background:none;box-shadow:none;border-radius:0}
+#cel .m-ecl li{gap:6px;padding:20px 0;border-top:1px solid var(--line-2)}
+#cel .m-ecl li:first-child{border-top:0}
+#cel .m-ecl .m-ec-cat{font-size:11.5px}
+#cel .m-ecl .m-ec-name{font-size:20px!important}
+#cel .m-ecl .m-ec-desc{font-size:16px;line-height:1.5}
+/* Governança, Dúvidas e fechamento */
+#cel .m-seal{padding:24px 20px 20px;gap:18px}
+#cel .m-seal-l li{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0}
+#cel .m-seal-l b{font-size:19px}
+#cel .m-seal-l span{font-size:16px;line-height:1.45}
+#cel .m-qa{gap:8px;padding:20px 0}
+#cel .m-qa:first-child{padding-top:0}
+#cel .m-qa h3{font-size:18px;line-height:1.3}
+#cel .m-qa p{font-size:16px;line-height:1.55}
+#cel .m-end .steps li{font-size:16px;line-height:1.45}
+</style>
+<style id="ajustes-finos">
+#cel .m-hero .stats span{font-size:14px;line-height:1.35;color:var(--ink-2)}
+#cel form label{font-size:14px}
+#cel .m-sec:not(.m-hero):not(.m-faq-box){content-visibility:auto;contain-intrinsic-size:auto 1300px}
+.ch p{font-size:15px}
+.mv-copy p{font-size:15.5px}
+.ec-it p{font-size:15.5px}
+.fqo-i dd{font-size:15.5px}
+.dx-i p{font-size:15.5px}
+.dx-f span{font-size:13.5px}
+</style>
 </head>
 <body>
 
@@ -1885,73 +2103,51 @@ html.cel .m-door strong{color:#F4F4F4}
 </defs></svg>
 
 <div id="cel" class="cel-box">
-  <div class="m-gate" id="mGate" role="dialog" aria-modal="true" aria-labelledby="mGateT">
-    <div class="m-gate-top">
-      <span class="logo m-logo" aria-label="IU360"><svg class="lg" viewBox="0 0 46 26" role="img" aria-label="IU360"><use href="#lg-iu360"/></svg></span>
-      <button type="button" class="m-gate-talk" data-m-gate="falar">Falar com um especialista <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    </div>
-    <div class="m-gate-in">
-      <h2 id="mGateT" tabindex="-1">Qual é a sua <em>operação?</em></h2>
-      <p class="m-gate-lead">Escolha o seu mercado e a página mostra os desafios, as soluções e os resultados que fazem sentido para a sua operação.</p>
-      <div class="m-gate-doors">
-        <button type="button" class="m-door" data-m-gate="varejo"><span class="m-door-k"><i></i>Varejo</span><strong>Varejo, Franquias &amp; Agências</strong><small>Crescimento, expansão e aquisição</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <button type="button" class="m-door" data-m-gate="financeiro"><span class="m-door-k"><i></i>Financeiro</span><strong>Cobrança, Bancos &amp; Financeiras</strong><small>Operação, crédito e risco</small><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      </div>
-      <p class="m-gate-note">Dá para trocar de segmento quando quiser, no topo da página, ou <button type="button" data-m-gate="tudo">ver a página completa</button>.</p>
-    </div>
-  </div>
-
   <header class="m-top">
     <a href="#m-inicio" data-m-go="m-inicio" class="logo m-logo m-pill" aria-label="IU360 — início"><svg class="lg" viewBox="0 0 46 26" role="img" aria-label="IU360"><use href="#lg-iu360"/></svg></a>
-    <div class="seg m-seg" role="group" aria-label="Visão do conteúdo">
-      <button type="button" data-m-lens="varejo" aria-pressed="true">Varejo</button>
-      <button type="button" data-m-lens="financeiro" aria-pressed="false">Financeiro</button>
-    </div>
   </header>
 
   <section class="m-sec m-hero" id="m-inicio">
-    <p class="m-eb m-r" style="--i:0">Dados direto da fonte</p>
-    <h1 class="m-r" style="--i:1" data-only="varejo">Dados confiáveis para vender a quem tem <em>perfil de comprar</em></h1>
-    <h1 class="m-r" style="--i:1" data-only="financeiro">Dados confiáveis para <em>cobrar de quem pode pagar</em></h1>
-    <p class="m-lead m-r" style="--i:2" data-only="varejo">Há mais de 12 anos, a IU360 mostra quem são os seus clientes mais rentáveis e onde estão os próximos.</p>
-    <p class="m-lead m-r" style="--i:2" data-only="financeiro">Com atualização cadastral direto da fonte e scores de cobrança, a sua operação evita contatos inválidos e reduz custos.</p>
-    <div class="m-scene m-r" style="--i:3" role="group" aria-labelledby="mSceneK">
-      <span class="m-scene-face" aria-hidden="true"></span>
-      <svg class="m-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="t4" cx="100" cy="100" r="80" pathLength="360"/><circle class="t1" cx="100" cy="100" r="97" pathLength="360"/><circle class="t2" cx="100" cy="100" r="95.500" pathLength="360"/><circle class="t3" cx="100" cy="100" r="94.500" pathLength="360"/></svg>
-      <span class="m-sweep" aria-hidden="true"><i></i></span>
-      <p class="m-scene-k" id="mSceneK">Qual é a sua operação?</p>
-      <button type="button" class="m-pick m-pick-v" data-m-lens="varejo" aria-pressed="true"><strong>Varejo</strong><small>Franquias e agências</small></button>
-      <button type="button" class="m-pick m-pick-f" data-m-lens="financeiro" aria-pressed="false"><strong>Financeiro</strong><small>Cobrança e bancos</small></button>
-      <span class="m-needle" aria-hidden="true"><svg viewBox="0 0 60 220" preserveAspectRatio="xMidYMid meet"><use href="#ndl"/></svg></span>
-      <div class="m-read">
-        <div class="m-read-s">
-          <p class="m-stat on"><strong><i class="mais" aria-label="mais de">+</i><b>255</b>M</strong><span>perfis de pessoas físicas mapeadas</span></p>
-          <p class="m-stat"><strong><i class="mais" aria-label="mais de">+</i><b>70</b>M</strong><span>empresas mapeadas</span></p>
-          <p class="m-stat"><strong><i class="mais" aria-label="mais de">+</i><b>12</b> anos</strong><span>de marketing direcionado por dados</span></p>
-          <p class="m-stat"><strong><b>90</b>%</strong><span>dos e-commerces usam nossos dados</span></p>
-        </div>
-        <span class="m-read-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
-      </div>
+    <p class="m-eb" data-only="varejo">Para varejo, franquias e agências</p>
+    <p class="m-eb" data-only="financeiro">Para cobrança, bancos e financeiras</p>
+    <h1 data-only="varejo">Faça o <em>diagnóstico gratuito</em> da sua base de dados</h1>
+    <h1 data-only="financeiro">Faça um <em>teste gratuito</em> em 1% da sua base</h1>
+    <p class="m-lead" data-only="varejo">Há mais de 12 anos, a IU360 mostra quem são os seus clientes mais rentáveis e onde estão os próximos.</p>
+    <p class="m-lead" data-only="financeiro">Rodamos atualização cadastral e scores de cobrança em 1% da sua base, sem custo, para você medir o ganho de contato antes de contratar.</p>
+    <div class="m-form-in m-hform" id="mFormHome">
+        <form id="mLead" novalidate>
+          <p class="m-lead">Um especialista chama você no WhatsApp para <span data-only="varejo">agendar a conversa.</span><span data-only="financeiro">combinar o teste.</span></p>
+          <div class="m-prog" aria-hidden="true"><i class="on"></i><i></i><span>Etapa <b>1</b> de 2</span></div>
+          <fieldset class="m-fs on" data-step="1">
+            <div class="f"><label for="m-nome">Nome completo</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></div>
+            <div class="f"><label for="m-email">E-mail corporativo</label><input id="m-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@empresa.com.br" required></div>
+            <div class="f"><label for="m-fone">WhatsApp direto</label><input id="m-fone" name="fone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required></div>
+            <button type="button" class="btn btn-p" id="mNext">Continuar <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </fieldset>
+          <fieldset class="m-fs" data-step="2">
+            <div class="f"><label for="m-cargo">Cargo / Função</label><select id="m-cargo" name="cargo" required><option value="">Selecione</option><option>C-Level / Sócio</option><option>Diretoria</option><option>Gerência</option><option>Coordenação / Especialista</option><option>Outro</option></select></div>
+            <div class="f"><label for="m-segmento">Segmento principal</label><select id="m-segmento" name="segmento" required><option value="">Selecione</option><option value="varejo">Varejo, Franquias &amp; Agências</option><option value="financeiro">Cobrança, Bancos &amp; Financeiras</option><option value="outro">Outro segmento</option></select></div>
+            <fieldset><legend>Faturamento anual</legend><div class="radios">
+              <label><input type="radio" name="fat" value="1-5" required><span>R$1M a R$5M</span></label>
+              <label><input type="radio" name="fat" value="5-10"><span>R$5M a R$10M</span></label>
+              <label><input type="radio" name="fat" value="10-50+"><span>R$10M a R$50M +</span></label></div></fieldset>
+            <div class="m-row"><button type="button" class="btn btn-g m-back" id="mBack">Voltar</button><button class="btn btn-p" type="submit"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </fieldset>
+          <p class="fine" id="mFormMsg" role="status">Ao enviar, suas informações serão tratadas conforme a LGPD.</p>
+          <div class="sent" role="status"><span class="m-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Pedido registrado.</h3><p style="color:var(--ink-2);max-width:36ch">Nosso especialista entrará em contato pelo WhatsApp informado <span data-only="varejo">para agendar a reunião.</span><span data-only="financeiro">para combinar o seu teste gratuito.</span></p><button type="button" class="btn btn-g" data-m-close style="margin-top:8px">Fechar</button></div>
+        </form>
     </div>
-    <p class="m-cue m-r" style="--i:4" aria-hidden="true">Role para explorar <svg class="ic"><use href="#i-down"/></svg></p>
-  </section>
-
-  <section class="m-sec m-dark" id="m-dimensoes">
-    <div class="m-hd m-r">
-      <p class="m-kick">Como funciona</p>
-      <h2>O dado em <em>4 dimensões</em></h2>
-    </div>
-    <ol class="m-dims m-r" style="--i:1">
-      <li><span class="n">01 · Fonte</span><h3>Tudo começa na origem.</h3><p>Captação e validação direta na fonte oficial e nas operadoras, sem cadastros reciclados de terceiros.</p><p class="m-dim-f"><b>+255M e +70M</b><span>perfis de pessoas físicas e empresas mapeadas continuamente</span></p></li>
-      <li><span class="n">02 · Qualidade</span><h3>Do ruído à ordem.</h3><p>Padronização, higienização e enriquecimento que eliminam duplicidades e garantem confiabilidade à sua base.</p><p class="m-dim-f"><b>22–35%</b><span>é a perda anual de precisão cadastral no modelo tradicional</span></p></li>
-      <li><span class="n">03 · Inteligência</span><h3>Padrões que viram decisão.</h3><p>Clusters sob medida e scores para venda, cobrança, risco e fraude.</p><p class="m-dim-f"><b>Do cadastro ao score</b><span>soluções em dados para venda, cobrança, risco e fraude</span></p></li>
-      <li><span class="n">04 · Tempo</span><h3>Dado vivo, todos os dias.</h3><p>Atualização diária e máxima completude cadastral.</p><p class="m-dim-f"><b>&lt;180ms</b><span>de tempo de resposta nas consultas via API</span></p></li>
-    </ol>
+    <div class="stats m-r" style="--i:1">
+    <div><strong>+<b>255</b> milhões</strong><span>de perfis de pessoas físicas mapeadas</span></div>
+    <div><strong>+<b>70</b> milhões</strong><span>de empresas mapeadas</span></div>
+    <div><strong>+<b>12</b> anos</strong><span>de marketing direcionado por dados</span></div>
+    <div><strong><b>90</b>%</strong><span>dos e-commerces usam nossos dados</span></div>
+  </div>
   </section>
 
   <section class="m-sec" id="m-desafios">
     <div class="m-hd m-r">
-      <p class="m-kick">Desafios</p>
+      <p class="m-kick" data-n="01">Desafios</p>
       <h2 data-only="varejo">Seu crescimento pede <em>dados à altura.</em></h2>
       <h2 data-only="financeiro">Menos discador, <em>mais contato efetivo.</em></h2>
     </div>
@@ -1963,7 +2159,6 @@ html.cel .m-door strong{color:#F4F4F4}
         <article class="m-ch m-card-w" role="listitem"><div class="m-art" data-art="varejo:3"></div><div class="m-ch-b"><span>04</span><h3>Listas lookalike 100% validadas</h3><p>Troque a prospecção fria por <b>listas lookalike e contatos 100% validados</b>, construídos a partir do perfil dos seus melhores clientes.</p></div></article>
         <article class="m-ch m-card-w" role="listitem"><div class="m-art" data-art="varejo:4"></div><div class="m-ch-b"><span>05</span><h3>Clusters de comportamento e consumo</h3><p>Deixe de tratar todo cliente igual com <b>agrupamentos personalizados</b> que revelam comportamentos e potenciais de consumo.</p></div></article>
       </div>
-      <div class="m-pager" aria-hidden="true"><span><b>01</b> / 05</span><span class="m-pd"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="m-hint">arraste <svg class="ic"><use href="#i-right"/></svg></span></div>
     </div>
     <div class="m-carx m-r" style="--i:1" data-only="financeiro">
       <div class="m-car" role="list" aria-label="Desafios do setor financeiro">
@@ -1973,98 +2168,83 @@ html.cel .m-door strong{color:#F4F4F4}
         <article class="m-ch m-card-w" role="listitem"><div class="m-art" data-art="financeiro:3"></div><div class="m-ch-b"><span>04</span><h3>APIs estáveis nos picos de operação</h3><p><b>Use APIs rápidas e com 99,9% de estabilidade</b>, que não travam a sua esteira nos picos de operação.</p></div></article>
         <article class="m-ch m-card-w" role="listitem"><div class="m-art" data-art="financeiro:4"></div><div class="m-ch-b"><span>05</span><h3>Prevenção contínua de fraudes</h3><p><b>Previna fraudes cadastrais</b> com validações cruzadas contínuas de CPF, CNPJ, vínculos e restritivos.</p></div></article>
       </div>
-      <div class="m-pager" aria-hidden="true"><span><b>01</b> / 05</span><span class="m-pd"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="m-hint">arraste <svg class="ic"><use href="#i-right"/></svg></span></div>
     </div>
   </section>
 
-  <section class="m-sec m-dark m-dif" id="m-diferenca" data-side="n">
+  <section class="m-sec m-dark m-dif" id="m-diferenca" data-side="t">
     <div class="m-hd m-r">
-      <p class="m-kick">A diferença</p>
+      <p class="m-kick" data-n="02">A diferença</p>
       <h2><em>Direto da fonte</em> × modelo tradicional</h2>
-      <p class="m-lead">Toque nos dois lados e compare.</p>
+      <p class="m-lead">No modelo tradicional, a base perde de 22% a 35% de precisão cadastral por ano, e cada contato defasado é um custo que a sua operação paga sem retorno.</p>
     </div>
-    <div class="m-sw m-r" style="--i:1" role="tablist" aria-label="Comparar os dois modelos">
-      <button type="button" role="tab" aria-selected="true" aria-controls="mField" data-side="n">Direto da fonte</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="mField" data-side="t">Modelo tradicional</button>
-    </div>
-    <div class="m-field m-r" style="--i:2" id="mField" role="tabpanel">
+    <div class="m-field m-r" style="--i:2" id="mField">
       <p class="m-field-t">Os mesmos 100 cadastros, 12&nbsp;meses depois</p>
       <div class="m-field-h"><span>Mês <b class="m-month">0</b> de 12</span><strong><b class="m-valid">100</b>cadastros válidos</strong></div>
       <div class="m-dots" data-dots role="img" aria-label="De cada 100 cadastros, a base no modelo tradicional tem de 22 a 35 desatualizados em 12 meses; na base direto da fonte, os 100 seguem válidos."></div>
       <div class="m-tl" aria-hidden="true"><i></i></div>
       <p class="m-tl-k" aria-hidden="true"><span>hoje</span><span>12 meses</span></p>
       <p class="m-dots-k" aria-hidden="true"><span>Cada ponto = <b>1 cadastro</b></span><span class="k-ok"><i></i>válido e atualizado</span><span class="k-l"><i></i>desatualizado</span><span class="k-q"><i></i>pode estar desatualizado</span></p>
-      <p class="m-field-s" aria-live="polite" data-t="No modelo tradicional, de 22 a 35 de cada 100 cadastros perdem a validade em um ano. Cada contato defasado é custo sem retorno." data-n="Direto da fonte, os 100 seguem válidos: atualização diária na fonte oficial e nas operadoras.">Direto da fonte, os 100 seguem válidos: atualização diária na fonte oficial e nas operadoras.</p>
+      <p class="m-field-s">No modelo tradicional, de 22 a 35 de cada 100 cadastros perdem a validade em um ano. Cada contato defasado é custo sem retorno.</p>
+      <p class="m-field-s n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Direto da fonte, os 100 seguem válidos: atualização diária na fonte oficial e nas operadoras.</span></p>
     </div>
+    <p class="m-vs-k m-r" style="--i:3" aria-hidden="true"><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Direto da fonte</span><span class="t"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Modelo tradicional</span></p>
     <ul class="m-vs m-r" style="--i:3">
-      <li><span class="m-mk" aria-hidden="true"><svg class="ic no"><use href="#i-x"/></svg><svg class="ic ok"><use href="#i-check"/></svg></span><span class="k">De onde vem o dado</span><span class="v" data-t="Cadastros reciclados e listas repassadas por terceiros." data-n="Captação e validação direta na fonte oficial e nas operadoras.">Captação e validação direta na fonte oficial e nas operadoras.</span></li>
-      <li><span class="m-mk" aria-hidden="true"><svg class="ic no"><use href="#i-x"/></svg><svg class="ic ok"><use href="#i-check"/></svg></span><span class="k">Atualização</span><span class="v" data-t="Perda anual de 22% a 35% de precisão cadastral." data-n="Atualização diária e máxima completude cadastral.">Atualização diária e máxima completude cadastral.</span></li>
-      <li><span class="m-mk" aria-hidden="true"><svg class="ic no"><use href="#i-x"/></svg><svg class="ic ok"><use href="#i-check"/></svg></span><span class="k">Como entrega</span><span class="v" data-t="Venda de pacotes de consultas, sem apoio analítico." data-n="Modelo híbrido: consultoria + APIs diretas.">Modelo híbrido: consultoria + APIs diretas.</span></li>
-      <li><span class="m-mk" aria-hidden="true"><svg class="ic no"><use href="#i-x"/></svg><svg class="ic ok"><use href="#i-check"/></svg></span><span class="k">Para começar</span><span class="v" data-t="Burocracia contratual e semanas para liberar testes." data-n="Menos etapas, menos papelada, mais proximidade.">Menos etapas, menos papelada, mais proximidade.</span></li>
+      <li><span class="k">De onde vem o dado</span><span class="v n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Captação e validação direta na fonte oficial e nas operadoras.</span></span><span class="v t"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Cadastros reciclados e listas repassadas por terceiros.</span></span></li>
+      <li><span class="k">Atualização</span><span class="v n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Atualização diária e máxima completude cadastral.</span></span><span class="v t"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Perda anual de 22% a 35% de precisão cadastral.</span></span></li>
+      <li><span class="k">Como entrega</span><span class="v n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Modelo híbrido: consultoria + APIs diretas.</span></span><span class="v t"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Venda de pacotes de consultas, sem apoio analítico.</span></span></li>
+      <li><span class="k">Para começar</span><span class="v n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Menos etapas, menos papelada, mais proximidade.</span></span><span class="v t"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Burocracia contratual e semanas para liberar testes.</span></span></li>
     </ul>
-    <button type="button" class="m-dif-go m-r" style="--i:4" data-t="Rever direto da fonte" data-n="Ver o modelo tradicional"><span>Ver o modelo tradicional</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+  </section>
+
+  <section class="m-sec m-dark" id="m-dimensoes">
+    <div class="m-hd m-r">
+      <p class="m-kick" data-n="03">Como funciona</p>
+      <h2>O dado em <em>4 dimensões</em></h2>
+    </div>
+    <ol class="m-dims m-r" style="--i:1">
+      <li><span class="n">01 · Fonte</span><h3>Tudo começa na origem.</h3><p>Captação e validação direta na fonte oficial e nas operadoras, sem cadastros reciclados de terceiros.</p><p class="m-dim-f"><b>+255M e +70M</b><span>perfis de pessoas físicas e empresas mapeadas continuamente</span></p></li>
+      <li><span class="n">02 · Qualidade</span><h3>Do ruído à ordem.</h3><p>Padronização, higienização e enriquecimento que eliminam duplicidades e garantem confiabilidade à sua base.</p><p class="m-dim-f"><b>22–35%</b><span>é a perda anual de precisão cadastral no modelo tradicional</span></p></li>
+      <li><span class="n">03 · Inteligência</span><h3>Padrões que viram decisão.</h3><p>Clusters sob medida e scores para venda, cobrança, risco e fraude.</p><p class="m-dim-f"><b>Do cadastro ao score</b><span>soluções em dados para venda, cobrança, risco e fraude</span></p></li>
+      <li><span class="n">04 · Tempo</span><h3>Dado vivo, todos os dias.</h3><p>Atualização diária e máxima completude cadastral.</p><p class="m-dim-f"><b>&lt;180ms</b><span>de tempo de resposta nas consultas via API</span></p></li>
+    </ol>
   </section>
 
   <section class="m-sec" id="m-solucoes">
     <div class="m-hd m-r">
-      <p class="m-kick">Soluções</p>
+      <p class="m-kick" data-n="04">Soluções</p>
       <h2>Soluções <em>modulares</em></h2>
-      <p class="m-lead">Da atualização cadastral à criação de score, cada módulo se encaixa na mesma base. Toque em um módulo da pilha para ver o que ele faz.</p>
+      <p class="m-lead">Da atualização cadastral à criação de score, cada módulo se encaixa na mesma base.</p>
     </div>
-    <div class="m-rackx m-r" style="--i:1" data-only="varejo">
-      <div class="m-rack">
-        <div class="m-rack-tabs" role="tablist" aria-orientation="vertical" aria-label="Módulos para varejo">
-          <button type="button" role="tab" aria-selected="true" aria-label="Consultoria Data Science"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="MyList, leads validados"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Estudo e Modelagem"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Clusters Sob Medida"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Enriquecimento de Dados"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
-        </div>
-        <div class="m-rack-panels" aria-live="polite">
-          <article class="m-mod on"><span class="m-mod-n">Módulo 01 de 05</span><h3>Consultoria Data Science para Crescimento Estratégico</h3><p>Transforme dados em informações estratégicas, identifique oportunidades e oriente decisões de marketing e expansão.</p><span class="m-mod-for"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg>Para varejo, franquias e agências</span></article>
-          <article class="m-mod"><span class="m-mod-n">Módulo 02 de 05</span><h3>MyList · Leads Validados</h3><p>Conquiste novos negócios com listas lookalike e contatos 100% validados para prospecção, construídas a partir do perfil dos seus melhores clientes.</p><span class="m-kpi"><b>255M</b>perfis · lookalike</span><span class="m-mod-for"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg>Para varejo, franquias e agências</span></article>
-          <article class="m-mod"><span class="m-mod-n">Módulo 03 de 05</span><h3>Estudo e Modelagem</h3><p>Classifique e estruture a sua base em perfis e descubra quem são os seus clientes mais rentáveis, os hábitos de compra e o potencial de consumo de cada um.</p><span class="m-mod-for"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg>Para varejo, franquias e agências</span></article>
-          <article class="m-mod"><span class="m-mod-n">Módulo 04 de 05</span><h3>Clusters Sob Medida</h3><p>Agrupamentos personalizados que revelam comportamentos e potenciais de consumo para orientar marketing, vendas e expansão.</p><span class="m-mod-for"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg>Para varejo, franquias e agências</span></article>
-          <article class="m-mod"><span class="m-mod-n">Módulo 05 de 05</span><h3>Enriquecimento de Dados</h3><p>Amplie as informações sobre os seus clientes com novos pontos de contato e atributos e mantenha a base sempre atualizada.</p><span class="m-mod-for"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg>Para varejo, franquias e agências</span></article>
-        </div>
-      </div>
-      <div class="m-rack-nav"><span><b>01</b> / 05</span><button type="button" class="m-rack-next">Próximo módulo <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
-    </div>
-    <div class="m-rackx m-r" style="--i:1" data-only="financeiro">
-      <div class="m-rack">
-        <div class="m-rack-tabs" role="tablist" aria-orientation="vertical" aria-label="Módulos para o setor financeiro">
-          <button type="button" role="tab" aria-selected="true" aria-label="APIs Customizáveis"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Data First"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Atualização Cadastral"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Criação de Score, Risco e Fraude"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Prevenção de Fraudes"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></button>
-        </div>
-        <div class="m-rack-panels" aria-live="polite">
-          <article class="m-mod on"><span class="m-mod-n">Módulo 01 de 05</span><h3>APIs Customizáveis</h3><p>Enriquecimento e atualização de dados integrados ao seu CRM, esteira ou discador, para automatizar processos com 99,9% de estabilidade.</p><span class="m-kpi"><b>&lt;180ms</b>resposta · 99,9% SLA</span><span class="m-mod-for"><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg>Para cobrança, bancos e financeiras</span></article>
-          <article class="m-mod"><span class="m-mod-n">Módulo 02 de 05</span><h3>Data First</h3><p>Validação de dado cadastral com alta precisão e segurança, para garantir a qualidade das informações desde a entrada na base.</p><span class="m-mod-for"><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg>Para cobrança, bancos e financeiras</span></article>
-          <article class="m-mod"><span class="m-mod-n">Módulo 03 de 05</span><h3>Atualização Cadastral</h3><p>Mantenha a sua base atualizada, evite contatos inválidos e reduza custos operacionais, elevando o índice de contato efetivo da operação.</p><span class="m-mod-for"><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg>Para cobrança, bancos e financeiras</span></article>
-          <article class="m-mod"><span class="m-mod-n">Módulo 04 de 05</span><h3>Criação de Score, Risco e Fraude</h3><p>Scores de cobrança desenvolvidos a partir de centenas de dados para priorizar as carteiras com maior chance de recuperação e reduzir perdas operacionais.</p><span class="m-mod-for"><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg>Para cobrança, bancos e financeiras</span></article>
-          <article class="m-mod"><span class="m-mod-n">Módulo 05 de 05</span><h3>Prevenção de Fraudes</h3><p>Análise preditiva de risco com validação cruzada de CPF, CNPJ, vínculos e restritivos em tempo real, conforme a LGPD.</p><span class="m-mod-for"><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg>Para cobrança, bancos e financeiras</span></article>
-        </div>
-      </div>
-      <div class="m-rack-nav"><span><b>01</b> / 05</span><button type="button" class="m-rack-next">Próximo módulo <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
-    </div>
+    <ol class="m-mods m-r" style="--i:1" data-only="varejo">
+      <li class="m-card-w"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Consultoria Data Science para Crescimento Estratégico</h3><p>Transforme dados em informações estratégicas, identifique oportunidades e oriente decisões de marketing e expansão.</p></li>
+      <li class="m-card-w"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h3>MyList · Leads Validados</h3><p>Conquiste novos negócios com listas lookalike e contatos 100% validados para prospecção, construídas a partir do perfil dos seus melhores clientes.</p><span class="m-kpi"><b>255M</b>perfis · lookalike</span></li>
+      <li class="m-card-w"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Estudo e Modelagem</h3><p>Classifique e estruture a sua base em perfis e descubra quem são os seus clientes mais rentáveis, os hábitos de compra e o potencial de consumo de cada um.</p></li>
+      <li class="m-card-w"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><h3>Clusters Sob Medida</h3><p>Agrupamentos personalizados que revelam comportamentos e potenciais de consumo para orientar marketing, vendas e expansão.</p></li>
+      <li class="m-card-w"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><h3>Enriquecimento de Dados</h3><p>Amplie as informações sobre os seus clientes com novos pontos de contato e atributos e mantenha a base sempre atualizada.</p></li>
+    </ol>
+    <ol class="m-mods m-r" style="--i:1" data-only="financeiro">
+      <li class="m-card-w"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><h3>APIs Customizáveis</h3><p>Enriquecimento e atualização de dados integrados ao seu CRM, esteira ou discador, para automatizar processos com 99,9% de estabilidade.</p><span class="m-kpi"><b>&lt;180ms</b>resposta · 99,9% SLA</span></li>
+      <li class="m-card-w"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></span><h3>Data First</h3><p>Validação de dado cadastral com alta precisão e segurança, para garantir a qualidade das informações desde a entrada na base.</p></li>
+      <li class="m-card-w"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Atualização Cadastral</h3><p>Mantenha a sua base atualizada, evite contatos inválidos e reduza custos operacionais, elevando o índice de contato efetivo da operação.</p></li>
+      <li class="m-card-w"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></span><h3>Criação de Score, Risco e Fraude</h3><p>Scores de cobrança desenvolvidos a partir de centenas de dados para priorizar as carteiras com maior chance de recuperação e reduzir perdas operacionais.</p></li>
+      <li class="m-card-w"><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Prevenção de Fraudes</h3><p>Análise preditiva de risco com validação cruzada de CPF, CNPJ, vínculos e restritivos em tempo real, conforme a LGPD.</p></li>
+    </ol>
     <p class="m-note m-r" style="--i:2">Use um módulo ou combine vários, conforme o momento da sua operação.</p>
   </section>
 
   <section class="m-sec m-dark" id="m-resultados">
     <div class="m-hd m-r">
-      <p class="m-kick">Resultados</p>
+      <p class="m-kick" data-n="05">Resultados</p>
       <h2>Cases que transformam <em>dados em resultados</em></h2>
     </div>
     <article class="m-case m-r" style="--i:1" data-only="varejo"><span class="case-tag">Varejo | Franquias</span><div class="m-num"><span data-m-count="60">60</span>+</div><p class="m-cap">cidades pelo Brasil</p><p class="m-res"><span class="m-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Metas de venda das franquias atingidas</p>
-      <details class="m-how"><summary>Como chegamos lá</summary><ol><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></span>Base de dados segmentada</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>Marketing direcionado</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span>Carteira higienizada e enriquecida</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>Pesquisa de branding em 60+ cidades</li></ol></details></article>
+      <div class="m-how"><p class="m-how-k">Como chegamos lá</p><ol><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></span>Base de dados segmentada</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>Marketing direcionado</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span>Carteira higienizada e enriquecida</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>Pesquisa de branding em 60+ cidades</li></ol></div></article>
     <article class="m-case m-r" style="--i:2" data-only="varejo"><span class="case-tag">Varejo | Beleza e estética</span><div class="m-num">−<span data-m-count="38">38</span>%</div><p class="m-cap">no custo de aquisição (CAC)</p><p class="m-res"><span class="m-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>CAC 38% menor e faturamento acelerado nas unidades em expansão</p>
-      <details class="m-how"><summary>Como chegamos lá</summary><ol><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>Base histórica cruzada com 255M de perfis</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>Clusters de alta rentabilidade</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>Listas Lookalike MyList</li></ol></details></article>
+      <div class="m-how"><p class="m-how-k">Como chegamos lá</p><ol><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>Base histórica cruzada com 255M de perfis</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>Clusters de alta rentabilidade</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>Listas Lookalike MyList</li></ol></div></article>
     <article class="m-case m-r" style="--i:1" data-only="financeiro"><span class="case-tag">Cobrança | BPO para bancos</span><div class="m-num txt">Score de cobrança</div><p class="m-cap">recuperação de crédito</p><p class="m-res"><span class="m-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Melhores resultados de cobrança nos bancos atendidos e aumento nas vendas com a base segmentada</p>
-      <details class="m-how"><summary>Como chegamos lá</summary><ol><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></span>Criação de score de cobrança</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></span>Segmentação da base de dados</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span>Higienização, atualização e enriquecimento automatizados</li></ol></details></article>
+      <div class="m-how"><p class="m-how-k">Como chegamos lá</p><ol><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></span>Criação de score de cobrança</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></span>Segmentação da base de dados</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span>Higienização, atualização e enriquecimento automatizados</li></ol></div></article>
     <article class="m-case m-r" style="--i:2" data-only="financeiro"><span class="case-tag">Risco e Fraude</span><div class="m-num"><span data-m-count="90">90</span>%</div><p class="m-cap">e-commerces brasileiros, desde 2016</p><p class="m-res"><span class="m-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Score de risco e fraude presente em 90% dos e-commerces brasileiros, com dados fornecidos desde 2016</p>
-      <details class="m-how"><summary>Como chegamos lá</summary><ol><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>Dados de cadastro na origem</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>Múltiplos contatos</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>Perfil de consumo</li></ol></details></article>
+      <div class="m-how"><p class="m-how-k">Como chegamos lá</p><ol><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>Dados de cadastro na origem</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>Múltiplos contatos</li><li><span class="m-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>Perfil de consumo</li></ol></div></article>
     <p class="m-auth m-r" style="--i:3">Única empresa nacional a fornecer dados para os principais bureaus de crédito do país, a IU360 também abastece os principais call centers brasileiros.</p>
     <p class="m-marq-k m-r" style="--i:3">Quem confia na inteligência da IU360</p>
     <div class="m-marq m-r" style="--i:3" aria-label="Clientes e parceiros: Espaçolaser, Vivo, PicPay, Arezzo, Banco Pan, Claro, Santander, Itaú, Nubank, Serasa Experian, Amil, Nielsen, Óticas Carol, SPC Brasil, Boa Vista, Quod, Neoway, Morana e Cyrela" role="img"><div aria-hidden="true"><span class="cli" data-logo="logos/clientes/espacolaser.svg">Espaçolaser</span><span class="cli" data-logo="logos/clientes/vivo.svg">Vivo</span><span class="cli" data-logo="logos/clientes/picpay.svg">PicPay</span><span class="cli" data-logo="logos/clientes/arezzo.svg">Arezzo</span><span class="cli" data-logo="logos/clientes/banco-pan.svg">Banco Pan</span><span class="cli" data-logo="logos/clientes/claro.svg">Claro</span><span class="cli" data-logo="logos/clientes/santander.png">Santander</span><span class="cli" data-logo="logos/clientes/itau.svg">Itaú</span><span class="cli" data-logo="logos/clientes/nubank.svg">Nubank</span><span class="cli" data-logo="logos/clientes/serasa-experian.svg">Serasa Experian</span><span class="cli" data-logo="logos/clientes/amil.svg">Amil</span><span class="cli" data-logo="logos/clientes/nielsen.svg">Nielsen</span><span class="cli" data-logo="logos/clientes/oticas-carol.svg">Óticas Carol</span><span class="cli" data-logo="logos/clientes/spc-brasil.png">SPC Brasil</span><span class="cli" data-logo="logos/clientes/boa-vista.svg">Boa Vista</span><span class="cli" data-logo="logos/clientes/quod.png">Quod</span><span class="cli" data-logo="logos/clientes/neoway.svg">Neoway</span><span class="cli" data-logo="logos/clientes/morana.svg">Morana</span><span class="cli" data-logo="logos/clientes/cyrela.svg">Cyrela</span><span class="cli" data-logo="logos/clientes/espacolaser.svg">Espaçolaser</span><span class="cli" data-logo="logos/clientes/vivo.svg">Vivo</span><span class="cli" data-logo="logos/clientes/picpay.svg">PicPay</span><span class="cli" data-logo="logos/clientes/arezzo.svg">Arezzo</span><span class="cli" data-logo="logos/clientes/banco-pan.svg">Banco Pan</span><span class="cli" data-logo="logos/clientes/claro.svg">Claro</span><span class="cli" data-logo="logos/clientes/santander.png">Santander</span><span class="cli" data-logo="logos/clientes/itau.svg">Itaú</span><span class="cli" data-logo="logos/clientes/nubank.svg">Nubank</span><span class="cli" data-logo="logos/clientes/serasa-experian.svg">Serasa Experian</span><span class="cli" data-logo="logos/clientes/amil.svg">Amil</span><span class="cli" data-logo="logos/clientes/nielsen.svg">Nielsen</span><span class="cli" data-logo="logos/clientes/oticas-carol.svg">Óticas Carol</span><span class="cli" data-logo="logos/clientes/spc-brasil.png">SPC Brasil</span><span class="cli" data-logo="logos/clientes/boa-vista.svg">Boa Vista</span><span class="cli" data-logo="logos/clientes/quod.png">Quod</span><span class="cli" data-logo="logos/clientes/neoway.svg">Neoway</span><span class="cli" data-logo="logos/clientes/morana.svg">Morana</span><span class="cli" data-logo="logos/clientes/cyrela.svg">Cyrela</span></div></div>
@@ -2072,7 +2252,7 @@ html.cel .m-door strong{color:#F4F4F4}
 
   <section class="m-sec" id="m-porque">
     <div class="m-hd m-r">
-      <p class="m-kick">Diferenciais</p>
+      <p class="m-kick" data-n="06">Diferenciais</p>
       <h2>Quatro motivos para <em>escolher a IU360</em></h2>
     </div>
     <ol class="m-four m-r" style="--i:1">
@@ -2085,26 +2265,29 @@ html.cel .m-door strong{color:#F4F4F4}
 
   <section class="m-sec" id="m-grupo">
     <div class="m-hd m-r">
-      <p class="m-kick">Grupo 360</p>
+      <p class="m-kick" data-n="07">Grupo 360</p>
       <h2>Muito mais do que um <em>birô de dados</em></h2>
-      <p class="m-lead">A IU360 é o braço de dados do Grupo 360, um ecossistema que conecta marcas, dados e performance. Toque em uma empresa.</p>
+      <p class="m-lead">A IU360 é o braço de dados do Grupo 360, um ecossistema que conecta marcas, dados e performance.</p>
     </div>
-    <div class="m-orbit m-r" style="--i:1" role="tablist" aria-label="Empresas do Grupo 360">
+    <div class="m-orbit m-r" style="--i:1" aria-hidden="true">
       <svg class="m-orbit-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.250" vector-effect="non-scaling-stroke"/></svg>
       <span class="m-orbit-run" aria-hidden="true"><i></i></span>
       <span class="m-orbit-core" aria-hidden="true"><svg viewBox="0 0 186.29 156.38"><use href="#lg-360grupo"/></svg></span>
-      <button type="button" role="tab" style="left:50%;top:12%" aria-selected="true" aria-controls="mEcCard" data-logo="logos/grupo/cor/iu360.svg" data-t="IU360" data-here="1" data-c="Big Data Analytics" data-p="Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.">IU360</button>
-      <button type="button" role="tab" style="left:82.900%;top:31%" aria-selected="false" aria-controls="mEcCard" data-logo="logos/grupo/cor/cative.png" data-t="Agência Cative" data-c="Marketing de performance" data-p="Agência de performance 360° focada em marketing e previsibilidade.">Cative</button>
-      <button type="button" role="tab" style="left:82.900%;top:69%" aria-selected="false" aria-controls="mEcCard" data-logo="logos/grupo/cor/direct.png" data-t="Direct Smart Data" data-c="Automação multicanal" data-p="Plataforma completa para automação de e-mail, SMS e WhatsApp.">Direct</button>
-      <button type="button" role="tab" style="left:50%;top:88%" aria-selected="false" aria-controls="mEcCard" data-logo="logos/grupo/cor/pesquisa-ativa.png" data-t="Pesquisa Ativa" data-c="Pesquisa de mercado" data-p="Método de pesquisa ultrarrápida com insights em tempo real.">Pesquisa Ativa</button>
-      <button type="button" role="tab" style="left:17.100%;top:69%" aria-selected="false" aria-controls="mEcCard" data-logo="logos/grupo/cor/control-ai.png" data-t="Control.ai" data-c="Bens em garantia" data-p="Solução inovadora para gestão e negociação de bens em garantia.">Control.ai</button>
-      <button type="button" role="tab" style="left:17.100%;top:31%" aria-selected="false" aria-controls="mEcCard" data-logo="logos/grupo/cor/hub3.png" data-t="HUB3" data-c="Estruturação comercial" data-p="Estruturação comercial e expansão para varejo e atacado.">HUB3</button>
+      <button type="button" tabindex="-1" style="left:50%;top:12%" aria-selected="true" data-logo="logos/grupo/cor/iu360.svg" data-t="IU360" data-here="1" data-c="Big Data Analytics" data-p="Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.">IU360</button>
+      <button type="button" tabindex="-1" style="left:82.900%;top:31%" aria-selected="false" data-logo="logos/grupo/cor/cative.png" data-t="Agência Cative" data-c="Marketing de performance" data-p="Agência de performance 360° focada em marketing e previsibilidade.">Cative</button>
+      <button type="button" tabindex="-1" style="left:82.900%;top:69%" aria-selected="false" data-logo="logos/grupo/cor/direct.png" data-t="Direct Smart Data" data-c="Automação multicanal" data-p="Plataforma completa para automação de e-mail, SMS e WhatsApp.">Direct</button>
+      <button type="button" tabindex="-1" style="left:50%;top:88%" aria-selected="false" data-logo="logos/grupo/cor/pesquisa-ativa.png" data-t="Pesquisa Ativa" data-c="Pesquisa de mercado" data-p="Método de pesquisa ultrarrápida com insights em tempo real.">Pesquisa Ativa</button>
+      <button type="button" tabindex="-1" style="left:17.100%;top:69%" aria-selected="false" data-logo="logos/grupo/cor/control-ai.png" data-t="Control.ai" data-c="Bens em garantia" data-p="Solução inovadora para gestão e negociação de bens em garantia.">Control.ai</button>
+      <button type="button" tabindex="-1" style="left:17.100%;top:31%" aria-selected="false" data-logo="logos/grupo/cor/hub3.png" data-t="HUB3" data-c="Estruturação comercial" data-p="Estruturação comercial e expansão para varejo e atacado.">HUB3</button>
     </div>
-    <div class="m-ec-card m-card-w m-r" style="--i:2" id="mEcCard" role="tabpanel" aria-live="polite">
-      <span class="m-ec-cat">Big Data Analytics</span>
-      <h3 class="m-ec-name"><span>IU360</span><em class="m-ec-here">você está aqui</em></h3>
-      <p class="m-ec-desc">Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.</p>
-    </div>
+    <ul class="m-ecl m-card-w m-r" style="--i:2">
+      <li><span class="m-ec-cat">Big Data Analytics</span><h3 class="m-ec-name"><span>IU360</span><em class="m-ec-here">você está aqui</em></h3><p class="m-ec-desc">Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.</p></li>
+      <li><span class="m-ec-cat">Marketing de performance</span><h3 class="m-ec-name"><span>Agência Cative</span></h3><p class="m-ec-desc">Agência de performance 360° focada em marketing e previsibilidade.</p></li>
+      <li><span class="m-ec-cat">Automação multicanal</span><h3 class="m-ec-name"><span>Direct Smart Data</span></h3><p class="m-ec-desc">Plataforma completa para automação de e-mail, SMS e WhatsApp.</p></li>
+      <li><span class="m-ec-cat">Pesquisa de mercado</span><h3 class="m-ec-name"><span>Pesquisa Ativa</span></h3><p class="m-ec-desc">Método de pesquisa ultrarrápida com insights em tempo real.</p></li>
+      <li><span class="m-ec-cat">Bens em garantia</span><h3 class="m-ec-name"><span>Control.ai</span></h3><p class="m-ec-desc">Solução inovadora para gestão e negociação de bens em garantia.</p></li>
+      <li><span class="m-ec-cat">Estruturação comercial</span><h3 class="m-ec-name"><span>HUB3</span></h3><p class="m-ec-desc">Estruturação comercial e expansão para varejo e atacado.</p></li>
+    </ul>
   </section>
 
   <section class="m-sec" id="m-governanca">
@@ -2122,55 +2305,35 @@ html.cel .m-door strong{color:#F4F4F4}
     </div>
   </section>
 
+  <section class="m-sec m-faq-box" id="m-faq">
+    <div class="m-hd m-r">
+      <p class="m-kick" data-n="08">Dúvidas</p>
+      <h2>Perguntas <em>frequentes</em></h2>
+    </div>
+    <div class="m-qas m-r" style="--i:1">
+      <div class="m-qa"><h3>O que significa “dados direto da fonte” e qual a diferença para outras empresas?</h3><p>Enquanto birôs secundários comercializam cadastros reciclados, que perdem de 22% a 35% de precisão por ano, a IU360 capta e valida os dados direto na fonte oficial e nas operadoras e atualiza a base todos os dias.</p></div>
+      <div class="m-qa"><h3>Os dados são tratados conforme a LGPD?</h3><p>Sim, cada tratamento tem base legal analisada conforme os artigos 7º e 11 da LGPD, a IU360 tem DPO formalmente nomeado, passa por auditoria periódica de adequação e é certificada pela OneTrust.</p></div>
+      <div class="m-qa"><h3>Minha empresa já possui agência de marketing ou consultoria interna. Por que a IU360?</h3><p>A IU360 não substitui sua agência ou seu time: ela entrega a camada de dados e de análise que alimenta o trabalho deles, com base higienizada, enriquecida e segmentada em clusters.</p></div>
+      <div class="m-qa"><h3>Quais empresas podem contratar as soluções da IU360?</h3><p>Operações de varejo, redes de franquias e agências que buscam crescimento, e bancos, financeiras e empresas de cobrança e risco que processam grandes volumes.</p></div>
+      <div class="m-qa"><h3>É possível integrar as soluções aos sistemas da empresa?</h3><p>Sim. As soluções de enriquecimento e validação podem ser integradas via APIs e conectores direto ao seu CRM, esteira ou discador.</p></div>
+      <div class="m-qa"><h3>Como começa e como saber qual solução é a certa para minha empresa?</h3><p>Tudo começa com uma conversa de diagnóstico, em que um especialista entende o momento da sua empresa e indica o caminho entre apoio consultivo, APIs ou o modelo híbrido, com menos etapas e menos papelada do que no modelo tradicional.</p></div>
+    </div>
+  </section>
+
   <section class="m-sec m-dark m-end" id="m-contato">
     <div class="m-hd m-r">
-      <p class="m-kick">Contato</p>
-      <h2>Vamos juntos <em>além dos dados</em></h2>
-      <p class="m-lead">Uma conversa de diagnóstico mostra onde os dados direto da fonte podem gerar resultado na sua operação.</p>
+      <p class="m-kick" data-n="09">Contato</p>
+      <h2 data-only="varejo">Vamos juntos <em>além dos dados</em></h2>
+      <h2 data-only="financeiro">Teste os dados <em>na sua própria base</em></h2>
+      <p class="m-lead" data-only="varejo">Uma conversa de diagnóstico mostra onde os dados direto da fonte podem gerar resultado na sua operação.</p>
+      <p class="m-lead" data-only="financeiro">Separe 1% da sua base e veja, sem custo, quantos contatos voltam a ser alcançáveis com dados direto da fonte.</p>
     </div>
     <ol class="steps m-r" style="--i:1">
       <li><b>1</b><span>Você preenche um formulário curto.</span></li>
       <li><b>2</b><span>Um especialista chama você no WhatsApp informado.</span></li>
-      <li><b>3</b><span>Agendamos uma conversa de diagnóstico da sua operação.</span></li>
+      <li><b>3</b><span><span data-only="varejo">Agendamos uma conversa de diagnóstico da sua operação.</span><span data-only="financeiro">Rodamos o teste em 1% da sua base e apresentamos o resultado.</span></span></li>
     </ol>
-    <div class="m-form-in m-r" style="--i:2" id="mFormHome">
-        <form id="mLead" novalidate>
-          <p class="m-lead">Um especialista chama você no WhatsApp para agendar a conversa.</p>
-          <div class="m-prog" aria-hidden="true"><i class="on"></i><i></i><span>Etapa <b>1</b> de 2</span></div>
-          <fieldset class="m-fs on" data-step="1">
-            <div class="f"><label for="m-nome">Nome completo</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></div>
-            <div class="f"><label for="m-email">E-mail corporativo</label><input id="m-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@empresa.com.br" required></div>
-            <div class="f"><label for="m-fone">WhatsApp direto</label><input id="m-fone" name="fone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required></div>
-            <button type="button" class="btn btn-p" id="mNext">Continuar <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
-          </fieldset>
-          <fieldset class="m-fs" data-step="2">
-            <div class="f"><label for="m-cargo">Cargo / Função</label><select id="m-cargo" name="cargo" required><option value="">Selecione</option><option>C-Level / Sócio</option><option>Diretoria</option><option>Gerência</option><option>Coordenação / Especialista</option><option>Outro</option></select></div>
-            <div class="f"><label for="m-segmento">Segmento principal</label><select id="m-segmento" name="segmento" required><option value="">Selecione</option><option value="varejo">Varejo, Franquias &amp; Agências</option><option value="financeiro">Cobrança, Bancos &amp; Financeiras</option><option value="outro">Outro segmento</option></select></div>
-            <fieldset><legend>Faturamento anual</legend><div class="radios">
-              <label><input type="radio" name="fat" value="1-5" required><span>R$1M a R$5M</span></label>
-              <label><input type="radio" name="fat" value="5-10"><span>R$5M a R$10M</span></label>
-              <label><input type="radio" name="fat" value="10-50+"><span>R$10M a R$50M +</span></label></div></fieldset>
-            <div class="m-row"><button type="button" class="btn btn-g m-back" id="mBack">Voltar</button><button class="btn btn-p" type="submit">Agendar diagnóstico <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-          </fieldset>
-          <p class="fine" id="mFormMsg" role="status">Ao enviar, suas informações serão tratadas conforme a LGPD.</p>
-          <div class="sent" role="status"><span class="m-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Pedido registrado.</h3><p style="color:var(--ink-2);max-width:36ch">Nosso especialista entrará em contato pelo WhatsApp informado para agendar a reunião.</p><button type="button" class="btn btn-g" data-m-close style="margin-top:8px">Fechar</button></div>
-        </form>
-    </div>
-  </section>
-
-  <section class="m-sec m-faq-box" id="m-faq">
-    <div class="m-hd m-r">
-      <p class="m-kick">Dúvidas</p>
-      <h2>Perguntas <em>frequentes</em></h2>
-    </div>
-    <div class="m-acc m-faq m-r" style="--i:1">
-      <details name="m-faq"><summary>O que significa “dados direto da fonte” e qual a diferença para outras empresas?</summary><p>Enquanto birôs secundários comercializam cadastros reciclados, que perdem de 22% a 35% de precisão por ano, a IU360 capta e valida os dados direto na fonte oficial e nas operadoras e atualiza a base todos os dias.</p></details>
-      <details name="m-faq"><summary>Os dados são tratados conforme a LGPD?</summary><p>Sim, cada tratamento tem base legal analisada conforme os artigos 7º e 11 da LGPD, a IU360 tem DPO formalmente nomeado, passa por auditoria periódica de adequação e é certificada pela OneTrust.</p></details>
-      <details name="m-faq"><summary>Minha empresa já possui agência de marketing ou consultoria interna. Por que a IU360?</summary><p>A IU360 não substitui sua agência ou seu time: ela entrega a camada de dados e de análise que alimenta o trabalho deles, com base higienizada, enriquecida e segmentada em clusters.</p></details>
-      <details name="m-faq"><summary>Quais empresas podem contratar as soluções da IU360?</summary><p>Operações de varejo, redes de franquias e agências que buscam crescimento, e bancos, financeiras e empresas de cobrança e risco que processam grandes volumes.</p></details>
-      <details name="m-faq"><summary>É possível integrar as soluções aos sistemas da empresa?</summary><p>Sim. As soluções de enriquecimento e validação podem ser integradas via APIs e conectores direto ao seu CRM, esteira ou discador.</p></details>
-      <details name="m-faq"><summary>Como começa e como saber qual solução é a certa para minha empresa?</summary><p>Tudo começa com uma conversa de diagnóstico, em que um especialista entende o momento da sua empresa e indica o caminho entre apoio consultivo, APIs ou o modelo híbrido, com menos etapas e menos papelada do que no modelo tradicional.</p></details>
-    </div>
+    <button type="button" class="btn btn-p m-r" style="--i:2" data-m-open="mForm"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </section>
 
   <section class="m-sec m-dark m-end m-fim" id="m-fim">
@@ -2185,34 +2348,13 @@ html.cel .m-door strong{color:#F4F4F4}
     </footer>
   </section>
 
-  <div class="m-bar"><button type="button" class="m-burger" data-m-open="mMenu" aria-label="Abrir menu" aria-haspopup="dialog"><span aria-hidden="true"><i></i><i></i></span>Menu</button><button type="button" class="btn btn-p" data-m-open="mForm">Agendar diagnóstico <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-
-  <div class="m-sheet" id="mMenu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
-    <div class="m-sheet-bg" data-m-close></div>
-    <div class="m-sheet-p" tabindex="-1">
-      <span class="m-grab" aria-hidden="true"></span>
-      <div class="m-sheet-h"><h2>Navegue</h2><button type="button" class="m-x" data-m-close aria-label="Fechar menu"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-      <nav class="m-nav" aria-label="Seções">
-        <a href="#m-dimensoes" data-m-go="m-dimensoes"><span>01</span>O dado em 4 dimensões<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <a href="#m-desafios" data-m-go="m-desafios"><span>02</span>Desafios<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <a href="#m-diferenca" data-m-go="m-diferenca"><span>03</span>A diferença<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <a href="#m-solucoes" data-m-go="m-solucoes"><span>04</span>Soluções<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <a href="#m-resultados" data-m-go="m-resultados"><span>05</span>Resultados<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <a href="#m-porque" data-m-go="m-porque"><span>06</span>Por que a IU360<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <a href="#m-grupo" data-m-go="m-grupo"><span>07</span>Grupo 360<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <a href="#m-governanca" data-m-go="m-governanca"><span>08</span>Governança e LGPD<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <a href="#m-contato" data-m-go="m-contato"><span>09</span>Falar com a equipe<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <a href="#m-faq" data-m-go="m-faq"><span>10</span>Dúvidas frequentes<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
-      </nav>
-      <button type="button" class="btn btn-p m-nav-cta" data-m-open="mForm">Agendar diagnóstico <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    </div>
-  </div>
+  <div class="m-bar"><button type="button" class="btn btn-p" data-m-open="mForm"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
 
   <div class="m-sheet" id="mForm" role="dialog" aria-modal="true" aria-labelledby="mFormT" aria-hidden="true">
     <div class="m-sheet-bg" data-m-close></div>
     <div class="m-sheet-p" tabindex="-1">
       <span class="m-grab" aria-hidden="true"></span>
-      <div class="m-sheet-h"><h2 id="mFormT">Agendar <em>diagnóstico</em></h2><button type="button" class="m-x" data-m-close aria-label="Fechar formulário"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="m-sheet-h"><h2 id="mFormT"><span data-only="varejo">Diagnóstico <em>gratuito</em></span><span data-only="financeiro">Teste <em>gratuito</em></span></h2><button type="button" class="m-x" data-m-close aria-label="Fechar formulário"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
       <div class="m-form-slot" id="mFormSheetSlot"></div>
     </div>
   </div>
@@ -2233,7 +2375,7 @@ html.cel .m-door strong{color:#F4F4F4}
   const C = document.getElementById('cel'), $ = (s, c = C) => c.querySelector(s), $$ = (s, c = C) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) root.classList.add('m-anim');
-  putLogos(C);
+  const logosOn = () => { putLogos(C);
   // Faixa de clientes: placa branca e logo desenhados juntos, numa imagem só. Assim o escurecimento do navegador
   // (o padrão do Android inverte imagem clara) mexe nos dois ao mesmo tempo e o logo nunca some no fundo.
   C.querySelectorAll('.m-marq .cli .lgx').forEach(im => {
@@ -2264,6 +2406,8 @@ html.cel .m-door strong{color:#F4F4F4}
     };
     if (im.complete && im.naturalWidth) paint(); else im.addEventListener('load', paint, { once: true });
   });
+  };
+  if ('IntersectionObserver' in window) { const lo = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { lo.disconnect(); logosOn(); } }, { rootMargin: '900px 0px' }); $$('.m-marq, .m-orbit').forEach(el => lo.observe(el)); } else logosOn();
 
   if ('IntersectionObserver' in window) { const dk = new Set();
     const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? dk.add(e.target) : dk.delete(e.target)); root.classList.toggle('m-top-dark', dk.size > 0); }, { rootMargin: '-24px 0px -93% 0px' });
@@ -2277,7 +2421,7 @@ html.cel .m-door strong{color:#F4F4F4}
     const off = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('m-off', !e.isIntersecting)), { rootMargin: '80px 0px' });
     [$('.m-hero'), $('.m-marq'), $('.m-orbit')].forEach(el => off.observe(el));
 
-    new IntersectionObserver(([e]) => root.classList.toggle('m-bar-off', e.isIntersecting), { rootMargin: '0px 0px -12px 0px' }).observe($('#mFormHome'));
+    { const vis = new Set(); const bo = new IntersectionObserver(es => { es.forEach(e => vis[e.isIntersecting ? 'add' : 'delete'](e.target)); root.classList.toggle('m-bar-off', vis.size > 0); }, { rootMargin: '0px 0px -12px 0px' }); [$('#mFormHome'), $('#m-contato [data-m-open]')].forEach(el => el && bo.observe(el)); }
   } else secs.forEach(s => s.classList.add('in'));
 
   const cars = [];
@@ -2306,14 +2450,6 @@ html.cel .m-door strong{color:#F4F4F4}
   });
   addEventListener('resize', () => cars.forEach(c => c.measure()));
 
-  (() => {
-    const hero = $('.m-hero'), stats = $$('.m-stat', hero), dots = $$('.m-read-d i', hero); let k = 0;
-    root.classList.add('m-attop');
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => root.classList.toggle('m-attop', e.isIntersecting), { rootMargin: '-90px 0px 0px 0px' }).observe($('.m-scene', hero));
-    else root.classList.remove('m-attop');
-    if (!reduce) setInterval(() => { if (hero.classList.contains('m-off') || document.hidden) return;
-      k = (k + 1) % stats.length; stats.forEach((s, i) => s.classList.toggle('on', i === k)); dots.forEach((d, i) => d.classList.toggle('on', i === k)); }, 2800);
-  })();
 
   (() => {
     const sec = $('#m-diferenca'), box = $('[data-dots]', sec), tabs = $$('.m-sw button', sec), go = $('.m-dif-go', sec);
@@ -2321,7 +2457,7 @@ html.cel .m-door strong{color:#F4F4F4}
 
     const lost = [3, 47, 91, 28, 66, 12, 75, 39, 84, 55, 7, 96, 21, 62, 33, 79, 44, 17, 88, 51, 70, 25], maybe = [9, 58, 36, 93, 14, 72, 41, 81, 5, 64, 30, 99, 48];
     box.innerHTML = '<i></i>'.repeat(100); const dots = [...box.children];
-    let side = 'n', timer = 0, seen = false;
+    let side = 't', timer = 0, seen = false;
     const paint = m => { const L = Math.round(22 * m / 12), Q = Math.round(13 * m / 12);
       dots.forEach(d => { d.className = ''; });
       if (side === 't') { lost.slice(0, L).forEach(i => dots[i].className = 'l'); maybe.slice(0, Q).forEach(i => dots[i].className = 'q'); }
@@ -2335,7 +2471,6 @@ html.cel .m-door strong{color:#F4F4F4}
       if (!reduce) { sec.classList.remove('sw'); void sec.offsetWidth; sec.classList.add('sw'); }
       run(); }
     tabs.forEach(b => b.addEventListener('click', () => { if (b.dataset.side !== side) set(b.dataset.side); }));
-    go.addEventListener('click', () => set(side === 't' ? 'n' : 't'));
     paint(reduce ? 12 : 0);
 
     if (!reduce && 'IntersectionObserver' in window) new IntersectionObserver(([e], o) => { if (e.isIntersecting && !seen) { seen = true; o.disconnect(); run(); } }, { threshold: .6 }).observe(box);
@@ -2357,14 +2492,6 @@ html.cel .m-door strong{color:#F4F4F4}
     $$('[data-m-count]').forEach(el => cio.observe(el));
   }
 
-  (() => {
-    const chips = $$('.m-orbit button'), card = $('#mEcCard');
-    chips.forEach(b => b.addEventListener('click', () => {
-      chips.forEach(x => x.setAttribute('aria-selected', String(x === b)));
-      $('.m-ec-cat', card).textContent = b.dataset.c; $('.m-ec-name span', card).textContent = b.dataset.t; $('.m-ec-here', card).hidden = !b.dataset.here; $('.m-ec-desc', card).textContent = b.dataset.p;
-      if (!reduce) { card.classList.remove('sw'); void card.offsetWidth; card.classList.add('sw'); }
-    }));
-  })();
 
   let openS = null, lastFocus = null;
   const leadForm = $('#mLead'), formHome = $('#mFormHome'), formSlot = $('#mFormSheetSlot');
@@ -2413,18 +2540,6 @@ html.cel .m-door strong{color:#F4F4F4}
     form.classList.add('done'); });
 
   setLens(root.dataset.lens === 'financeiro' ? 'financeiro' : 'varejo', false);
-  const mGate = $('#mGate');
-  if (tgt) mGate.remove();
-  else {
-    root.classList.add('m-lock', 'm-gated'); setTimeout(() => $('#mGateT').focus({ preventScroll: true }), 60);
-    mGate.addEventListener('click', e => {
-      const b = e.target.closest('[data-m-gate]'); if (!b) return; const v = b.dataset.mGate;
-      if (v === 'varejo' || v === 'financeiro') setLens(v, true);
-      mGate.classList.add('gone'); root.classList.remove('m-lock', 'm-gated'); scrollTo(0, 0);
-      setTimeout(() => mGate.remove(), 700);
-      if (v === 'falar') openSheet('mForm');
-    });
-  }
   requestAnimationFrame(() => $('.m-hero').classList.add('in'));
 
   const adopt = () => $$('[data-art]').forEach(slot => { const [l, k] = slot.dataset.art.split(':'), svg = document.querySelectorAll(`main .chx[data-only="${l}"] .ch`)[+k]?.querySelector('.ch-art svg'); if (svg) slot.append(svg); });
@@ -2432,54 +2547,14 @@ html.cel .m-door strong{color:#F4F4F4}
 })();
 </script>
 
-<div class="gate play" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="g-bg" aria-hidden="true"><span class="g-blob g-warm"><i></i></span><span class="g-blob g-cool"><i></i></span></div>
-  <div class="g-top gi" style="--gd:.05">
-    <span class="logo" aria-label="IU360"><svg class="lg" viewBox="0 0 46 26" role="img" aria-label="IU360"><use href="#lg-iu360"/></svg></span>
-    <button type="button" id="gateSkip" class="g-skip">Falar com um especialista <svg class="ic"><use href="#i-arrow"/></svg></button>
-  </div>
-  <div class="gate-in">
-
-    <h2 id="gateTitle" tabindex="-1"><span class="g-ln"><span style="--gd:.25">Qual é a sua</span></span><span class="g-ln"><span style="--gd:.37"><em>operação?</em></span></span></h2>
-    <p class="lead gi" style="--gd:.55">Escolha o seu mercado e a página mostra os desafios, as soluções e os resultados que fazem sentido para a sua operação.</p>
-    <div class="doors">
-      <span class="g-orbit" aria-hidden="true"><i><b></b><b></b></i></span>
-      <button type="button" class="door gi" style="--gd:.7" data-set-lens="varejo">
-        <span class="d-top"><span class="d-k"><i></i>Varejo</span><span class="d-go" aria-hidden="true"><svg class="d-dial" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" class="d-hub"/><g><line class="m" x1="56.5" y1="32.0" x2="62.0" y2="32.0"/><line x1="58.1" y1="36.6" x2="61.5" y2="37.2"/><line x1="56.9" y1="41.1" x2="60.2" y2="42.3"/><line x1="54.9" y1="45.2" x2="58.0" y2="47.0"/><line x1="52.3" y1="49.0" x2="55.0" y2="51.3"/><line x1="49.0" y1="52.3" x2="51.3" y2="55.0"/><line class="m" x1="44.2" y1="53.2" x2="47.0" y2="58.0"/><line x1="41.1" y1="56.9" x2="42.3" y2="60.2"/><line x1="36.6" y1="58.1" x2="37.2" y2="61.5"/><line x1="32.0" y1="58.5" x2="32.0" y2="62.0"/><line x1="27.4" y1="58.1" x2="26.8" y2="61.5"/><line x1="22.9" y1="56.9" x2="21.7" y2="60.2"/><line class="m" x1="19.8" y1="53.2" x2="17.0" y2="58.0"/><line x1="15.0" y1="52.3" x2="12.7" y2="55.0"/><line x1="11.7" y1="49.0" x2="9.0" y2="51.3"/><line x1="9.1" y1="45.2" x2="6.0" y2="47.0"/><line x1="7.1" y1="41.1" x2="3.8" y2="42.3"/><line x1="5.9" y1="36.6" x2="2.5" y2="37.2"/><line class="m" x1="7.5" y1="32.0" x2="2.0" y2="32.0"/><line x1="5.9" y1="27.4" x2="2.5" y2="26.8"/><line x1="7.1" y1="22.9" x2="3.8" y2="21.7"/><line x1="9.1" y1="18.7" x2="6.0" y2="17.0"/><line x1="11.7" y1="15.0" x2="9.0" y2="12.7"/><line x1="15.0" y1="11.7" x2="12.7" y2="9.0"/><line class="m" x1="19.7" y1="10.8" x2="17.0" y2="6.0"/><line x1="22.9" y1="7.1" x2="21.7" y2="3.8"/><line x1="27.4" y1="5.9" x2="26.8" y2="2.5"/><line x1="32.0" y1="5.5" x2="32.0" y2="2.0"/><line x1="36.6" y1="5.9" x2="37.2" y2="2.5"/><line x1="41.1" y1="7.1" x2="42.3" y2="3.8"/><line class="m" x1="44.2" y1="10.8" x2="47.0" y2="6.0"/><line x1="49.0" y1="11.7" x2="51.3" y2="9.0"/><line x1="52.3" y1="15.0" x2="55.0" y2="12.7"/><line x1="54.9" y1="18.7" x2="58.0" y2="17.0"/><line x1="56.9" y1="22.9" x2="60.2" y2="21.7"/><line x1="58.1" y1="27.4" x2="61.5" y2="26.8"/></g></svg><svg class="d-ndl" viewBox="0 0 60 220"><use href="#ndl"/></svg></span></span>
-        <span class="d-tt"><strong>Varejo, Franquias &amp; Agências</strong><small>Crescimento, expansão e aquisição</small></span>
-      </button>
-      <button type="button" class="door gi" style="--gd:.82" data-set-lens="financeiro">
-        <span class="d-top"><span class="d-k"><i></i>Financeiro</span><span class="d-go" aria-hidden="true"><svg class="d-dial" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" class="d-hub"/><g><line class="m" x1="56.5" y1="32.0" x2="62.0" y2="32.0"/><line x1="58.1" y1="36.6" x2="61.5" y2="37.2"/><line x1="56.9" y1="41.1" x2="60.2" y2="42.3"/><line x1="54.9" y1="45.2" x2="58.0" y2="47.0"/><line x1="52.3" y1="49.0" x2="55.0" y2="51.3"/><line x1="49.0" y1="52.3" x2="51.3" y2="55.0"/><line class="m" x1="44.2" y1="53.2" x2="47.0" y2="58.0"/><line x1="41.1" y1="56.9" x2="42.3" y2="60.2"/><line x1="36.6" y1="58.1" x2="37.2" y2="61.5"/><line x1="32.0" y1="58.5" x2="32.0" y2="62.0"/><line x1="27.4" y1="58.1" x2="26.8" y2="61.5"/><line x1="22.9" y1="56.9" x2="21.7" y2="60.2"/><line class="m" x1="19.8" y1="53.2" x2="17.0" y2="58.0"/><line x1="15.0" y1="52.3" x2="12.7" y2="55.0"/><line x1="11.7" y1="49.0" x2="9.0" y2="51.3"/><line x1="9.1" y1="45.2" x2="6.0" y2="47.0"/><line x1="7.1" y1="41.1" x2="3.8" y2="42.3"/><line x1="5.9" y1="36.6" x2="2.5" y2="37.2"/><line class="m" x1="7.5" y1="32.0" x2="2.0" y2="32.0"/><line x1="5.9" y1="27.4" x2="2.5" y2="26.8"/><line x1="7.1" y1="22.9" x2="3.8" y2="21.7"/><line x1="9.1" y1="18.7" x2="6.0" y2="17.0"/><line x1="11.7" y1="15.0" x2="9.0" y2="12.7"/><line x1="15.0" y1="11.7" x2="12.7" y2="9.0"/><line class="m" x1="19.7" y1="10.8" x2="17.0" y2="6.0"/><line x1="22.9" y1="7.1" x2="21.7" y2="3.8"/><line x1="27.4" y1="5.9" x2="26.8" y2="2.5"/><line x1="32.0" y1="5.5" x2="32.0" y2="2.0"/><line x1="36.6" y1="5.9" x2="37.2" y2="2.5"/><line x1="41.1" y1="7.1" x2="42.3" y2="3.8"/><line class="m" x1="44.2" y1="10.8" x2="47.0" y2="6.0"/><line x1="49.0" y1="11.7" x2="51.3" y2="9.0"/><line x1="52.3" y1="15.0" x2="55.0" y2="12.7"/><line x1="54.9" y1="18.7" x2="58.0" y2="17.0"/><line x1="56.9" y1="22.9" x2="60.2" y2="21.7"/><line x1="58.1" y1="27.4" x2="61.5" y2="26.8"/></g></svg><svg class="d-ndl" viewBox="0 0 60 220"><use href="#ndl"/></svg></span></span>
-        <span class="d-tt"><strong>Cobrança, Bancos &amp; Financeiras</strong><small>Operação, crédito e risco</small></span>
-      </button>
-    </div>
-    <p class="g-note gi" style="--gd:1">Dá para trocar de segmento quando quiser, no topo da página, ou <button type="button" id="gateAll" class="g-all">ver a página completa</button>.</p>
-  </div>
-  <div class="g-build" aria-live="polite">
-    <div class="g-mark"><div class="cps" aria-hidden="true"><svg class="cps-face" viewBox="0 0 200 200"><circle class="cps-bz" cx="100" cy="100" r="88"/><circle class="cps-arc" cx="100" cy="100" r="88" pathLength="360" transform="rotate(-90 100 100)"/><g class="cps-tk"></g><circle class="cps-in" cx="100" cy="100" r="58"/><text class="cps-c cps-n" x="100" y="38">N</text><text class="cps-c" x="164" y="104">L</text><text class="cps-c" x="100" y="170">S</text><text class="cps-c" x="36" y="104">O</text></svg><span class="cps-ptr"><i></i></span><span class="cps-val"><b>0</b>°</span><span class="cps-lg"><svg class="lg" viewBox="0 0 46 26"><use href="#lg-iu360"/></svg></span></div></div>
-    <p class="g-bt"><span>Personalizando para</span><b></b></p>
-    <ol class="g-steps"><li></li><li></li><li></li><li></li></ol>
-  </div>
-</div>
-
 <canvas id="universe" aria-hidden="true"></canvas>
 <span class="progress" id="progress" aria-hidden="true"></span>
 
 <header class="top">
   <a class="skip" href="#inicio" data-go="0">Pular para o conteúdo</a>
   <a href="#inicio" class="logo" data-go="0" aria-label="IU360 — início"><svg class="lg" viewBox="0 0 46 26" role="img" aria-label="IU360"><use href="#lg-iu360"/></svg></a>
-  <nav class="chapters" id="chapters" aria-label="Seções">
-    <div class="grp"><a href="#dimensoes" data-go="1" data-grp="1,2,3">Como funciona<svg class="ic cv" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></a><div class="sub"><a href="#dimensoes" data-go="1">O dado em 4 dimensões</a><a href="#desafios" data-go="2">Desafios</a><a href="#diferenca" data-go="3">A diferença</a></div></div>
-    <div class="grp"><a href="#solucoes" data-go="4" data-grp="4,5,6">Soluções<svg class="ic cv" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></a><div class="sub"><a href="#solucoes" data-go="4">Soluções modulares</a><a href="#resultados" data-go="5">Resultados</a><a href="#diferenciais" data-go="6">Diferenciais</a></div></div>
-    <div class="grp"><a href="#ecossistema" data-go="7" data-grp="7,8">Sobre a IU360<svg class="ic cv" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></a><div class="sub"><a href="#ecossistema" data-go="7">Ecossistema Grupo 360</a><a href="#confianca" data-go="8">Governança</a></div></div>
-    <div class="grp"><a href="#contato" data-go="9" data-grp="9,10">Contato<svg class="ic cv" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></a><div class="sub"><a href="#contato" data-go="9">Falar com a equipe</a><a href="#faq" data-go="10">Dúvidas frequentes</a></div></div>
-    <i class="chapters-bar" aria-hidden="true"></i>
-  </nav>
-  <div class="seg" role="group" aria-label="Visão do conteúdo">
-    <button type="button" data-set-lens="varejo" aria-pressed="true">Varejo</button>
-    <button type="button" data-set-lens="financeiro" aria-pressed="false">Financeiro</button>
-  </div>
-  <a href="#contato" data-go="9" class="btn btn-p">Agendar diagnóstico</a>
+  <nav class="chapters" id="chapters" hidden style="display:none" aria-hidden="true"><i class="chapters-bar"></i></nav>
+  <a href="#inicio" data-go="0" data-cta class="btn btn-p"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span></a>
 </header>
 
 <main>
@@ -2487,17 +2562,32 @@ html.cel .m-door strong{color:#F4F4F4}
 <section class="scene on" id="inicio" data-name="Início">
  <div class="hero-ndl" aria-hidden="true"><svg class="ndl-a" viewBox="0 0 60 220"><use href="#ndl"/></svg><svg class="ndl-b" viewBox="0 0 60 220"><use href="#ndl"/></svg></div>
  <div class="horizon" aria-hidden="true"><i class="sweep"></i></div>
- <div class="sc-scroll"><div class="sc-in center" id="s-hero">
-  <div class="veil" style="display:grid;gap:clamp(12px,2.2vh,24px);justify-items:center">
-    <p class="mono hero-eb a" style="--d:0">Dados direto da fonte</p>
-    <h1 class="a" style="--d:1" data-only="varejo">Dados confiáveis para vender a quem tem <em>perfil de comprar</em></h1>
-    <h1 class="a" style="--d:1" data-only="financeiro">Dados confiáveis para <em>cobrar de quem pode pagar</em></h1>
+ <div class="sc-scroll"><div class="sc-in" id="s-hero">
+  <div class="hx">
+   <div class="hx-l veil">
+    <p class="mono hero-eb a" style="--d:0" data-only="varejo">Para varejo, franquias e agências</p>
+    <p class="mono hero-eb a" style="--d:0" data-only="financeiro">Para cobrança, bancos e financeiras</p>
+    <h1 class="a" style="--d:1" data-only="varejo">Faça o <em>diagnóstico gratuito</em> da sua base de dados</h1>
+    <h1 class="a" style="--d:1" data-only="financeiro">Faça um <em>teste gratuito</em> em 1% da sua base</h1>
     <p class="lead a" style="--d:2" data-only="varejo">Há mais de 12 anos, a IU360 mostra quem são os seus clientes mais rentáveis e onde estão os próximos.</p>
-    <p class="lead a" style="--d:2" data-only="financeiro">Atualização cadastral direto da fonte e scores de cobrança para a sua operação evitar contatos inválidos e reduzir custos.</p>
-  </div>
-  <div class="cta-row a" style="--d:3">
-    <a href="#contato" data-go="9" class="btn btn-p">Agendar diagnóstico <svg class="ic"><use href="#i-arrow"/></svg></a>
-    <a href="#dimensoes" data-go="1" class="btn btn-g">Ver como funciona</a>
+    <p class="lead a" style="--d:2" data-only="financeiro">Rodamos atualização cadastral direto da fonte e scores de cobrança em 1% da sua base, sem custo, para você medir o ganho de contato antes de contratar.</p>
+   </div>
+   <div class="hx-r">
+      <form id="lead" class="glass" novalidate>
+        <div class="f full"><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" autocomplete="name" required></div>
+        <div class="f"><label for="email">E-mail corporativo</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@empresa.com.br" required></div>
+        <div class="f"><label for="fone">WhatsApp direto</label><input id="fone" name="fone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required></div>
+        <div class="f"><label for="cargo">Cargo / Função</label><select id="cargo" name="cargo" required><option value="">Selecione</option><option>C-Level / Sócio</option><option>Diretoria</option><option>Gerência</option><option>Coordenação / Especialista</option><option>Outro</option></select></div>
+        <div class="f"><label for="segmento">Segmento principal</label><select id="segmento" name="segmento" required><option value="">Selecione</option><option value="varejo">Varejo, Franquias &amp; Agências</option><option value="financeiro">Cobrança, Bancos &amp; Financeiras</option><option value="outro">Outro segmento</option></select></div>
+        <fieldset class="full"><legend>Faturamento anual</legend><div class="radios">
+          <label><input type="radio" name="fat" value="1-5" required><span>R$1M a R$5M</span></label>
+          <label><input type="radio" name="fat" value="5-10"><span>R$5M a R$10M</span></label>
+          <label><input type="radio" name="fat" value="10-50+"><span>R$10M a R$50M +</span></label></div></fieldset>
+        <div class="full"><button class="btn btn-p" type="submit"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+        <p class="fine full" id="formMsg" role="status">Ao enviar, suas informações serão tratadas conforme a LGPD.</p>
+        <div class="sent" role="status"><span class="ok" style="width:56px;height:56px"><svg class="ic" style="width:26px;height:26px"><use href="#i-check"/></svg></span><h3 style="font-size:24px">Pedido registrado.</h3><p style="color:var(--ink-2);max-width:36ch">Nosso especialista entrará em contato pelo WhatsApp informado <span data-only="varejo">para agendar a reunião.</span><span data-only="financeiro">para combinar o seu teste gratuito.</span></p></div>
+      </form>
+   </div>
   </div>
   <div class="stats a" style="--d:4">
     <div><strong>+<b>255</b> milhões</strong><span>de perfis de pessoas físicas mapeadas</span></div>
@@ -2508,30 +2598,10 @@ html.cel .m-door strong{color:#F4F4F4}
  </div></div>
 </section>
 
-<section class="scene stage" id="dimensoes" data-name="O dado em 4 dimensões">
- <div class="sc-scroll"><div class="sc-in">
-  <div class="d4">
-    <div class="dims a">
-      <article class="dim on"><h2>Tudo começa <em>na origem.</em></h2><p class="lead">Captação e validação direta na fonte oficial e nas operadoras, sem cadastros reciclados de terceiros.</p><div class="fact"><strong>+255M e +70M</strong><span>perfis de pessoas físicas e empresas mapeadas continuamente</span></div></article>
-      <article class="dim"><h2>Do ruído <em>à ordem.</em></h2><p class="lead">Padronização, higienização e enriquecimento que eliminam duplicidades e garantem confiabilidade à sua base.</p><div class="fact"><strong>22–35%</strong><span>é a perda anual de precisão cadastral no modelo tradicional</span></div></article>
-      <article class="dim"><h2>Padrões que <em>viram decisão.</em></h2><p class="lead">Clusters sob medida e scores para venda, cobrança, risco e fraude.</p><div class="fact"><strong>Do cadastro ao score</strong><span>soluções em dados para venda, cobrança, risco e fraude</span></div></article>
-      <article class="dim"><h2>Dado vivo, <em>todos os dias.</em></h2><p class="lead">Atualização diária e máxima completude cadastral.</p><div class="fact"><strong>&lt;180ms</strong><span>de tempo de resposta nas consultas via API</span></div></article>
-    </div>
-  </div>
-  <div class="tabs a" style="--d:2" role="tablist" aria-label="Dimensões do dado">
-    <button class="tab glass" role="tab" aria-selected="true"><span class="mono">01</span><strong>Fonte</strong></button>
-    <button class="tab glass" role="tab" aria-selected="false"><span class="mono">02</span><strong>Qualidade</strong></button>
-    <button class="tab glass" role="tab" aria-selected="false"><span class="mono">03</span><strong>Inteligência</strong></button>
-    <button class="tab glass" role="tab" aria-selected="false"><span class="mono">04</span><strong>Tempo</strong></button>
-  </div>
- </div></div>
-</section>
-
 <section class="scene" id="desafios" data-name="Desafios">
  <div class="sc-scroll"><div class="sc-in">
   <div class="chx" data-only="varejo">
-    <div class="ch-head"><div style="display:grid;gap:14px"><h2 class="a" style="--d:1;max-width:none">Seu crescimento pede <em>dados à altura.</em></h2></div>
-      <div class="ch-ctrl a" style="--d:2"><span class="ch-count mono"><b>01</b> / 05</span><div class="ch-dots"></div><div class="arrows"><button type="button" class="ch-prev" aria-label="Desafio anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="ch-next" aria-label="Próximo desafio"><svg class="ic"><use href="#i-right"/></svg></button></div></div></div>
+    <div class="ch-head"><div style="display:grid;gap:14px"><h2 class="a" style="--d:1;max-width:none">Seu crescimento pede <em>dados à altura.</em></h2></div></div>
     <div class="ch-track a" style="--d:3" role="list" aria-label="Desafios">
       <article class="ch" role="listitem"><div class="ch-art"><svg viewBox="0 0 240 160" aria-hidden="true"><ellipse cx="120" cy="106" rx="98" ry="41.2" fill="none" stroke="#3F3F3F" stroke-width="0.9" stroke-opacity="0.45"/><line x1="221" y1="106" x2="229" y2="106" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.55" stroke-linecap="round"/><line x1="220.1" y1="111.5" x2="223.6" y2="111.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="217.6" y1="117" x2="220.9" y2="117.4" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="213.3" y1="122.2" x2="216.5" y2="122.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="207.5" y1="127.2" x2="210.5" y2="127.9" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="200.1" y1="131.8" x2="202.9" y2="132.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="191.4" y1="136" x2="193.9" y2="137" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="181.5" y1="139.7" x2="183.6" y2="140.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="170.5" y1="142.7" x2="172.2" y2="144" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="158.7" y1="145.2" x2="160" y2="146.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="146.1" y1="147" x2="147" y2="148.4" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="133.2" y1="148.1" x2="133.6" y2="149.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="120" y1="148.4" x2="120" y2="151.8" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.55" stroke-linecap="round"/><line x1="106.8" y1="148.1" x2="106.4" y2="149.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="93.9" y1="147" x2="93" y2="148.4" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="81.3" y1="145.2" x2="80" y2="146.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="69.5" y1="142.7" x2="67.8" y2="144" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="58.5" y1="139.7" x2="56.4" y2="140.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="48.6" y1="136" x2="46.1" y2="137" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="39.9" y1="131.8" x2="37.1" y2="132.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="32.5" y1="127.2" x2="29.5" y2="127.9" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="26.7" y1="122.2" x2="23.5" y2="122.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="22.4" y1="117" x2="19.1" y2="117.4" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="19.9" y1="111.5" x2="16.4" y2="111.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="19" y1="106" x2="11" y2="106" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.55" stroke-linecap="round"/><line x1="19.9" y1="100.5" x2="16.4" y2="100.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="22.4" y1="95" x2="19.1" y2="94.6" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="26.7" y1="89.8" x2="23.5" y2="89.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="32.5" y1="84.8" x2="29.5" y2="84.1" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="39.9" y1="80.2" x2="37.1" y2="79.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="48.6" y1="76" x2="46.1" y2="75" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="58.5" y1="72.3" x2="56.4" y2="71.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="69.5" y1="69.3" x2="67.7" y2="68" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="81.3" y1="66.8" x2="80" y2="65.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="93.9" y1="65" x2="93" y2="63.6" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="106.8" y1="63.9" x2="106.4" y2="62.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="120" y1="63.6" x2="120" y2="60.2" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.55" stroke-linecap="round"/><line x1="133.2" y1="63.9" x2="133.6" y2="62.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="146.1" y1="65" x2="147" y2="63.6" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="158.7" y1="66.8" x2="160" y2="65.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="170.5" y1="69.3" x2="172.2" y2="68" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="181.5" y1="72.3" x2="183.6" y2="71.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="191.4" y1="76" x2="193.9" y2="75" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="200.1" y1="80.2" x2="202.9" y2="79.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="207.5" y1="84.8" x2="210.5" y2="84.1" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="213.3" y1="89.8" x2="216.5" y2="89.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="217.6" y1="95" x2="220.9" y2="94.6" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><line x1="220.1" y1="100.5" x2="223.6" y2="100.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.25" stroke-linecap="round"/><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="40" cy="107.8" r="2.8"/><path d="M34.7 115.6 Q34.7 111.5 40 111.5 Q45.3 111.5 45.3 115.6 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="54" cy="92.5" r="2.8"/><path d="M48.7 100.3 Q48.7 96.2 54 96.2 Q59.3 96.2 59.3 100.3 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="60" cy="121.4" r="2.8"/><path d="M54.7 129.2 Q54.7 125.1 60 125.1 Q65.3 125.1 65.3 129.2 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="76" cy="104.4" r="2.8"/><path d="M70.7 112.2 Q70.7 108.1 76 108.1 Q81.3 108.1 81.3 112.2 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="80" cy="82.3" r="2.8"/><path d="M74.7 90.1 Q74.7 86 80 86 Q85.3 86 85.3 90.1 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="94" cy="124.8" r="2.8"/><path d="M88.7 132.6 Q88.7 128.5 94 128.5 Q99.3 128.5 99.3 132.6 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="100" cy="95.9" r="2.8"/><path d="M94.7 103.7 Q94.7 99.6 100 99.6 Q105.3 99.6 105.3 103.7 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="116" cy="78.9" r="2.8"/><path d="M110.7 86.7 Q110.7 82.6 116 82.6 Q121.3 82.6 121.3 86.7 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="118" cy="116.3" r="2.8"/><path d="M112.7 124.1 Q112.7 120 118 120 Q123.3 120 123.3 124.1 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="198" cy="106.1" r="2.8"/><path d="M192.7 113.9 Q192.7 109.8 198 109.8 Q203.3 109.8 203.3 113.9 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="190" cy="87.4" r="2.8"/><path d="M184.7 95.2 Q184.7 91.1 190 91.1 Q195.3 91.1 195.3 95.2 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="184" cy="123.1" r="2.8"/><path d="M178.7 130.9 Q178.7 126.8 184 126.8 Q189.3 126.8 189.3 130.9 Z"/></g><g opacity="1" fill="#fff" stroke="#606060" stroke-width="1"><circle cx="208" cy="97.6" r="2.8"/><path d="M202.7 105.4 Q202.7 101.3 208 101.3 Q213.3 101.3 213.3 105.4 Z"/></g><ellipse cx="156" cy="111" rx="34" ry="14.5" fill="rgba(242,147,0,.10)" stroke="#F29300" stroke-width="1.6" stroke-opacity="1"/><g class="pulse"><ellipse cx="156" cy="111" rx="34" ry="14.5" fill="none" stroke="#F29300" stroke-width="1" stroke-opacity="0.5"/></g><g class="blink" style="--i:0" opacity="1" fill="#F29300"><circle cx="138" cy="101.9" r="3.1"/><path d="M132.2 110.5 Q132.2 106 138 106 Q143.8 106 143.8 110.5 Z"/></g><g class="blink" style="--i:1" opacity="1" fill="#F29300"><circle cx="150" cy="94.9" r="3.1"/><path d="M144.2 103.5 Q144.2 99 150 99 Q155.8 99 155.8 103.5 Z"/></g><g class="blink" style="--i:2" opacity="1" fill="#F29300"><circle cx="164" cy="102.9" r="3.1"/><path d="M158.2 111.5 Q158.2 107 164 107 Q169.8 107 169.8 111.5 Z"/></g><g class="blink" style="--i:3" opacity="1" fill="#F29300"><circle cx="175" cy="95.9" r="3.1"/><path d="M169.2 104.5 Q169.2 100 175 100 Q180.8 100 180.8 104.5 Z"/></g><g class="blink" style="--i:4" opacity="1" fill="#F29300"><circle cx="156" cy="109.9" r="3.1"/><path d="M150.2 118.5 Q150.2 114 156 114 Q161.8 114 161.8 118.5 Z"/></g><path d="M92 50 L122 106 L190 106 Z" fill="#F29300" fill-opacity=".07"/><path class="draw" d="M92 50 L122 106 M92 50 L190 106" fill="none" stroke="#F29300" stroke-width=".9" stroke-opacity=".7" stroke-dasharray="2 3"/><g class="float"><polygon points="99,33.1 91.4,48.3 73,54.9 82.7,37.9" fill="#F29300" stroke="#F29300" stroke-width=".6" stroke-linejoin="round"/><polygon points="92.8,38.3 86.6,47.9 82.3,42.7" fill="#F4F4F4"/></g></svg></div><div class="ch-body" data-n="01"><h3>Campanhas para audiências aderentes</h3><p>Em vez de falar com quem não compra, <b>invista em campanhas que atingem audiências aderentes</b> e gere vendas qualificadas.</p></div></article>
       <article class="ch" role="listitem"><div class="ch-art"><svg viewBox="0 0 240 160" aria-hidden="true"><polygon points="120,69 226,114 120,159 14,114" fill="none" stroke="#3F3F3F" stroke-width="0.7" stroke-opacity="0.45" stroke-linejoin="round"/><line x1="31.7" y1="106.5" x2="137.7" y2="151.5" stroke="#3F3F3F" stroke-width="0.5" stroke-opacity="0.16" stroke-linecap="round"/><line x1="31.7" y1="121.5" x2="137.7" y2="76.5" stroke="#3F3F3F" stroke-width="0.5" stroke-opacity="0.16" stroke-linecap="round"/><line x1="49.3" y1="99" x2="155.3" y2="144" stroke="#3F3F3F" stroke-width="0.5" stroke-opacity="0.16" stroke-linecap="round"/><line x1="49.3" y1="129" x2="155.3" y2="84" stroke="#3F3F3F" stroke-width="0.5" stroke-opacity="0.16" stroke-linecap="round"/><line x1="67" y1="91.5" x2="173" y2="136.5" stroke="#3F3F3F" stroke-width="0.5" stroke-opacity="0.16" stroke-linecap="round"/><line x1="67" y1="136.5" x2="173" y2="91.5" stroke="#3F3F3F" stroke-width="0.5" stroke-opacity="0.16" stroke-linecap="round"/><line x1="84.7" y1="84" x2="190.7" y2="129" stroke="#3F3F3F" stroke-width="0.5" stroke-opacity="0.16" stroke-linecap="round"/><line x1="84.7" y1="144" x2="190.7" y2="99" stroke="#3F3F3F" stroke-width="0.5" stroke-opacity="0.16" stroke-linecap="round"/><line x1="102.3" y1="76.5" x2="208.3" y2="121.5" stroke="#3F3F3F" stroke-width="0.5" stroke-opacity="0.16" stroke-linecap="round"/><line x1="102.3" y1="151.5" x2="208.3" y2="106.5" stroke="#3F3F3F" stroke-width="0.5" stroke-opacity="0.16" stroke-linecap="round"/><ellipse cx="111.5" cy="90.6" rx="14" ry="5.9" fill="none" stroke="#606060" stroke-width="0.8" stroke-opacity="0.35"/><g class="grow" style="--i:1"><ellipse cx="111.5" cy="90.2" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.1"/><ellipse cx="111.5" cy="87.8" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.3"/><ellipse cx="111.5" cy="85.4" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.5"/><ellipse cx="111.5" cy="83" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.6"/><ellipse cx="111.5" cy="80.6" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="1.4" stroke-opacity="1"/></g><ellipse cx="175.1" cy="110.4" rx="14" ry="5.9" fill="none" stroke="#606060" stroke-width="0.8" stroke-opacity="0.35"/><g class="grow" style="--i:3"><ellipse cx="175.1" cy="109.6" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.2"/><ellipse cx="175.1" cy="107.2" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.4"/><ellipse cx="175.1" cy="104.8" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.6"/><ellipse cx="175.1" cy="102.4" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="1.4" stroke-opacity="1"/></g><ellipse cx="122.1" cy="113.1" rx="19" ry="8" fill="none" stroke="#F29300" stroke-width="0.8" stroke-opacity="0.55" stroke-dasharray="2 2.5"/><g class="grow" style="--i:4"><ellipse cx="122.1" cy="113.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0"/><ellipse cx="122.1" cy="111.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0"/><ellipse cx="122.1" cy="109.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.1"/><ellipse cx="122.1" cy="107.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.1"/><ellipse cx="122.1" cy="105.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.1"/><ellipse cx="122.1" cy="103.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.1"/><ellipse cx="122.1" cy="101.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.2"/><ellipse cx="122.1" cy="99.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.2"/><ellipse cx="122.1" cy="97.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.2"/><ellipse cx="122.1" cy="95.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.3"/><ellipse cx="122.1" cy="93.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.3"/><ellipse cx="122.1" cy="91.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.3"/><ellipse cx="122.1" cy="89.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.3"/><ellipse cx="122.1" cy="87.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.4"/><ellipse cx="122.1" cy="85.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.4"/><ellipse cx="122.1" cy="83.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.4"/><ellipse cx="122.1" cy="81.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.4"/><ellipse cx="122.1" cy="79.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.5"/><ellipse cx="122.1" cy="77.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.5"/><ellipse cx="122.1" cy="75.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.5"/><ellipse cx="122.1" cy="73.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.6"/><ellipse cx="122.1" cy="71.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.6"/><ellipse cx="122.1" cy="69.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.6"/><ellipse cx="122.1" cy="67.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.7"/><ellipse cx="122.1" cy="65.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.7"/><ellipse cx="122.1" cy="63.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.7"/><ellipse cx="122.1" cy="61.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.7"/><ellipse cx="122.1" cy="59.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.8"/><ellipse cx="122.1" cy="57.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.8"/><ellipse cx="122.1" cy="55.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.8"/><ellipse cx="122.1" cy="53.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="0.45" stroke-opacity="0.9"/><ellipse cx="122.1" cy="51.1" rx="14" ry="5.9" fill="none" stroke="#F29300" stroke-width="2.4" stroke-opacity="1"/></g><ellipse cx="67" cy="116.7" rx="14" ry="5.9" fill="none" stroke="#606060" stroke-width="0.8" stroke-opacity="0.35"/><g class="grow" style="--i:0"><ellipse cx="67" cy="116.7" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.1"/><ellipse cx="67" cy="114.3" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.2"/><ellipse cx="67" cy="111.9" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.4"/><ellipse cx="67" cy="109.5" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.5"/><ellipse cx="67" cy="107.1" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.7"/><ellipse cx="67" cy="104.7" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="1.4" stroke-opacity="1"/></g><ellipse cx="128.5" cy="135.6" rx="14" ry="5.9" fill="none" stroke="#606060" stroke-width="0.8" stroke-opacity="0.35"/><g class="grow" style="--i:2"><ellipse cx="128.5" cy="134" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.1"/><ellipse cx="128.5" cy="131.6" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.2"/><ellipse cx="128.5" cy="129.2" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.3"/><ellipse cx="128.5" cy="126.8" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.4"/><ellipse cx="128.5" cy="124.4" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.6"/><ellipse cx="128.5" cy="122" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="0.45" stroke-opacity="0.7"/><ellipse cx="128.5" cy="119.6" rx="9" ry="3.8" fill="none" stroke="#606060" stroke-width="1.4" stroke-opacity="1"/></g><g class="float"><polygon points="122.1,14.1 128.1,27.9 122.1,44.1 116.1,27.9" fill="#F29300" stroke="#F29300" stroke-width=".6" stroke-linejoin="round"/><polygon points="122.1,21.3 125.1,30.9 119.1,30.9" fill="#F4F4F4"/></g></svg></div><div class="ch-body" data-n="02"><h3>Expansão guiada por perfil rentável</h3><p>Antes de abrir uma nova unidade, <b>saiba quais perfis de cliente</b> geram mais receita e rentabilidade na sua rede.</p></div></article>
@@ -2541,8 +2611,7 @@ html.cel .m-door strong{color:#F4F4F4}
     </div>
   </div>
   <div class="chx" data-only="financeiro">
-    <div class="ch-head"><div style="display:grid;gap:14px"><h2 class="a" style="--d:1;max-width:none">Menos discador, <em>mais contato efetivo.</em></h2></div>
-      <div class="ch-ctrl a" style="--d:2"><span class="ch-count mono"><b>01</b> / 05</span><div class="ch-dots"></div><div class="arrows"><button type="button" class="ch-prev" aria-label="Desafio anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="ch-next" aria-label="Próximo desafio"><svg class="ic"><use href="#i-right"/></svg></button></div></div></div>
+    <div class="ch-head"><div style="display:grid;gap:14px"><h2 class="a" style="--d:1;max-width:none">Menos discador, <em>mais contato efetivo.</em></h2></div></div>
     <div class="ch-track a" style="--d:3" role="list" aria-label="Desafios">
       <article class="ch" role="listitem"><div class="ch-art"><svg viewBox="0 0 240 160" aria-hidden="true"><ellipse cx="120" cy="130" rx="92" ry="38.6" fill="none" stroke="#3F3F3F" stroke-width="0.9" stroke-opacity="0.45"/><line x1="215" y1="130" x2="223" y2="130" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.5" stroke-linecap="round"/><line x1="214.2" y1="135.2" x2="217.7" y2="135.4" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="211.8" y1="140.3" x2="215.1" y2="140.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="207.8" y1="145.3" x2="211" y2="145.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="202.3" y1="149.9" x2="205.3" y2="150.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="195.4" y1="154.3" x2="198.1" y2="155.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="187.2" y1="158.2" x2="189.7" y2="159.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="177.8" y1="161.7" x2="180" y2="162.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="167.5" y1="164.6" x2="169.2" y2="165.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="156.4" y1="166.9" x2="157.7" y2="168.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="144.6" y1="168.5" x2="145.5" y2="170" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="132.4" y1="169.6" x2="132.9" y2="171" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="120" y1="169.9" x2="120" y2="173.3" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.5" stroke-linecap="round"/><line x1="107.6" y1="169.6" x2="107.1" y2="171" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="95.4" y1="168.5" x2="94.5" y2="170" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="83.6" y1="166.9" x2="82.3" y2="168.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="72.5" y1="164.6" x2="70.8" y2="165.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="62.2" y1="161.7" x2="60" y2="162.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="52.8" y1="158.2" x2="50.3" y2="159.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="44.6" y1="154.3" x2="41.9" y2="155.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="37.7" y1="149.9" x2="34.7" y2="150.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="32.2" y1="145.3" x2="29" y2="145.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="28.2" y1="140.3" x2="24.9" y2="140.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="25.8" y1="135.2" x2="22.3" y2="135.4" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="25" y1="130" x2="17" y2="130" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.5" stroke-linecap="round"/><line x1="25.8" y1="124.8" x2="22.3" y2="124.6" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="28.2" y1="119.7" x2="24.9" y2="119.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="32.2" y1="114.7" x2="29" y2="114.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="37.7" y1="110" x2="34.7" y2="109.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="44.6" y1="105.7" x2="41.9" y2="104.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="52.8" y1="101.8" x2="50.3" y2="100.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="62.2" y1="98.3" x2="60" y2="97.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="72.5" y1="95.4" x2="70.7" y2="94.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="83.6" y1="93.1" x2="82.3" y2="91.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="95.4" y1="91.5" x2="94.5" y2="90" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="107.6" y1="90.4" x2="107.1" y2="89" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="120" y1="90.1" x2="120" y2="86.7" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.5" stroke-linecap="round"/><line x1="132.4" y1="90.4" x2="132.9" y2="89" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="144.6" y1="91.5" x2="145.5" y2="90" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="156.4" y1="93.1" x2="157.7" y2="91.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="167.5" y1="95.4" x2="169.2" y2="94.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="177.8" y1="98.3" x2="180" y2="97.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="187.2" y1="101.8" x2="189.7" y2="100.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="195.4" y1="105.7" x2="198.1" y2="104.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="202.3" y1="110" x2="205.3" y2="109.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="207.8" y1="114.7" x2="211" y2="114.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="211.8" y1="119.7" x2="215.1" y2="119.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><line x1="214.2" y1="124.8" x2="217.7" y2="124.6" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.2" stroke-linecap="round"/><rect x="58" y="33.4" width="124" height="108" rx="10" fill="none" stroke="#3F3F3F" stroke-width=".55" stroke-opacity="0"/><rect x="58" y="31.2" width="124" height="108" rx="10" fill="none" stroke="#3F3F3F" stroke-width=".55" stroke-opacity="0.1"/><rect x="58" y="29" width="124" height="108" rx="10" fill="none" stroke="#3F3F3F" stroke-width=".55" stroke-opacity="0.1"/><rect x="58" y="26.8" width="124" height="108" rx="10" fill="none" stroke="#3F3F3F" stroke-width=".55" stroke-opacity="0.2"/><rect x="58" y="24.6" width="124" height="108" rx="10" fill="none" stroke="#3F3F3F" stroke-width=".55" stroke-opacity="0.2"/><rect x="58" y="22.4" width="124" height="108" rx="10" fill="none" stroke="#3F3F3F" stroke-width=".55" stroke-opacity="0.3"/><rect x="58" y="20.2" width="124" height="108" rx="10" fill="none" stroke="#3F3F3F" stroke-width=".55" stroke-opacity="0.3"/><rect x="58" y="18" width="124" height="108" rx="10" fill="#fff" stroke="#3F3F3F" stroke-width="1.1" stroke-opacity="0.35"/><path d="M66 29 q-2 2 0 5 q3 4.5 7.5 7 q3 2 5 0 l1 -1 l-3 -3 l-2 1.6 q-3.4 -1.6 -5 -5 l1.6 -2 l-3 -3 z" fill="none" stroke="#606060" stroke-width="1.1" stroke-linejoin="round"/><line x1="84" y1="34" x2="136" y2="34" stroke="#606060" stroke-width="1.6" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="3 3"/><line x1="82" y1="34" x2="140" y2="34" stroke="#606060" stroke-width="1.1" stroke-opacity="1" stroke-linecap="round"/><circle cx="170" cy="34" r="6" fill="#fff" stroke="#606060" stroke-width="1.1"/><line x1="167.7" y1="31.7" x2="172.3" y2="36.3" stroke="#606060" stroke-width="1.3" stroke-opacity="1" stroke-linecap="round"/><line x1="172.3" y1="31.7" x2="167.7" y2="36.3" stroke="#606060" stroke-width="1.3" stroke-opacity="1" stroke-linecap="round"/><path d="M66 48 q-2 2 0 5 q3 4.5 7.5 7 q3 2 5 0 l1 -1 l-3 -3 l-2 1.6 q-3.4 -1.6 -5 -5 l1.6 -2 l-3 -3 z" fill="none" stroke="#3F3F3F" stroke-width="1.1" stroke-linejoin="round"/><line x1="84" y1="53" x2="130" y2="53" stroke="#3F3F3F" stroke-width="1.8" stroke-opacity="0.7" stroke-linecap="round"/><circle cx="170" cy="53" r="6" fill="#F29300"/><path d="M167.5 53.1 L169.5 55.2 L172.8 51.2" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="62" width="136" height="20" rx="10" fill="#F29300"/><path d="M65.8 66.8 q-2.1 2.1 0 5.2 q3.2 4.7 7.9 7.4 q3.2 2.1 5.2 0 l1.1 -1.1 l-3.2 -3.2 l-2.1 1.7 q-3.6 -1.7 -5.2 -5.2 l1.7 -2.1 l-3.2 -3.2 z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><line x1="84" y1="72" x2="142" y2="72" stroke="#fff" stroke-width="2.4" stroke-opacity="1" stroke-linecap="round"/><circle cx="172" cy="72" r="6.5" fill="#fff"/><path d="M169.3 72.1 L171.5 74.3 L175 70" fill="none" stroke="#F29300" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path class="blink" style="--i:0" d="M194 66 q3.5 6 0 12" fill="none" stroke="#F29300" stroke-width="1.4" stroke-linecap="round"/><path class="blink" style="--i:1" d="M200 63.5 q4.5 8.5 0 17" fill="none" stroke="#F29300" stroke-width="1.4" stroke-linecap="round"/><path class="blink" style="--i:2" d="M206 61 q5.5 11 0 22" fill="none" stroke="#F29300" stroke-width="1.4" stroke-linecap="round"/><path d="M66 86 q-2 2 0 5 q3 4.5 7.5 7 q3 2 5 0 l1 -1 l-3 -3 l-2 1.6 q-3.4 -1.6 -5 -5 l1.6 -2 l-3 -3 z" fill="none" stroke="#606060" stroke-width="1.1" stroke-linejoin="round"/><line x1="84" y1="91" x2="136" y2="91" stroke="#606060" stroke-width="1.6" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="3 3"/><line x1="82" y1="91" x2="140" y2="91" stroke="#606060" stroke-width="1.1" stroke-opacity="1" stroke-linecap="round"/><circle cx="170" cy="91" r="6" fill="#fff" stroke="#606060" stroke-width="1.1"/><line x1="167.7" y1="88.7" x2="172.3" y2="93.3" stroke="#606060" stroke-width="1.3" stroke-opacity="1" stroke-linecap="round"/><line x1="172.3" y1="88.7" x2="167.7" y2="93.3" stroke="#606060" stroke-width="1.3" stroke-opacity="1" stroke-linecap="round"/><path d="M66 105 q-2 2 0 5 q3 4.5 7.5 7 q3 2 5 0 l1 -1 l-3 -3 l-2 1.6 q-3.4 -1.6 -5 -5 l1.6 -2 l-3 -3 z" fill="none" stroke="#3F3F3F" stroke-width="1.1" stroke-linejoin="round"/><line x1="84" y1="110" x2="130" y2="110" stroke="#3F3F3F" stroke-width="1.8" stroke-opacity="0.7" stroke-linecap="round"/><circle cx="170" cy="110" r="6" fill="#F29300"/><path d="M167.5 110.1 L169.5 112.2 L172.8 108.2" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ch-body" data-n="01"><h3>Números atualizados no discador</h3><p>Em vez de gastar discagem com números desatualizados, <b>ligue para números atualizados</b> e bloqueie chamadas para óbitos e terceiros.</p></div></article>
       <article class="ch" role="listitem"><div class="ch-art"><svg viewBox="0 0 240 160" aria-hidden="true"><ellipse cx="120" cy="108" rx="98" ry="41.2" fill="none" stroke="#3F3F3F" stroke-width="0.9" stroke-opacity="0.45"/><line x1="221" y1="108" x2="229" y2="108" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.52" stroke-linecap="round"/><line x1="220.1" y1="113.5" x2="223.6" y2="113.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="217.6" y1="119" x2="220.9" y2="119.4" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="213.3" y1="124.2" x2="216.5" y2="124.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="207.5" y1="129.2" x2="210.5" y2="129.9" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="200.1" y1="133.8" x2="202.9" y2="134.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="191.4" y1="138" x2="193.9" y2="139" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="181.5" y1="141.7" x2="183.6" y2="142.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="170.5" y1="144.7" x2="172.2" y2="146" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="158.7" y1="147.2" x2="160" y2="148.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="146.1" y1="149" x2="147" y2="150.4" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="133.2" y1="150.1" x2="133.6" y2="151.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="120" y1="150.4" x2="120" y2="153.8" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.52" stroke-linecap="round"/><line x1="106.8" y1="150.1" x2="106.4" y2="151.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="93.9" y1="149" x2="93" y2="150.4" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="81.3" y1="147.2" x2="80" y2="148.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="69.5" y1="144.7" x2="67.8" y2="146" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="58.5" y1="141.7" x2="56.4" y2="142.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="48.6" y1="138" x2="46.1" y2="139" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="39.9" y1="133.8" x2="37.1" y2="134.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="32.5" y1="129.2" x2="29.5" y2="129.9" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="26.7" y1="124.2" x2="23.5" y2="124.8" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="22.4" y1="119" x2="19.1" y2="119.4" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="19.9" y1="113.5" x2="16.4" y2="113.7" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="19" y1="108" x2="11" y2="108" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.52" stroke-linecap="round"/><line x1="19.9" y1="102.5" x2="16.4" y2="102.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="22.4" y1="97" x2="19.1" y2="96.6" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="26.7" y1="91.8" x2="23.5" y2="91.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="32.5" y1="86.8" x2="29.5" y2="86.1" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="39.9" y1="82.2" x2="37.1" y2="81.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="48.6" y1="78" x2="46.1" y2="77" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="58.5" y1="74.3" x2="56.4" y2="73.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="69.5" y1="71.3" x2="67.7" y2="70" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="81.3" y1="68.8" x2="80" y2="67.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="93.9" y1="67" x2="93" y2="65.6" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="106.8" y1="65.9" x2="106.4" y2="64.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="120" y1="65.6" x2="120" y2="62.2" stroke="#3F3F3F" stroke-width="1" stroke-opacity="0.52" stroke-linecap="round"/><line x1="133.2" y1="65.9" x2="133.6" y2="64.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="146.1" y1="67" x2="147" y2="65.6" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="158.7" y1="68.8" x2="160" y2="67.5" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="170.5" y1="71.3" x2="172.2" y2="70" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="181.5" y1="74.3" x2="183.6" y2="73.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="191.4" y1="78" x2="193.9" y2="77" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="200.1" y1="82.2" x2="202.9" y2="81.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="207.5" y1="86.8" x2="210.5" y2="86.1" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="213.3" y1="91.8" x2="216.5" y2="91.2" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="217.6" y1="97" x2="220.9" y2="96.6" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="220.1" y1="102.5" x2="223.6" y2="102.3" stroke="#3F3F3F" stroke-width="0.6" stroke-opacity="0.22" stroke-linecap="round"/><line x1="48.5" y1="100" x2="48.5" y2="88" stroke="#606060" stroke-width="0.8" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="2 2.5"/><ellipse cx="48.5" cy="100" rx="6" ry="2.5" fill="none" stroke="#606060" stroke-width="1" stroke-opacity="1"/><circle cx="48.5" cy="76" r="12" fill="#fff" stroke="#606060" stroke-width="1.1"/><path d="M45.9 72.1 q-1.6 1.6 0 3.9 q2.3 3.5 5.9 5.5 q2.3 1.6 3.9 0 l0.8 -0.8 l-2.3 -2.3 l-1.6 1.2 q-2.7 -1.2 -3.9 -3.9 l1.2 -1.6 l-2.3 -2.3 z" fill="none" stroke="#606060" stroke-width="0.9" stroke-linejoin="round"/><line x1="92.3" y1="79.2" x2="92.3" y2="67.2" stroke="#606060" stroke-width="0.8" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="2 2.5"/><ellipse cx="92.3" cy="79.2" rx="6" ry="2.5" fill="none" stroke="#606060" stroke-width="1" stroke-opacity="1"/><circle cx="92.3" cy="55.2" r="12" fill="#fff" stroke="#606060" stroke-width="1.1"/><rect x="86.8" y="51.2" width="11" height="8" rx="1.5" fill="none" stroke="#606060" stroke-width=".9"/><path d="M87.3 52 L92.3 55.8 L97.3 52" fill="none" stroke="#606060" stroke-width=".9" stroke-linejoin="round"/><line x1="175" y1="87.2" x2="175" y2="75.2" stroke="#F29300" stroke-width="1" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="2 2.5"/><ellipse cx="175" cy="87.2" rx="6" ry="2.5" fill="none" stroke="#F29300" stroke-width="1" stroke-opacity="1"/><g class="float" style="--i:1"><circle cx="175" cy="63.2" r="17" fill="#F29300"/><g transform="translate(175 63.2) scale(1.45) translate(-175 -63.2)"><path d="M169.5 58.7 h11 a1.5 1.5 0 0 1 1.5 1.5 v5 a1.5 1.5 0 0 1 -1.5 1.5 h-6 l-3.5 3 v-3 h-1.5 a1.5 1.5 0 0 1 -1.5 -1.5 v-5 a1.5 1.5 0 0 1 1.5 -1.5 z" fill="none" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/></g></g><line x1="187.1" y1="121.1" x2="187.1" y2="109.1" stroke="#606060" stroke-width="0.8" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="2 2.5"/><ellipse cx="187.1" cy="121.1" rx="6" ry="2.5" fill="none" stroke="#606060" stroke-width="1" stroke-opacity="1"/><circle cx="187.1" cy="97.1" r="12" fill="#fff" stroke="#606060" stroke-width="1.1"/><rect x="183.3" y="91.1" width="7.6" height="12" rx="1.6" fill="none" stroke="#606060" stroke-width=".9"/><line x1="185.9" y1="100.7" x2="188.3" y2="100.7" stroke="#606060" stroke-width="0.9" stroke-opacity="1" stroke-linecap="round"/><g opacity="1" fill="#3F3F3F"><circle cx="120" cy="101.3" r="4.9"/><path d="M110.8 114.8 Q110.8 107.8 120 107.8 Q129.2 107.8 129.2 114.8 Z"/></g><path class="draw" d="M128 78 Q150 50 157 57.2" fill="none" stroke="#F29300" stroke-width="1.2" stroke-dasharray="2.5 3"/><g class="float"><polygon points="133.7,71.3 122.2,79.3 106.3,76.7 120,68.3" fill="#F29300" stroke="#F29300" stroke-width=".6" stroke-linejoin="round"/><polygon points="127.1,72.6 118.9,77.1 117.8,71.6" fill="#F4F4F4"/></g></svg></div><div class="ch-body" data-n="02"><h3>Canal ideal para cada cliente</h3><p><b>Descubra o canal ideal de contato</b> para cada cliente e pare de insistir onde ele não responde.</p></div></article>
@@ -2570,7 +2639,21 @@ html.cel .m-door strong{color:#F4F4F4}
     <div class="cr"><span class="o"><i class="no"><svg class="ic"><use href="#i-x"/></svg></i>Venda de pacotes de consultas sem apoio analítico.</span><span class="n"><i class="ok"><svg class="ic"><use href="#i-check"/></svg></i>Modelo híbrido: consultoria + APIs diretas.</span></div>
     <div class="cr"><span class="o"><i class="no"><svg class="ic"><use href="#i-x"/></svg></i>Burocracia contratual e semanas para liberar testes.</span><span class="n"><i class="ok"><svg class="ic"><use href="#i-check"/></svg></i>Menos etapas, menos papelada, mais proximidade.</span></div>
   </div>
-  <div class="cta-row a" style="--d:3"><a href="#contato" data-go="9" class="btn btn-p">Agendar diagnóstico <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  <div class="cta-row a" style="--d:3"><a href="#inicio" data-go="0" data-cta class="btn btn-p"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+ </div></div>
+</section>
+
+<section class="scene stage" id="dimensoes" data-name="O dado em 4 dimensões">
+ <div class="sc-scroll"><div class="sc-in">
+  <div class="dx">
+    <h2 class="a" style="--d:1">O dado em <em>4 dimensões</em></h2>
+    <ol class="dx-g a" style="--d:2">
+      <li class="dx-i"><span class="mono">01 · Fonte</span><h3>Tudo começa <em>na origem.</em></h3><p>Captação e validação direta na fonte oficial e nas operadoras, sem cadastros reciclados de terceiros.</p><div class="dx-f"><strong>+255M e +70M</strong><span>perfis de pessoas físicas e empresas mapeadas continuamente</span></div></li>
+      <li class="dx-i"><span class="mono">02 · Qualidade</span><h3>Do ruído <em>à ordem.</em></h3><p>Padronização, higienização e enriquecimento que eliminam duplicidades e garantem confiabilidade à sua base.</p><div class="dx-f"><strong>22–35%</strong><span>é a perda anual de precisão cadastral no modelo tradicional</span></div></li>
+      <li class="dx-i"><span class="mono">03 · Inteligência</span><h3>Padrões que <em>viram decisão.</em></h3><p>Clusters sob medida e scores para venda, cobrança, risco e fraude.</p><div class="dx-f"><strong>Do cadastro ao score</strong><span>soluções em dados para venda, cobrança, risco e fraude</span></div></li>
+      <li class="dx-i"><span class="mono">04 · Tempo</span><h3>Dado vivo, <em>todos os dias.</em></h3><p>Atualização diária e máxima completude cadastral.</p><div class="dx-f"><strong>&lt;180ms</strong><span>de tempo de resposta nas consultas via API</span></div></li>
+    </ol>
+  </div>
  </div></div>
 </section>
 
@@ -2578,7 +2661,7 @@ html.cel .m-door strong{color:#F4F4F4}
  <div class="sc-scroll"><div class="sc-in">
   <header class="mb-hd">
     <h2 class="a" style="--d:1">Soluções <em>modulares</em></h2>
-    <p class="lead a" style="--d:2">Soluções em dados, da atualização cadastral à criação de score, em módulos que se encaixam na mesma base. Toque em um módulo para vê-lo em destaque.</p>
+    <p class="lead a" style="--d:2">Soluções em dados, da atualização cadastral à criação de score, em módulos que se encaixam na mesma base.</p>
   </header>
     <div class="mx a" style="--d:3" data-only="varejo">
     <div class="mx-stage" aria-hidden="true"><div class="mb-iso"><i class="mb-sl in" style="--k:4"><b class="t"><svg class="ic"><use href="#i-refresh"/></svg></b><b class="f"></b><b class="r"></b></i><i class="mb-sl in" style="--k:3"><b class="t"><svg class="ic"><use href="#i-pin"/></svg></b><b class="f"></b><b class="r"></b></i><i class="mb-sl in" style="--k:2"><b class="t"><svg class="ic"><use href="#i-users"/></svg></b><b class="f"></b><b class="r"></b></i><i class="mb-sl in" style="--k:1"><b class="t"><svg class="ic"><use href="#i-target"/></svg></b><b class="f"></b><b class="r"></b></i><i class="mb-sl in" style="--k:0"><b class="t"><svg class="ic"><use href="#i-chart"/></svg></b><b class="f"></b><b class="r"></b></i></div></div>
@@ -2588,7 +2671,7 @@ html.cel .m-door strong{color:#F4F4F4}
     <div class="mx-stage" aria-hidden="true"><div class="mb-iso"><i class="mb-sl in" style="--k:4"><b class="t"><svg class="ic"><use href="#i-shield"/></svg></b><b class="f"></b><b class="r"></b></i><i class="mb-sl in" style="--k:3"><b class="t"><svg class="ic"><use href="#i-gauge"/></svg></b><b class="f"></b><b class="r"></b></i><i class="mb-sl in" style="--k:2"><b class="t"><svg class="ic"><use href="#i-phone"/></svg></b><b class="f"></b><b class="r"></b></i><i class="mb-sl in" style="--k:1"><b class="t"><svg class="ic"><use href="#i-filter"/></svg></b><b class="f"></b><b class="r"></b></i><i class="mb-sl in" style="--k:0"><b class="t"><svg class="ic"><use href="#i-code"/></svg></b><b class="f"></b><b class="r"></b></i></div></div>
     <button type="button" class="mx-card" style="--k:0" data-side="l" aria-pressed="false"><span class="mx-ic"><svg class="ic"><use href="#i-code"/></svg></span><span class="mx-tx"><strong>APIs Customizáveis</strong><span class="mx-d">Enriquecimento e atualização de dados integrados ao seu CRM, esteira ou discador, para automatizar processos com 99,9% de estabilidade.</span><span class="mx-kpi"><b>&lt;180ms</b>resposta · 99,9% SLA</span></span></button><button type="button" class="mx-card" style="--k:1" data-side="r" aria-pressed="false"><span class="mx-ic"><svg class="ic"><use href="#i-filter"/></svg></span><span class="mx-tx"><strong>Data First</strong><span class="mx-d">Validação de dado cadastral com alta precisão e segurança, para garantir a qualidade das informações desde a entrada na base.</span></span></button><button type="button" class="mx-card" style="--k:2" data-side="l" aria-pressed="false"><span class="mx-ic"><svg class="ic"><use href="#i-phone"/></svg></span><span class="mx-tx"><strong>Atualização Cadastral</strong><span class="mx-d">Mantenha a sua base atualizada, evite contatos inválidos e reduza custos operacionais, elevando o índice de contato efetivo da operação.</span></span></button><button type="button" class="mx-card" style="--k:3" data-side="r" aria-pressed="false"><span class="mx-ic"><svg class="ic"><use href="#i-gauge"/></svg></span><span class="mx-tx"><strong>Criação de Score, Risco e Fraude</strong><span class="mx-d">Scores de cobrança desenvolvidos a partir de centenas de dados para priorizar as carteiras com maior chance de recuperação e reduzir perdas operacionais.</span></span></button><button type="button" class="mx-card" style="--k:4" data-side="l" aria-pressed="false"><span class="mx-ic"><svg class="ic"><use href="#i-shield"/></svg></span><span class="mx-tx"><strong>Prevenção de Fraudes</strong><span class="mx-d">Análise preditiva de risco com validação cruzada de CPF, CNPJ, vínculos e restritivos em tempo real, conforme a LGPD.</span></span></button>
   </div>
-  <div class="mx-cta a" style="--d:4"><span>Use um módulo ou combine vários, conforme o momento da sua operação.</span><a href="#contato" data-go="9" class="btn btn-p">Agendar diagnóstico <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  <div class="mx-cta a" style="--d:4"><span>Use um módulo ou combine vários, conforme o momento da sua operação.</span><a href="#inicio" data-go="0" data-cta class="btn btn-p"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic"><use href="#i-arrow"/></svg></a></div>
  </div></div>
 </section>
 
@@ -2609,16 +2692,15 @@ html.cel .m-door strong{color:#F4F4F4}
  </div></div>
 </section>
 
-<section class="scene dark auto" id="diferenciais" data-name="Diferenciais">
+<section class="scene dark" id="diferenciais" data-name="Diferenciais">
  <div class="sc-scroll"><div class="sc-in">
   <header class="mv-hd">
     <h2 class="a" style="--d:1">Quatro motivos para <em>escolher a IU360</em></h2>
-    <div class="mv-nav a" style="--d:2"><span class="mv-count" aria-hidden="true"><b>01</b> / 04</span><div class="mv-seg"><button type="button" class="on" aria-label="Motivo 1: Dados direto da fonte"><i></i></button><button type="button" aria-label="Motivo 2: Inteligência que parte do seu negócio"><i></i></button><button type="button" aria-label="Motivo 3: Tecnologia em escala"><i></i></button><button type="button" aria-label="Motivo 4: Atuação consultiva e tecnológica"><i></i></button></div><div class="arrows"><button type="button" id="mvPrev" aria-label="Motivo anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" id="mvNext" aria-label="Próximo motivo"><svg class="ic"><use href="#i-right"/></svg></button></div></div>
+    
   </header>
   <div class="mv a" style="--d:3" id="mv">
 
     <article class="mv-p on">
-      <button type="button" class="mv-tab" id="mv-t1" aria-controls="mv-b1" aria-expanded="true"><span class="mv-n">01</span><svg class="mv-ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><span class="mv-t">Dados direto da fonte</span></button>
       <div class="mv-b" id="mv-b1" role="region" aria-labelledby="mv-t1"><div class="mv-in">
         <div class="mv-copy">
           <span class="mv-big" aria-hidden="true">01</span>
@@ -2640,8 +2722,7 @@ html.cel .m-door strong{color:#F4F4F4}
       </div></div>
     </article>
 
-    <article class="mv-p">
-      <button type="button" class="mv-tab" id="mv-t2" aria-controls="mv-b2" aria-expanded="false"><span class="mv-n">02</span><svg class="mv-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M7.6 12C12 12 12 5 17 5M7.6 12H17M7.6 12C12 12 12 19 17 19"/><circle cx="19" cy="5" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="19" cy="19" r="1.7"/></svg><span class="mv-t">Inteligência que parte do seu negócio</span></button>
+    <article class="mv-p on">
       <div class="mv-b" id="mv-b2" role="region" aria-labelledby="mv-t2"><div class="mv-in">
         <div class="mv-copy">
           <span class="mv-big" aria-hidden="true">02</span>
@@ -2660,8 +2741,7 @@ html.cel .m-door strong{color:#F4F4F4}
       </div></div>
     </article>
 
-    <article class="mv-p">
-      <button type="button" class="mv-tab" id="mv-t3" aria-controls="mv-b3" aria-expanded="false"><span class="mv-n">03</span><svg class="mv-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M7 9.5h6M7 13h10M7 16.5h4"/></svg><span class="mv-t">Tecnologia em escala</span></button>
+    <article class="mv-p on">
       <div class="mv-b" id="mv-b3" role="region" aria-labelledby="mv-t3"><div class="mv-in">
         <div class="mv-copy">
           <span class="mv-big" aria-hidden="true">03</span>
@@ -2678,8 +2758,7 @@ html.cel .m-door strong{color:#F4F4F4}
       </div></div>
     </article>
 
-    <article class="mv-p">
-      <button type="button" class="mv-tab" id="mv-t4" aria-controls="mv-b4" aria-expanded="false"><span class="mv-n">04</span><svg class="mv-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2.6"/><path d="M2.5 17c.4-2.6 2.2-4.2 4.5-4.2s4.1 1.6 4.5 4.2"/><path d="M15.5 8.5l-2.5 3 2.5 3M19.5 8.5l2.5 3-2.5 3"/><path d="M3 20.5h18"/></svg><span class="mv-t">Atuação consultiva e tecnológica</span></button>
+    <article class="mv-p on">
       <div class="mv-b" id="mv-b4" role="region" aria-labelledby="mv-t4"><div class="mv-in">
         <div class="mv-copy">
           <span class="mv-big" aria-hidden="true">04</span>
@@ -2701,7 +2780,7 @@ html.cel .m-door strong{color:#F4F4F4}
     </article>
 
   </div>
-  <div class="band a" style="--d:3"><span><b>Decida com clareza antes de <span class="hl">investir.</span></b> Uma conversa de diagnóstico mostra onde os dados podem gerar resultado.</span><a href="#contato" data-go="9" class="btn btn-p">Agendar diagnóstico <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  <div class="band a" style="--d:3"><span><b>Decida com clareza antes de <span class="hl">investir.</span></b> Uma conversa de diagnóstico mostra onde os dados podem gerar resultado.</span><a href="#inicio" data-go="0" data-cta class="btn btn-p"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic"><use href="#i-arrow"/></svg></a></div>
  </div></div>
 </section>
 
@@ -2719,15 +2798,14 @@ html.cel .m-door strong{color:#F4F4F4}
       <div class="ec-ring"><span class="ec-node" style="--a:0deg"><span>IU360</span></span><span class="ec-node" style="--a:60deg"><span>Cative</span></span><span class="ec-node" style="--a:120deg"><span>Direct</span></span><span class="ec-node" style="--a:180deg"><span>Pesquisa Ativa</span></span><span class="ec-node" style="--a:240deg"><span>Control.ai</span></span><span class="ec-node" style="--a:300deg"><span>HUB3</span></span></div>
       <div class="ec-core"><svg class="lg-gp" viewBox="0 0 186.29 156.38" role="img" aria-label="Grupo 360"><use href="#lg-360grupo"/></svg></div>
     </div>
-    <div class="ec-panel a" style="--d:4">
-      <div class="ec-meta"><span class="ec-count" aria-hidden="true"><b>01</b> / 06</span><span class="ec-seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-      <div class="ec-card" aria-live="polite">
-        <span class="ec-cat ec-sw">Big Data Analytics</span>
-        <h3 class="ec-name ec-sw">IU360<em class="ec-here">você está aqui</em></h3>
-        <p class="ec-desc ec-sw">Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.</p>
-      </div>
-      <span class="ec-pick" aria-hidden="true">Clique para conhecer cada empresa</span><div class="ec-chips" role="tablist" aria-label="Empresas do Grupo 360"><button type="button" class="ec-chip" role="tab" aria-selected="true" data-t="IU360" data-p="Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360." data-c="Big Data Analytics">IU360</button><button type="button" class="ec-chip" role="tab" aria-selected="false" data-t="Agência Cative" data-p="Agência de performance 360° focada em marketing e previsibilidade." data-c="Marketing de performance">Cative</button><button type="button" class="ec-chip" role="tab" aria-selected="false" data-t="Direct Smart Data" data-p="Plataforma completa para automação de e-mail, SMS e WhatsApp." data-c="Automação multicanal">Direct</button><button type="button" class="ec-chip" role="tab" aria-selected="false" data-t="Pesquisa Ativa" data-p="Método de pesquisa ultrarrápida com insights em tempo real." data-c="Pesquisa de mercado">Pesquisa Ativa</button><button type="button" class="ec-chip" role="tab" aria-selected="false" data-t="Control.ai" data-p="Solução inovadora para gestão e negociação de bens em garantia." data-c="Bens em garantia">Control.ai</button><button type="button" class="ec-chip" role="tab" aria-selected="false" data-t="HUB3" data-p="Estruturação comercial e expansão para varejo e atacado." data-c="Estruturação comercial">HUB3</button></div>
-    </div>
+    <ul class="ec-list a" style="--d:4">
+      <li class="ec-it" data-t="IU360"><span class="ec-ct">Big Data Analytics</span><h3>IU360<em class="ec-here">você está aqui</em></h3><p>Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.</p></li>
+      <li class="ec-it" data-t="Agência Cative"><span class="ec-ct">Marketing de performance</span><h3>Agência Cative</h3><p>Agência de performance 360° focada em marketing e previsibilidade.</p></li>
+      <li class="ec-it" data-t="Direct Smart Data"><span class="ec-ct">Automação multicanal</span><h3>Direct Smart Data</h3><p>Plataforma completa para automação de e-mail, SMS e WhatsApp.</p></li>
+      <li class="ec-it" data-t="Pesquisa Ativa"><span class="ec-ct">Pesquisa de mercado</span><h3>Pesquisa Ativa</h3><p>Método de pesquisa ultrarrápida com insights em tempo real.</p></li>
+      <li class="ec-it" data-t="Control.ai"><span class="ec-ct">Bens em garantia</span><h3>Control.ai</h3><p>Solução inovadora para gestão e negociação de bens em garantia.</p></li>
+      <li class="ec-it" data-t="HUB3"><span class="ec-ct">Estruturação comercial</span><h3>HUB3</h3><p>Estruturação comercial e expansão para varejo e atacado.</p></li>
+    </ul>
   </div>
  </div></div>
 </section>
@@ -2761,64 +2839,39 @@ html.cel .m-door strong{color:#F4F4F4}
  </div></div>
 </section>
 
-<section class="scene" id="contato" data-name="Contato">
+<section class="scene" id="faq" data-name="Dúvidas">
  <div class="sc-scroll"><div class="sc-in">
-  <div class="contact">
-    <div class="left">
-      <h2 class="a" style="--d:1">Vamos juntos <em>além dos dados</em></h2>
-      <p class="lead a" style="--d:2">Entenda na prática como os dados direto da fonte podem transformar a margem e a eficiência da sua empresa.</p>
-      <ol class="steps a" style="--d:3">
-        <li><b>1</b><span>Você preenche o formulário ao lado.</span></li>
-        <li><b>2</b><span>Um especialista chama você no WhatsApp informado.</span></li>
-        <li><b>3</b><span>Agendamos uma conversa de diagnóstico da sua operação.</span></li>
-      </ol>
-    </div>
-    <div class="a" style="--d:2">
-      <form id="lead" class="glass" novalidate>
-        <div class="f full"><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" autocomplete="name" required></div>
-        <div class="f"><label for="email">E-mail corporativo</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@empresa.com.br" required></div>
-        <div class="f"><label for="fone">WhatsApp direto</label><input id="fone" name="fone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required></div>
-        <div class="f"><label for="cargo">Cargo / Função</label><select id="cargo" name="cargo" required><option value="">Selecione</option><option>C-Level / Sócio</option><option>Diretoria</option><option>Gerência</option><option>Coordenação / Especialista</option><option>Outro</option></select></div>
-        <div class="f"><label for="segmento">Segmento principal</label><select id="segmento" name="segmento" required><option value="">Selecione</option><option value="varejo">Varejo, Franquias &amp; Agências</option><option value="financeiro">Cobrança, Bancos &amp; Financeiras</option><option value="outro">Outro segmento</option></select></div>
-        <fieldset class="full"><legend>Faturamento anual</legend><div class="radios">
-          <label><input type="radio" name="fat" value="1-5" required><span>R$1M a R$5M</span></label>
-          <label><input type="radio" name="fat" value="5-10"><span>R$5M a R$10M</span></label>
-          <label><input type="radio" name="fat" value="10-50+"><span>R$10M a R$50M +</span></label></div></fieldset>
-        <div class="full"><button class="btn btn-p" type="submit">Agendar diagnóstico <svg class="ic"><use href="#i-arrow"/></svg></button></div>
-        <p class="fine full" id="formMsg" role="status">Ao enviar, suas informações serão tratadas conforme a LGPD.</p>
-        <div class="sent" role="status"><span class="ok" style="width:56px;height:56px"><svg class="ic" style="width:26px;height:26px"><use href="#i-check"/></svg></span><h3 style="font-size:24px">Pedido registrado.</h3><p style="color:var(--ink-2);max-width:36ch">Nosso especialista entrará em contato pelo WhatsApp informado para agendar a reunião.</p></div>
-      </form>
-
-    </div>
+  <div class="fqo">
+    <header class="fqo-hd">
+      <h2 class="a" style="--d:1">Perguntas <em>frequentes</em></h2>
+      <p class="lead a" style="--d:2">Se a sua dúvida não estiver aqui, um especialista responde direto com você.</p>
+    </header>
+    <dl class="fqo-l a" style="--d:3">
+      <div class="fqo-i"><dt><span>01</span>O que significa “dados direto da fonte” e qual a diferença para outras empresas?</dt><dd>Enquanto birôs secundários comercializam cadastros reciclados, que perdem de 22% a 35% de precisão por ano, a IU360 capta e valida os dados direto na fonte oficial e nas operadoras e atualiza a base todos os dias.</dd></div>
+      <div class="fqo-i"><dt><span>02</span>Os dados são tratados conforme a LGPD?</dt><dd>Sim, cada tratamento tem base legal analisada conforme os artigos 7º e 11 da LGPD, a IU360 tem DPO formalmente nomeado, passa por auditoria periódica de adequação e é certificada pela OneTrust.</dd></div>
+      <div class="fqo-i"><dt><span>03</span>Minha empresa já possui agência de marketing ou consultoria interna. Por que a IU360?</dt><dd>A IU360 não substitui sua agência ou seu time: ela entrega a camada de dados e de análise que alimenta o trabalho deles, com base higienizada, enriquecida e segmentada em clusters.</dd></div>
+      <div class="fqo-i"><dt><span>04</span>Quais empresas podem contratar as soluções da IU360?</dt><dd>Operações de varejo, redes de franquias e agências que buscam crescimento, e bancos, financeiras e empresas de cobrança e risco que processam grandes volumes.</dd></div>
+      <div class="fqo-i"><dt><span>05</span>É possível integrar as soluções aos sistemas da empresa?</dt><dd>Sim. As soluções de enriquecimento e validação podem ser integradas via APIs e conectores direto ao seu CRM, esteira ou discador.</dd></div>
+      <div class="fqo-i"><dt><span>06</span>Como começa e como saber qual solução é a certa para minha empresa?</dt><dd>Tudo começa com uma conversa de diagnóstico, em que um especialista entende o momento da sua empresa e indica o caminho entre apoio consultivo, APIs ou o modelo híbrido, com menos etapas e menos papelada do que no modelo tradicional.</dd></div>
+    </dl>
+    <footer class="fqo-cta a" style="--d:4"><span>Sua dúvida não está aqui?<b>Um especialista responde na conversa de diagnóstico.</b></span><a href="#inicio" data-go="0" data-cta class="btn btn-p"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic"><use href="#i-arrow"/></svg></a></footer>
   </div>
  </div></div>
 </section>
 
-<section class="scene" id="faq" data-name="Dúvidas">
- <div class="sc-scroll"><div class="sc-in">
-  <div class="fq" id="fq">
-    <div class="fq-l">
-      <div class="fq-head">
-        <h2 class="a" style="--d:1">Perguntas <em>frequentes</em></h2>
-        <p class="lead a" style="--d:2">Escolha uma pergunta. Se a sua não estiver aqui, um especialista responde direto com você.</p>
-      </div>
-      <div class="fq-list a" style="--d:3" role="tablist" aria-label="Perguntas frequentes" aria-orientation="vertical">
-        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q1" aria-controls="fq-panel" aria-selected="true"><span class="fq-n">01</span><span class="fq-t">O que significa “dados direto da fonte” e qual a diferença para outras empresas?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>Enquanto birôs secundários comercializam cadastros reciclados, que perdem de 22% a 35% de precisão por ano, a IU360 capta e valida os dados direto na fonte oficial e nas operadoras e atualiza a base todos os dias.</p></div></div>
-        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q6" aria-controls="fq-panel" aria-selected="false" tabindex="-1"><span class="fq-n">02</span><span class="fq-t">Os dados são tratados conforme a LGPD?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>Sim, cada tratamento tem base legal analisada conforme os artigos 7º e 11 da LGPD, a IU360 tem DPO formalmente nomeado, passa por auditoria periódica de adequação e é certificada pela OneTrust.</p></div></div>
-        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q2" aria-controls="fq-panel" aria-selected="false" tabindex="-1"><span class="fq-n">03</span><span class="fq-t">Minha empresa já possui agência de marketing ou consultoria interna. Por que a IU360?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>A IU360 não substitui sua agência ou seu time: ela entrega a camada de dados e de análise que alimenta o trabalho deles, com base higienizada, enriquecida e segmentada em clusters.</p></div></div>
-        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q3" aria-controls="fq-panel" aria-selected="false" tabindex="-1"><span class="fq-n">04</span><span class="fq-t">Quais empresas podem contratar as soluções da IU360?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>Operações de varejo, redes de franquias e agências que buscam crescimento, e bancos, financeiras e empresas de cobrança e risco que processam grandes volumes.</p></div></div>
-        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q4" aria-controls="fq-panel" aria-selected="false" tabindex="-1"><span class="fq-n">05</span><span class="fq-t">É possível integrar as soluções aos sistemas da empresa?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>Sim. As soluções de enriquecimento e validação podem ser integradas via APIs e conectores direto ao seu CRM, esteira ou discador.</p></div></div>
-        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q5" aria-controls="fq-panel" aria-selected="false" tabindex="-1"><span class="fq-n">06</span><span class="fq-t">Como começa e como saber qual solução é a certa para minha empresa?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>Tudo começa com uma conversa de diagnóstico, em que um especialista entende o momento da sua empresa e indica o caminho entre apoio consultivo, APIs ou o modelo híbrido, com menos etapas e menos papelada do que no modelo tradicional.</p></div></div>
-      </div>
-    </div>
-    <article class="fq-panel a" style="--d:4" id="fq-panel" role="tabpanel" aria-labelledby="fq-q1" aria-live="polite">
-      <header class="fq-top"><span class="fq-dots" aria-hidden="true"></span><span class="fq-pn">Resposta <b class="fq-sw">01</b> / 06</span></header>
-      <div class="fq-main">
-        <div class="fq-gauge"><div class="cps" aria-hidden="true"><svg class="cps-face" viewBox="0 0 200 200"><circle class="cps-bz" cx="100" cy="100" r="88"/><circle class="cps-arc" cx="100" cy="100" r="88" pathLength="360" transform="rotate(-90 100 100)"/><g class="cps-tk"></g><circle class="cps-in" cx="100" cy="100" r="58"/><text class="cps-c cps-n" x="100" y="38">N</text><text class="cps-c" x="164" y="104">L</text><text class="cps-c" x="100" y="170">S</text><text class="cps-c" x="36" y="104">O</text></svg><span class="cps-ptr"><i></i></span><span class="cps-val"><b>0</b>°</span><span class="cps-lg"><svg class="lg" viewBox="0 0 46 26"><use href="#lg-iu360"/></svg></span></div></div>
-        <div class="fq-txt"><h3 class="fq-pt fq-sw"></h3><p class="fq-pa fq-sw"></p></div>
-      </div>
-      <footer class="fq-cta"><span>Sua dúvida não está aqui?<b>Um especialista responde na conversa de diagnóstico.</b></span><a href="#contato" data-go="9" class="btn btn-p">Agendar diagnóstico <svg class="ic"><use href="#i-arrow"/></svg></a></footer>
-    </article>
+<section class="scene" id="contato" data-name="Contato">
+ <div class="sc-scroll"><div class="sc-in center">
+  <div class="cls">
+    <h2 class="a" style="--d:1" data-only="varejo">Vamos juntos <em>além dos dados</em></h2>
+    <h2 class="a" style="--d:1" data-only="financeiro">Teste os dados <em>na sua própria base</em></h2>
+    <p class="lead a" style="--d:2" data-only="varejo">Entenda na prática como os dados direto da fonte podem transformar a margem e a eficiência da sua empresa.</p>
+    <p class="lead a" style="--d:2" data-only="financeiro">Separe 1% da sua base e veja, sem custo, quantos contatos voltam a ser alcançáveis com dados direto da fonte.</p>
+    <ol class="steps a" style="--d:3">
+      <li><b>1</b><span>Você preenche o formulário no topo da página.</span></li>
+      <li><b>2</b><span>Um especialista chama você no WhatsApp informado.</span></li>
+      <li><b>3</b><span><span data-only="varejo">Agendamos uma conversa de diagnóstico da sua operação.</span><span data-only="financeiro">Rodamos o teste em 1% da sua base e apresentamos o resultado.</span></span></li>
+    </ol>
+    <div class="cta-row a" style="--d:4"><a href="#inicio" data-go="0" data-cta class="btn btn-p"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic"><use href="#i-arrow"/></svg></a></div>
   </div>
  </div></div>
 </section>
@@ -2830,7 +2883,7 @@ html.cel .m-door strong{color:#F4F4F4}
       <div class="ft-brand">
         <a href="#inicio" data-go="0" class="logo ft-logo" aria-label="IU360 — voltar ao início"><svg class="lg" viewBox="0 0 46 26" role="img" aria-label="IU360"><use href="#lg-iu360"/></svg></a>
         <p id="ftTitle" class="ft-tag"><em>Dados direto da fonte</em> que geram inteligência, e inteligência que gera crescimento.</p>
-        <a href="#contato" data-go="9" class="btn btn-p">Agendar diagnóstico <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#inicio" data-go="0" data-cta class="btn btn-p"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
       <nav class="ft-col" aria-label="Navegação do rodapé">
         <span class="ft-h">Navegue</span>
@@ -2960,19 +3013,13 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
   const F = { a: 'planet', b: 'planet', mix: 0, scale: .46, cx: .5, cy: .52, alpha: 1, pitch: .34, speed: .12, sway: 0 };
   const E = { mix: 0, scale: .46, cx: .5, cy: .52, alpha: 0, pitch: .34 };
   let W = 0, H = 0, dpr = 1, px = 0, py = 0, tx = 0, ty = 0, yaw = 0, last = 0, kickT = 0, lastSy = scrollY, spin = 0;
-  const FORMS = [
-    { a: root.dataset.lens === 'financeiro' ? 'ring360f' : 'ring360v', scale: .74, cx: .5, cy: .55, alpha: 1, pitch: 1.18, speed: .05, m: { scale: .92, cx: .5, cy: .5 } },
-    { a: 'sphere', scale: .3, cx: .7, cy: .44, alpha: 1, pitch: .34, speed: .16, m: { scale: .18, cx: .5, cy: .2 } },
-    { a: 'sphere', scale: .3, cx: .5, cy: .5, alpha: 0 },
-    { a: 'sphere', scale: .3, cx: .5, cy: .5, alpha: 0 },
-    { a: 'sphere', scale: .3, cx: .5, cy: .5, alpha: 0 },
-    { a: 'sphere', scale: .3, cx: .5, cy: .5, alpha: 0 },
-    { a: 'sphere', scale: .3, cx: .5, cy: .5, alpha: 0 },
-    { a: 'disc', scale: .5, cx: .5, cy: .55, alpha: 0, pitch: .42, speed: .1 },
-    { a: 'sphere', scale: .3, cx: .5, cy: .5, alpha: 0 },
-    { a: 'sphere', scale: .3, cx: .5, cy: .5, alpha: 0 },
-    { a: 'sphere', scale: .3, cx: .5, cy: .5, alpha: 0 }
-  ];
+  const HID = { a: 'sphere', scale: .3, cx: .5, cy: .5, alpha: 0 };
+  const FORM_BY = {
+    inicio: { a: root.dataset.lens === 'financeiro' ? 'ring360f' : 'ring360v', scale: .74, cx: .5, cy: .55, alpha: 1, pitch: 1.18, speed: .05, m: { scale: .92, cx: .5, cy: .5 } },
+    dimensoes: { a: 'sphere', scale: .26, cx: .78, cy: .46, alpha: 1, pitch: .34, speed: .16, m: { scale: .18, cx: .5, cy: .2 } },
+    ecossistema: { a: 'disc', scale: .5, cx: .5, cy: .55, alpha: 0, pitch: .42, speed: .1 } };
+  const FORMS = scenes.map(sc => FORM_BY[sc.id] || HID);
+  const I_DIM = scenes.findIndex(sc => sc.id === 'dimensoes'), I_RES = scenes.findIndex(sc => sc.id === 'resultados');
   let zones = [];
   let LENS = root.dataset.lens;
   document.addEventListener('iu-lens', () => { LENS = root.dataset.lens; FORMS[0].a = LENS === 'financeiro' ? 'ring360f' : 'ring360v'; if (cur === 0) setForm(FORMS[0]); });
@@ -3131,57 +3178,8 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
     api[cur]?.lens?.(); document.dispatchEvent(new Event('iu-lens')); later(60, 900); if (reduce) draw(performance.now());
   }
 
-  const gate = $('#gate'); let gateOpen = false;
-  function openGate() { gateOpen = true; gate.classList.remove('gone', 'building'); gate.classList.remove('play'); void gate.offsetWidth; gate.classList.add('play'); document.body.classList.add('gated'); window.__lenis?.stop(); $('#gateTitle').focus({ preventScroll: true }); }
-  function closeGate(then = 0) {
-    gateOpen = false; gate.classList.add('gone'); later(950); document.body.classList.remove('gated'); window.__lenis?.start();
-    setTimeout(() => { if (!gateOpen) gate.classList.remove('building'); }, 850);
-    if (cur !== then) go(then); else { const sc = scenes[cur]; sc.classList.remove('seen'); void sc.offsetWidth; sc.classList.add('seen'); }
-  }
-  $$('[data-set-lens]').forEach(b => b.addEventListener('click', () => { setLens(b.dataset.setLens); if ('enter' in b.dataset) closeGate(0); }));
-
-  const STEPS = {
-    varejo: ['Desafios de crescimento e aquisição', 'Soluções para marketing e expansão', 'Casos reais de varejo', 'Formulário já no seu segmento'],
-    financeiro: ['Desafios de contato e recuperação', 'Soluções para crédito, cobrança e risco', 'Casos reais do setor financeiro', 'Formulário já no seu segmento'] };
-  let buildT = [];
-  const gcps = Compass($('.g-mark .cps', gate));
-  const finish = () => { buildT.forEach(clearTimeout); buildT = []; if (gateOpen) closeGate(0); };
-  $$('.door', gate).forEach(d => {
-    d.addEventListener('click', () => {
-      const l = d.dataset.setLens; if (reduce) return closeGate(0);
-      $('.g-bt b', gate).textContent = $('strong', d).textContent;
-      const li = $$('.g-steps li', gate);
-      li.forEach((x, k) => { x.textContent = STEPS[l][k]; x.classList.remove('g-ok'); }); gcps.reset();
-      gate.classList.add('building');
-      li.forEach((x, k) => buildT.push(setTimeout(() => { x.classList.add('g-ok'); gcps.set((k + 1) * 360 / li.length); }, 300 + k * 260)));
-      buildT.push(setTimeout(finish, 300 + (li.length - 1) * 260 + 850));
-    });
-    d.addEventListener('pointerenter', () => gate.dataset.hover = d.dataset.setLens);
-    d.addEventListener('pointerleave', () => delete gate.dataset.hover);
-    d.addEventListener('pointermove', e => { const r = d.getBoundingClientRect(); d.style.setProperty('--mx', (e.clientX - r.left) + 'px'); d.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-  });
-  $('.g-build', gate).addEventListener('click', finish);
-
-  $$('.door', gate).forEach(d => {
-    const rail = $('.d-rail', d); if (!rail) return;
-    const dot = document.createElement('b'); dot.className = 'd-dot'; dot.setAttribute('aria-hidden', 'true'); rail.append(dot);
-    const items = $$('span', rail); let tm = [];
-    const stop = () => { tm.forEach(clearTimeout); tm = []; items.forEach(x => x.classList.remove('hit')); dot.style.opacity = 0; };
-    const go = () => { stop(); if (reduce) { items.forEach(x => x.classList.add('hit')); return; }
-      const r0 = rail.getBoundingClientRect(), ys = items.map(x => { const b = $('i', x).getBoundingClientRect(); return b.top + b.height / 2 - r0.top; });
-      dot.style.transition = 'none'; dot.style.transform = `translateY(${ys[0] - 18}px)`; void dot.offsetWidth; dot.style.transition = '';
-      ys.forEach((y, k) => { tm.push(setTimeout(() => { dot.style.opacity = 1; dot.style.transform = `translateY(${y}px)`; }, 60 + k * 350));
-        tm.push(setTimeout(() => items[k].classList.add('hit'), 60 + k * 350 + 260)); });
-      tm.push(setTimeout(() => { dot.style.opacity = 0; }, 60 + ys.length * 350 + 200)); };
-    d.addEventListener('pointerenter', go); d.addEventListener('focus', go);
-    d.addEventListener('pointerleave', stop); d.addEventListener('blur', stop);
-  });
-  addEventListener('keydown', e => { if (e.key !== 'Escape' || !gateOpen) return; if (gate.classList.contains('building')) finish(); else closeGate(0); });
-  $('#gateAll').onclick = () => closeGate(0);
-  $('#gateSkip').onclick = () => closeGate(9);
-  $('#reopen')?.addEventListener('click', openGate);
-  let savedLens = null;
-  try { const s = localStorage.getItem('iu360-lens'); if (s === 'financeiro' || s === 'varejo') { setLens(s, false); savedLens = s; } } catch (e) {}
+  const gateOpen = false;
+  { const sel = $('#segmento'); if (sel) sel.value = root.dataset.lens; }
 
   const deck = false; if (!reduce) root.classList.add('reveal');
   const links = $$('#chapters .grp > a'), subs = $$('#chapters .sub a'), bar = $('.chapters-bar');
@@ -3214,7 +3212,10 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
     history.replaceState(null, '', '#' + sc.id); lockUntil = performance.now() + 1100;
     return true;
   }
-  $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.dataset.go); }));
+  $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault();
+    const id = (a.getAttribute('href') || '').slice(1), n = scenes.findIndex(sc => sc.id === id);
+    if ('cta' in a.dataset) { const far = cur !== 0; go(0); setTimeout(() => $('#nome')?.focus({ preventScroll: true }), far ? 1350 : 0); return; }
+    go(n < 0 ? 0 : n); }));
 
   if (deck) {
     const canScroll = (el, dir) => el && el.scrollHeight > el.clientHeight + 2 && (dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2);
@@ -3273,68 +3274,21 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
   }
   mark(); addEventListener('load', mark);
 
-  if (location.hash && location.hash !== '#inicio' && scenes.some(s => '#' + s.id === location.hash)) gate.classList.add('gone');
-  else { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true }); openGate(); }
-  if (savedLens) $$('.door', gate).forEach(d => d.classList.toggle('last', d.dataset.setLens === savedLens));
 
   (() => {
-    const sec = $('#dimensoes'), tabs = $$('.tab', sec), dims = $$('.dim', sec), shapes = ['sphere', 'lattice', 'clusters', 'rings'];
-    let i = 0;
+    const sec = $('#dimensoes'), its = $$('.dx-i', sec), shapes = ['sphere', 'lattice', 'clusters', 'rings'];
+    let i = 0, hold = false;
     function show(n) {
-      i = (n + tabs.length) % tabs.length;
-      tabs.forEach((t, q) => { t.setAttribute('aria-selected', String(q === i)); t.tabIndex = q === i ? 0 : -1; t.style.setProperty('--p', q === i ? 1 : 0); });
-      dims.forEach((d, q) => d.classList.toggle('on', q === i));
-
-      if (cur === 1) setForm({ ...FORMS[1], a: shapes[i], speed: i === 3 ? .45 : .16 }); later(60, 900);
+      i = (n + its.length) % its.length;
+      its.forEach((d, q) => d.classList.toggle('on', q === i));
+      if (cur === I_DIM) setForm({ ...FORMS[I_DIM], a: shapes[i], speed: i === 3 ? .45 : .16 }); later(60, 900);
     }
-    tabs.forEach((t, k) => {
-      t.addEventListener('click', () => show(k));
-      t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(i + (e.key === 'ArrowRight' ? 1 : -1)); tabs[i].focus(); } });
-    });
-    api[1] = { enter: () => show(i), resize: () => show(i) };
+    its.forEach((d, k) => { d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; show(k); } }); d.addEventListener('pointerleave', () => { hold = false; }); });
+    if (!reduce) setInterval(() => { if (!hold && cur === I_DIM && !document.hidden) show(i + 1); }, 4200);
+    api[I_DIM] = { enter: () => show(i), resize: () => show(i) };
     show(0);
   })();
 
-  (() => {
-    const all = $$('.chx').map(box => {
-      const track = $('.ch-track', box), base = $$('.ch', track), n = base.length, dots = $('.ch-dots', box), cnt = $('.ch-count b', box), prev = $('.ch-prev', box), next = $('.ch-next', box);
-      const mk = c => { const x = c.cloneNode(true); x.classList.add('clone'); x.setAttribute('aria-hidden', 'true'); return x; };
-      [...base].reverse().forEach(c => track.prepend(mk(c)));
-      base.forEach(c => track.append(mk(c)));
-      const cards = $$('.ch', track);
-      const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-
-      let offv = 0; const measure = () => { const c = cards[0], x = c.offsetLeft - (c.offsetParent === track ? 0 : track.offsetLeft); offv = x - (track.clientWidth - c.offsetWidth) / 2; };
-      const abs = () => { const st = step(); return st ? Math.round((track.scrollLeft - offv) / st) : n; };
-      const mod = a => ((a % n) + n) % n;
-      const goAbs = (a, smooth = true) => { const st = step(); if (st) track.scrollTo({ left: offv + a * st, behavior: smooth && !reduce ? 'smooth' : 'auto' }); };
-      cards.slice(0, n).forEach(() => {});
-      for (let k = 0; k < n; k++) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Desafio ' + (k + 1)); b.onclick = () => { const a = abs(); goAbs(a - mod(a) + k); }; dots.append(b); }
-      function upd() { const a = abs(), i = mod(a); $$('button', dots).forEach((b, k) => b.classList.toggle('on', k === i)); cards.forEach((c, k) => c.classList.toggle('cur', k === a)); cnt.textContent = String(i + 1).padStart(2, '0'); }
-
-      function recenter() {
-        const a = abs(); if (a >= n && a < 2 * n) return;
-        track.classList.add('jump'); track.scrollLeft = offv + (mod(a) + n) * step(); upd();
-        requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('jump')));
-      }
-      let q = 0, settle = 0;
-      track.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; upd(); }); clearTimeout(settle); settle = setTimeout(recenter, 180); }, { passive: true });
-      prev.onclick = () => goAbs(abs() - 1); next.onclick = () => goAbs(abs() + 1);
-
-      let x0 = null, s0 = 0, moved = false;
-      track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = track.scrollLeft; moved = false; });
-      addEventListener('pointermove', e => { if (x0 === null) return; const dx = e.clientX - x0; if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('drag'); } if (moved) track.scrollLeft = s0 - dx; });
-      addEventListener('pointerup', () => { if (x0 === null) return; x0 = null; if (moved) { track.classList.remove('drag'); goAbs(abs()); } });
-      track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
-      cards.forEach((c, k) => c.addEventListener('click', () => { if (!moved && !c.classList.contains('cur')) goAbs(k); }));
-      let first = true;
-      const init = () => { if (!step()) return; const a0 = first ? 0 : abs(); first = false; measure(); track.classList.add('jump'); track.scrollLeft = offv + (mod(a0) + n) * step(); upd(); requestAnimationFrame(() => track.classList.remove('jump')); };
-      track.style.paddingRight = '';
-      init(); return init;
-    });
-    const refresh = () => all.forEach(f => f());
-    document.addEventListener('iu-lens', () => requestAnimationFrame(refresh)); addEventListener('resize', refresh);
-  })();
 
   $$('#cmp .cr:not(.cmp-head)').forEach((row, k) => row.style.setProperty('--k', k));
 
@@ -3444,14 +3398,14 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
       if (!e.isIntersecting) { cs.forEach(c => { if (!c._run) $$('.case-ic, .case-ok', c).forEach(x => x.classList.remove('hit')); }); return; }
       box._t = setTimeout(() => cs.forEach(c => runCase(c, () => false)), 500); }), { threshold: .45 });
     $$('.cases').forEach(b => caseIO.observe(b));
-    api[5] = { enter: () => { if (reduce) return;
+    api[I_RES] = { enter: () => { if (reduce) return;
       $$('#resultados [data-count]').forEach(n => { const to = +n.dataset.count, t0 = performance.now() + 450; n.textContent = 0; (function tick(t) { const p = clamp((t - t0) / 1500); n.textContent = Math.round(to * (1 - (1 - p) ** 4)); if (p < 1) requestAnimationFrame(tick); })(t0); }); },
       lens() { this.enter(); } };
   })();
 
   (() => {
     const ec = $('#ec'); if (!ec) return;
-    const ring = $('.ec-ring', ec), nodes = $$('.ec-node', ec), chips = $$('.ec-chip', ec), segs = $$('.ec-seg i', ec), card = $('.ec-card', ec), cnt = $('.ec-count b', ec);
+    const ring = $('.ec-ring', ec), nodes = $$('.ec-node', ec), chips = $$('.ec-it', ec);
     const N = nodes.length, step = 360 / N, idx = scenes.indexOf(ec.closest('.scene'));
     let sel = 0, rot = 0, auto = !reduce, seen = false, hold = false, t = 0, swapT = 0;
     { let tk = ''; for (let k = 0; k < 120; k++) { const a = k * 3 * Math.PI / 180, m = k % 10 === 0, r1 = m ? 182 : 188; tk += `<line${m ? ' class="m"' : ''} x1="${(200 + Math.cos(a) * r1).toFixed(1)}" y1="${(200 + Math.sin(a) * r1).toFixed(1)}" x2="${(200 + Math.cos(a) * 194).toFixed(1)}" y2="${(200 + Math.sin(a) * 194).toFixed(1)}"/>`; } $('.ec-tk', ec).innerHTML = tk; }
@@ -3459,22 +3413,18 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
     function pick(k, user) {
       k = (k + N) % N; if (user) auto = false;
       let d = (-k * step - rot) % 360; if (d > 180) d -= 360; if (d < -180) d += 360; rot += d; sel = k; lay();
-      chips.forEach((c, i) => { c.setAttribute('aria-selected', String(i === k)); c.tabIndex = i === k ? 0 : -1; });
-      segs.forEach((g, i) => { g.classList.toggle('on', i === k); g.classList.toggle('done', i < k); });
-      cnt.textContent = String(k + 1).padStart(2, '0');
-      const c = chips[k]; card.classList.add('swap'); clearTimeout(swapT);
-      swapT = setTimeout(() => { $('.ec-cat', card).textContent = c.dataset.c; $('.ec-name', card).firstChild.textContent = c.dataset.t; card.classList.toggle('home', k === 0); $('.ec-desc', card).textContent = c.dataset.p; card.classList.remove('swap'); }, reduce ? 0 : 260);
+      chips.forEach((c, i) => c.classList.toggle('on', i === k));
       tick();
     }
     $$('[data-ec]').forEach(a => a.addEventListener('click', () => { const k = [...chips].findIndex(c => c.dataset.t === a.dataset.ec); if (k >= 0) pick(k, true); }));
     const tick = () => { clearTimeout(t); ec.classList.toggle('auto', auto); if (auto && seen && !hold) t = setTimeout(() => pick(sel + 1), 5600); };
-    chips.forEach((c, k) => c.addEventListener('click', () => pick(k, true)));
+    chips.forEach((c, k) => c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(k); }));
     nodes.forEach((n, k) => n.addEventListener('click', () => pick(k, true)));
     ec.addEventListener('keydown', e => { if (!e.target.classList.contains('ec-chip')) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(sel + (e.key === 'ArrowRight' ? 1 : -1), true); chips[sel].focus(); } });
     ec.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; ec.classList.add('hold'); clearTimeout(t); } });
     ec.addEventListener('pointerleave', () => { hold = false; ec.classList.remove('hold'); tick(); });
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; ec.classList.toggle('in', seen); tick(); }, { threshold: .35 }).observe(ec);
-    card.classList.add('home'); lay(); pick(0);
+    lay(); pick(0);
 
     const ndl = $('.ec-ndl', ec), dial = $('.ec-dial', ec), sec = ec.closest('.scene');
     let na = 90, ev = null, nraf = 0;
@@ -3554,9 +3504,8 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
 
   (() => {
     const mv = $('#mv'); if (!mv) return;
-    const sec = mv.closest('.scene'), ps = $$('.mv-p', mv), segs = $$('.mv-seg button', sec), cnt = $('.mv-count b', sec), idx = scenes.indexOf(sec), src = $('.v-src', mv);
-    let cur = 0, seen = false, counted = false;
-    if (reduce) sec.classList.remove('auto'); else $$('dt[data-to]', mv).forEach(dt => dt.textContent = '+0M');
+    const sec = mv.closest('.scene'), ps = $$('.mv-p', mv); let seen = false, counted = false;
+    if (!reduce) $$('dt[data-to]', mv).forEach(dt => dt.textContent = '+0M');
 
     const count = () => { counted = true; if (reduce) return; $$('dt[data-to]', ps[0]).forEach(dt => { const to = +dt.dataset.to, t0 = performance.now();
       const f = t => { const q = Math.min(1, Math.max(0, t - t0) / 1800); dt.textContent = '+' + Math.round(to * (1 - Math.pow(1 - q, 4))) + 'M'; if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }); };
@@ -3569,36 +3518,15 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
       cap.classList.add('swap'); clearTimeout(capT);
       capT = setTimeout(() => { $('b', cap).textContent = caps[k][0]; $('span', cap).textContent = caps[k][1]; cap.classList.remove('swap'); }, 240);
     }
-    const bizRun = () => { clearTimeout(bT); if (cur !== 1 || !seen || bHold || reduce) return; bT = setTimeout(() => { pick((bk + 1) % 5); bizRun(); }, 2800); };
+    const bizRun = () => { clearTimeout(bT); if (!seen || bHold || reduce) return; bT = setTimeout(() => { pick((bk + 1) % 5); bizRun(); }, 2800); };
     pills.forEach((p, i) => { p.addEventListener('pointerenter', () => { bHold = true; clearTimeout(bT); pick(i); }); p.addEventListener('click', () => { bHold = true; pick(i); }); });
     biz.addEventListener('pointerleave', () => { bHold = false; bizRun(); });
     pick(0);
 
-    function show(k, user) {
-      k = (k + ps.length) % ps.length; if (user) sec.classList.remove('auto');
-      if (k === cur) return; cur = k;
-      ps.forEach((p, i) => { p.classList.toggle('on', i === k); $('.mv-tab', p).setAttribute('aria-expanded', String(i === k)); });
-      segs.forEach((b, i) => { b.classList.toggle('on', i === k); b.classList.toggle('done', i < k); });
-      cnt.textContent = String(k + 1).padStart(2, '0');
-      if (k === 0) count();
-      if (k === 1) { bk = -1; pick(0); bizRun(); } else clearTimeout(bT);
-    }
-    ps.forEach((p, i) => $('.mv-tab', p).addEventListener('click', () => show(i, true)));
-    segs.forEach((b, i) => { b.addEventListener('click', () => show(i, true)); $('i', b).addEventListener('animationend', () => { if (sec.classList.contains('auto') && i === cur) show(cur + 1); }); });
-    $('#mvPrev').addEventListener('click', () => show(cur - 1, true));
-    $('#mvNext').addEventListener('click', () => show(cur + 1, true));
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; sec.classList.toggle("in", seen); if (seen && !counted && cur === 0) { counted = true; setTimeout(count, 550); } bizRun(); }, { threshold: .45 }).observe(mv);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; sec.classList.toggle("in", seen); if (seen && !counted) { counted = true; setTimeout(count, 550); } bizRun(); }, { threshold: .45 }).observe(mv);
 
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
-      let ev = null, raf = 0;
-      mv.addEventListener('pointerenter', () => sec.classList.add('hold'));
-      mv.addEventListener('pointerleave', () => { sec.classList.remove('hold'); src?.style.setProperty('--px', 0); src?.style.setProperty('--py', 0); });
-      mv.addEventListener('pointermove', e => { ev = e; if (raf) return; raf = requestAnimationFrame(() => { raf = 0;
-        const p = ps[cur], r = p.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-        p.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); p.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-        if (cur === 0 && src) { src.style.setProperty('--px', ((x - .5) * 2).toFixed(3)); src.style.setProperty('--py', ((y - .5) * 2).toFixed(3)); } }); });
-    }
-    api[idx] = { next: () => show(cur + 1, true), prev: () => show(cur - 1, true) };
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) ps.forEach(p => p.addEventListener('pointermove', e => { const r = p.getBoundingClientRect();
+      p.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); p.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }));
   })();
 
   $$('.switch').forEach(sw => { const scope = sw.closest('.sc-in'), btns = $$('button', sw);
@@ -3638,6 +3566,7 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
   centro: ''
 };
 (() => {
+  if (document.documentElement.classList.contains('cel')) return;
   const img = (src, alt) => { const i = new Image(); i.decoding = 'async'; i.alt = alt;
 
     i.onload = () => { const r = i.naturalWidth / i.naturalHeight; i.style.setProperty('--s', (r < 1.6 ? 1.05 : Math.min(1.25, Math.max(.7, Math.pow(r / 3.2, -.3)))).toFixed(3)); };
@@ -3646,15 +3575,12 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
     const name = sp.textContent.trim(), f = LOGOS.clientes[name]; if (!f) return;
     sp.classList.add('cl'); sp.textContent = ''; sp.append(img('logos/clientes/' + f, name));
   });
-  const chips = [...document.querySelectorAll('#ec .ec-chip')];
+  const chips = [...document.querySelectorAll('#ec .ec-it')];
   document.querySelectorAll('#ec .ec-node > span').forEach((sp, k) => {
     const name = chips[k]?.dataset.t, f = name && LOGOS.grupo[name]; if (!f) return;
     sp.classList.add('has-lg'); sp.textContent = ''; sp.append(img('logos/grupo/' + f, name));
   });
 
-  chips.forEach(ch => { const name = ch.dataset.t, f = LOGOS.grupoCor[name], m = LOGOS.grupo[name]; if (!f && !m) return;
-    ch.setAttribute('aria-label', name); ch.classList.add('has-lg');
-    ch.replaceChildren(...(f ? [Object.assign(img('logos/grupo/cor/' + f, ''), { className: 'cor' })] : []), ...(m ? [Object.assign(img('logos/grupo/' + m, ''), { className: 'mono' })] : [])); });
   if (LOGOS.centro) { const core = document.querySelector('#ec .ec-core'), i = img('logos/grupo/' + LOGOS.centro, 'Grupo 360'); i.className = 'lg-gp'; core.replaceChildren(i); }
 
   const cl = document.body.classList, logo = document.querySelector('.top>.logo'), darks = [...document.querySelectorAll('.scene.dark, .scene.stage, .ft')];

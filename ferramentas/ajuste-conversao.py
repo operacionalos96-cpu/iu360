@@ -1,0 +1,570 @@
+# -*- coding: utf-8 -*-
+"""Ajuste de conversão da LP IU360 (dez/2026).
+
+Parte SEMPRE do index.html original (git show main:index.html) e grava o index.html novo,
+então pode rodar de novo sem acumular mudanças:
+
+    git show main:index.html > ../_ferramentas/_base.html
+    python ../_ferramentas/ajuste-conversao.py ../_ferramentas/_base.html index.html
+
+O que faz: tira a porta de escolha, leva o formulário para a primeira tela, deixa o topo só
+com logo e botão, reordena as seções e abre o conteúdo que exigia clique ou arraste.
+Os ids do formulário (#lead, #mLead, #formMsg, #mNext...) ficam iguais, para a integração
+da IU360 (envio, captcha e tags) encaixar sem mudança.
+"""
+import io, re, sys
+
+SRC, DST = sys.argv[1], sys.argv[2]
+s = io.open(SRC, encoding='utf-8').read().replace('\r\n', '\n')
+
+
+def rep(old, new, count=1):
+    global s
+    n = s.count(old)
+    assert n == count, f'esperava {count}, achei {n}: {old[:80]!r}'
+    s = s.replace(old, new)
+
+
+def rex(pat, new, count=1):
+    global s
+    s, n = re.subn(pat, (lambda m: new(m)) if callable(new) else (lambda m: new), s, flags=re.S)
+    assert n == count, f'esperava {count}, achei {n}: {pat[:80]!r}'
+
+
+def cut_lines(start, end, new=None, inclusive=True):
+    """Troca da 1ª linha que começa com `start` até a 1ª linha seguinte que começa com `end` (ignora indentação)."""
+    global s
+    L = s.split('\n')
+    a = next(i for i, l in enumerate(L) if l.lstrip().startswith(start))
+    b = next(i for i in range(a + 1, len(L)) if L[i].lstrip().startswith(end))
+    if not inclusive:
+        b -= 1
+    L[a:b + 1] = [] if new is None else [new]
+    s = '\n'.join(L)
+
+
+def grab(pat):
+    m = re.search(pat, s, re.S)
+    assert m, pat[:80]
+    return m.group(0)
+
+
+V, F = 'varejo', 'financeiro'
+only = lambda tag, cls, txt_v, txt_f, extra='': (f'<{tag} class="{cls}"{extra} data-only="{V}">{txt_v}</{tag}>\n    '
+                                                 f'<{tag} class="{cls}"{extra} data-only="{F}">{txt_f}</{tag}>')
+span = lambda v, f: f'<span data-only="{V}">{v}</span><span data-only="{F}">{f}</span>'
+
+# Ofertas em teste aprovadas pelo comercial (ata de dez/2026). Subtítulos: os que já estão no ar.
+H1 = (f'Faça o <em>diagnóstico gratuito</em> da sua base de dados', f'Faça um <em>teste gratuito</em> em 1% da sua base')
+SUB = ('Há mais de 12 anos, a IU360 mostra quem são os seus clientes mais rentáveis e onde estão os próximos.',
+       'Rodamos atualização cadastral direto da fonte e scores de cobrança em 1% da sua base, sem custo, para você medir o ganho de contato antes de contratar.')
+MSUB = (SUB[0], 'Rodamos atualização cadastral e scores de cobrança em 1% da sua base, sem custo, para você medir o ganho de contato antes de contratar.')
+EB = ('Para varejo, franquias e agências', 'Para cobrança, bancos e financeiras')
+CTA = span('Quero meu diagnóstico gratuito', 'Quero meu teste gratuito')
+
+# ---------- 1. Página de um público só: nada de lente salva no navegador ----------
+rep("var s=localStorage.getItem('iu360-lens');if(s==='varejo'||s==='financeiro')d.setAttribute('data-lens',s);", '')
+
+# ---------- 2. Celular ----------
+cut_lines('<div class="m-gate" id="mGate"', '<header class="m-top">', inclusive=False)          # porta de entrada
+rex(r'\n\s*<div class="seg m-seg" role="group".*?</div>', '')                                      # chave Varejo/Financeiro
+MFORM = grab(r'<form id="mLead" novalidate>.*?</form>')
+STATS = grab(r'<div class="stats a" style="--d:4">.*?\n  </div>')
+cut_lines('<section class="m-sec m-hero" id="m-inicio">', '</section>', f'''  <section class="m-sec m-hero" id="m-inicio">
+    {only('p', 'm-eb', EB[0], EB[1])}
+    {only('h1', '', H1[0], H1[1]).replace(' class=""', '')}
+    {only('p', 'm-lead', MSUB[0], MSUB[1])}
+    <div class="m-form-in m-hform" id="mFormHome">
+        {MFORM}
+    </div>
+    {STATS.replace('class="stats a" style="--d:4"', 'class="stats m-r" style="--i:1"')}
+  </section>''')
+rex(r'<div class="m-form-in m-r" style="--i:2" id="mFormHome">\s*<form id="mLead" novalidate>.*?</form>\s*</div>',
+    '<button type="button" class="btn btn-p m-r" style="--i:2" data-m-open="mForm">Agendar diagnóstico <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>')
+rex(r'<button type="button" class="m-burger".*?</button>', '')                                     # barra só com o botão
+cut_lines('<div class="m-sheet" id="mMenu"', '<div class="m-sheet" id="mForm"', inclusive=False)   # menu de 10 links
+
+m = re.search(r'(  <section class="m-sec.*?</section>\n)(?=\n  <div class="m-bar">)', s, re.S)
+blocks = re.findall(r'  <section class="m-sec.*?</section>\n', m.group(1), re.S)
+byid = {re.search(r'id="([^"]+)"', b).group(1): b for b in blocks}
+order = ['m-inicio', 'm-desafios', 'm-diferenca', 'm-dimensoes', 'm-solucoes', 'm-resultados', 'm-porque', 'm-grupo', 'm-governanca', 'm-faq', 'm-contato', 'm-fim']
+assert sorted(order) == sorted(byid), sorted(byid)
+s = s.replace(m.group(1), '\n'.join(byid[k] for k in order))
+
+rex(r"\n  \(\(\) => \{\n    const hero = \$\('\.m-hero'\), stats = .*?\n  \}\)\(\);\n", '\n')   # números do topo ficam fixos
+cut_lines("const mGate = $('#mGate');", "requestAnimationFrame(() => $('.m-hero').classList.add('in'));", inclusive=False)
+
+# ---------- 3. Desktop: sem porta, topo só com logo e botão ----------
+cut_lines('<div class="gate play" id="gate"', '<canvas id="universe"', inclusive=False)
+rex(r'  <nav class="chapters" id="chapters".*?</nav>\n  <div class="seg" role="group".*?</div>\n',
+    '  <nav class="chapters" id="chapters" hidden style="display:none" aria-hidden="true"><i class="chapters-bar"></i></nav>\n')
+
+# ---------- 4. Desktop: primeira tela com oferta, apoio e formulário ----------
+FORM = grab(r'<form id="lead" class="glass" novalidate>.*?</form>')
+L = s.split('\n')
+a = next(i for i, l in enumerate(L) if l.startswith('<section class="scene on" id="inicio"'))
+b = next(i for i in range(a, len(L)) if L[i].startswith('</section>'))
+ndl, hz = L[a + 1], L[a + 2]
+assert 'hero-ndl' in ndl and 'horizon' in hz
+L[a:b + 1] = [f'''<section class="scene on" id="inicio" data-name="Início">
+{ndl}
+{hz}
+ <div class="sc-scroll"><div class="sc-in" id="s-hero">
+  <div class="hx">
+   <div class="hx-l veil">
+    {only('p', 'mono hero-eb a', EB[0], EB[1], ' style="--d:0"')}
+    {only('h1', 'a', H1[0], H1[1], ' style="--d:1"')}
+    {only('p', 'lead a', SUB[0], SUB[1], ' style="--d:2"')}
+   </div>
+   <div class="hx-r">
+      {FORM}
+   </div>
+  </div>
+  {STATS}
+ </div></div>
+</section>''']
+s = '\n'.join(L)
+
+# ---------- 5. Desktop: fechamento leva de volta ao formulário (um formulário só na página) ----------
+cut_lines('<section class="scene" id="contato"', '</section>', '''<section class="scene" id="contato" data-name="Contato">
+ <div class="sc-scroll"><div class="sc-in center">
+  <div class="cls">
+    <h2 class="a" style="--d:1" data-only="varejo">Vamos juntos <em>além dos dados</em></h2>
+    <h2 class="a" style="--d:1" data-only="financeiro">Teste os dados <em>na sua própria base</em></h2>
+    <p class="lead a" style="--d:2" data-only="varejo">Entenda na prática como os dados direto da fonte podem transformar a margem e a eficiência da sua empresa.</p>
+    <p class="lead a" style="--d:2" data-only="financeiro">Separe 1% da sua base e veja, sem custo, quantos contatos voltam a ser alcançáveis com dados direto da fonte.</p>
+    <ol class="steps a" style="--d:3">
+      <li><b>1</b><span>Você preenche o formulário no topo da página.</span></li>
+      <li><b>2</b><span>Um especialista chama você no WhatsApp informado.</span></li>
+      <li><b>3</b><span>Agendamos uma conversa de diagnóstico da sua operação.</span></li>
+    </ol>
+    <div class="cta-row a" style="--d:4"><a href="#inicio" data-go="0" data-cta class="btn btn-p">Agendar diagnóstico <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </div>
+ </div></div>
+</section>''')
+n = s.count('href="#contato" data-go="9" class="btn btn-p"')
+assert n >= 5, n
+s = s.replace('href="#contato" data-go="9" class="btn btn-p"', 'href="#inicio" data-go="0" data-cta class="btn btn-p"')
+
+# ---------- 6. Desktop: ordem das seções ----------
+m = re.search(r'<main>\n\n(.*?)(?=<footer class="ft")', s, re.S)
+blocks = re.findall(r'<section class="scene.*?</section>\n', m.group(1), re.S)
+byid = {re.search(r'id="([^"]+)"', b).group(1): b for b in blocks}
+order = ['inicio', 'desafios', 'diferenca', 'dimensoes', 'solucoes', 'resultados', 'diferenciais', 'ecossistema', 'confianca', 'faq', 'contato']
+assert sorted(order) == sorted(byid), sorted(byid)
+s = s.replace(m.group(1), '\n'.join(byid[k] for k in order) + '\n')
+
+# ---------- 7. JS do desktop: cenas por id (não por posição), sem porta ----------
+rex(r"  const FORMS = \[\n.*?\n  \];", """  const HID = { a: 'sphere', scale: .3, cx: .5, cy: .5, alpha: 0 };
+  const FORM_BY = {
+    inicio: { a: root.dataset.lens === 'financeiro' ? 'ring360f' : 'ring360v', scale: .74, cx: .5, cy: .55, alpha: 1, pitch: 1.18, speed: .05, m: { scale: .92, cx: .5, cy: .5 } },
+    dimensoes: { a: 'sphere', scale: .26, cx: .78, cy: .46, alpha: 1, pitch: .34, speed: .16, m: { scale: .18, cx: .5, cy: .2 } },
+    ecossistema: { a: 'disc', scale: .5, cx: .5, cy: .55, alpha: 0, pitch: .42, speed: .1 } };
+  const FORMS = scenes.map(sc => FORM_BY[sc.id] || HID);
+  const I_DIM = scenes.findIndex(sc => sc.id === 'dimensoes'), I_RES = scenes.findIndex(sc => sc.id === 'resultados');""")
+cut_lines("const gate = $('#gate'); let gateOpen = false;", "try { const s = localStorage.getItem('iu360-lens')",
+          "  const gateOpen = false;\n  { const sel = $('#segmento'); if (sel) sel.value = root.dataset.lens; }")
+cut_lines("if (location.hash && location.hash !== '#inicio'", "if (savedLens)")
+rep("$$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.dataset.go); }));",
+    """$$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault();
+    const id = (a.getAttribute('href') || '').slice(1), n = scenes.findIndex(sc => sc.id === id);
+    if ('cta' in a.dataset) { const far = cur !== 0; go(0); setTimeout(() => $('#nome')?.focus({ preventScroll: true }), far ? 1350 : 0); return; }
+    go(n < 0 ? 0 : n); }));""")
+rep("if (cur === 1) setForm({ ...FORMS[1], a: shapes[i]", "if (cur === I_DIM) setForm({ ...FORMS[I_DIM], a: shapes[i]")
+rep("api[1] = { enter: () => show(i)", "api[I_DIM] = { enter: () => show(i)")
+rep("api[5] = { enter: () => { if (reduce) return;", "api[I_RES] = { enter: () => { if (reduce) return;")
+
+# ---------- 8. Botões e textos que acompanham a oferta de cada página ----------
+n = s.count('>Agendar diagnóstico')
+assert n >= 10, n
+s = s.replace('>Agendar diagnóstico', '>' + CTA)
+rep('<h2 id="mFormT">Agendar <em>diagnóstico</em></h2>', f'<h2 id="mFormT">{span("Diagnóstico <em>gratuito</em>", "Teste <em>gratuito</em>")}</h2>')
+STEP3 = span('Agendamos uma conversa de diagnóstico da sua operação.', 'Rodamos o teste em 1% da sua base e apresentamos o resultado.')
+rep('<span>Agendamos uma conversa de diagnóstico da sua operação.</span>', f'<span>{STEP3}</span>', 2)
+rep('para agendar a reunião.</p>', f'{span("para agendar a reunião.", "para combinar o seu teste gratuito.")}</p>', 2)
+rep('<p class="m-lead">Um especialista chama você no WhatsApp para agendar a conversa.</p>',
+    f'<p class="m-lead">Um especialista chama você no WhatsApp para {span("agendar a conversa.", "combinar o teste.")}</p>')
+
+# ---------- 9. Estilo da primeira tela ----------
+CSS = """<style id="conversao">
+/* Primeira tela: oferta à esquerda, formulário à direita, números embaixo */
+#s-hero{max-width:1320px}
+#inicio .hero-ndl{display:none}
+#inicio .split .wi{transition:transform .7s var(--ease-x);transition-delay:calc(var(--wi,0)*22ms)}
+.reveal #inicio .a{transition-duration:.55s!important;transition-delay:calc(var(--d,0)*45ms)!important}
+.hx{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4.5vw,76px);align-items:center;width:100%}
+.hx-l{display:grid;gap:clamp(12px,2.2vh,22px);justify-items:start;text-align:left}
+#s-hero h1{font-size:clamp(32px,min(4vw,6.6vh),64px);max-width:15ch;text-wrap:balance}
+#s-hero .lead{max-width:48ch;margin:0}
+#s-hero .stats{margin-top:clamp(10px,2.4vh,26px)}
+.top>.btn{display:inline-flex!important;margin-left:auto;transition:opacity .4s,transform .6s var(--ease-x),box-shadow .6s var(--ease-x)}
+body.at-start .top>.btn{opacity:0;pointer-events:none}
+.cls{display:grid;gap:clamp(16px,2.6vh,28px);justify-items:center;text-align:center;max-width:760px;margin-inline:auto}
+.cls .steps{text-align:left}
+@media(max-width:980px){.hx{grid-template-columns:minmax(0,1fr);justify-items:center}.hx-l{justify-items:center;text-align:center}#s-hero .lead{margin-inline:auto}.hx-r{width:100%;max-width:560px}}
+/* Celular: formulário logo abaixo do título e do apoio */
+.m-hero{min-height:0;padding-bottom:40px}
+.m-hform{width:100%;max-width:480px;margin-top:8px;text-align:left}
+#cel .m-hero .stats{width:100%;margin-top:14px}
+.m-row{grid-template-columns:minmax(0,1fr);gap:6px}
+.m-row .btn-p{order:-1}
+#cel form .m-back{width:100%;min-height:44px;background:none;box-shadow:none;font-size:14.5px}
+</style>
+"""
+rep('</head>', CSS + '</head>')
+
+# ---------- 10. Seções abertas: nada de carrossel, aba ou "toque para ver" ----------
+IC = lambda name: f'<svg class="ic" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+# 10a. Desafios (desktop): os 5 cartões lado a lado
+rex(r'\n\s*<div class="ch-ctrl a".*?</button></div></div>', '', 2)
+rex(r"  \(\(\) => \{\n    const all = \$\$\('\.chx'\)\.map\(.*?addEventListener\('resize', refresh\);\n  \}\)\(\);\n", '')
+
+# 10b. Quatro motivos (desktop): os 4 abertos em grade
+rep('<section class="scene dark auto" id="diferenciais"', '<section class="scene dark" id="diferenciais"')
+rex(r'<div class="mv-nav a".*?</button></div></div>\n', '\n')
+rep('<article class="mv-p">', '<article class="mv-p on">', 3)
+rex(r'\s*<button type="button" class="mv-tab".*?</button>', '', 4)
+rex(r"    const sec = mv\.closest\('\.scene'\), ps = .*?\n(?=    const count = )", "    const sec = mv.closest('.scene'), ps = $$('.mv-p', mv); let seen = false, counted = false;\n    if (!reduce) $$('dt[data-to]', mv).forEach(dt => dt.textContent = '+0M');\n\n")
+rep("if (cur !== 1 || !seen || bHold || reduce) return;", "if (!seen || bHold || reduce) return;")
+rex(r"    function show\(k, user\) \{\n      k = \(k \+ ps\.length\).*?\$\('#mvNext'\)\.addEventListener\('click', \(\) => show\(cur \+ 1, true\)\);\n", '')
+rep("if (seen && !counted && cur === 0) { counted = true;", "if (seen && !counted) { counted = true;")
+rex(r"    if \(matchMedia\('\(hover:hover\) and \(pointer:fine\)'\)\.matches && !reduce\) \{\n      let ev = null, raf = 0;\n      mv\.addEventListener\('pointerenter'.*?    api\[idx\] = \{ next: .*?\};\n",
+    "    if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) ps.forEach(p => p.addEventListener('pointermove', e => { const r = p.getBoundingClientRect();\n      p.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); p.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }));\n")
+
+# 10c. Ecossistema (desktop): as 6 empresas escritas ao lado do mostrador
+panel = grab(r'<div class="ec-panel a" style="--d:4">.*?</button></div>\n    </div>')
+chips = re.findall(r'data-t="([^"]*)" data-p="([^"]*)" data-c="([^"]*)"', panel)
+assert len(chips) == 6, len(chips)
+li = ''.join(f'\n      <li class="ec-it" data-t="{t}"><span class="ec-ct">{c}</span><h3>{t}' + ('<em class="ec-here">você está aqui</em>' if k == 0 else '') + f'</h3><p>{d}</p></li>' for k, (t, d, c) in enumerate(chips))
+s = s.replace(panel, f'<ul class="ec-list a" style="--d:4">{li}\n    </ul>')
+rep("chips = $$('.ec-chip', ec), segs = $$('.ec-seg i', ec), card = $('.ec-card', ec), cnt = $('.ec-count b', ec);", "chips = $$('.ec-it', ec);")
+rex(r"      chips\.forEach\(\(c, i\) => \{ c\.setAttribute\('aria-selected'.*?\}, reduce \? 0 : 260\);\n", "      chips.forEach((c, i) => c.classList.toggle('on', i === k));\n")
+rep("chips.forEach((c, k) => c.addEventListener('click', () => pick(k, true)));", "chips.forEach((c, k) => c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(k); }));")
+rep("card.classList.add('home'); lay(); pick(0);", "lay(); pick(0);")
+rep("const chips = [...document.querySelectorAll('#ec .ec-chip')];", "const chips = [...document.querySelectorAll('#ec .ec-it')];")
+rex(r"\n  chips\.forEach\(ch => \{ const name = ch\.dataset\.t, f = LOGOS\.grupoCor\[name\].*?\}\);\n", '\n')
+
+# 10d. Dúvidas (desktop): as 6 respostas na tela
+fq = grab(r'<div class="fq" id="fq">.*?</article>\n  </div>')
+qa = re.findall(r'<span class="fq-t">(.*?)</span>.*?<div class="fq-a"><p>(.*?)</p></div>', fq, re.S)
+cta = re.search(r'<footer class="fq-cta">(.*?)</footer>', fq, re.S).group(1)
+assert len(qa) == 6
+s = s.replace(fq, """<div class="fqo">
+    <header class="fqo-hd">
+      <h2 class="a" style="--d:1">Perguntas <em>frequentes</em></h2>
+      <p class="lead a" style="--d:2">Se a sua dúvida não estiver aqui, um especialista responde direto com você.</p>
+    </header>
+    <dl class="fqo-l a" style="--d:3">""" + ''.join(f'\n      <div class="fqo-i"><dt><span>{k + 1:02d}</span>{q}</dt><dd>{a_}</dd></div>' for k, (q, a_) in enumerate(qa)) + f"""
+    </dl>
+    <footer class="fqo-cta a" style="--d:4">{cta}</footer>
+  </div>""")
+
+# 10e. Dimensões (desktop): as 4 juntas; a esfera de partículas segue como ilustração
+d4 = grab(r'  <div class="d4">.*?</div>\n  <div class="tabs a".*?</div>\n')
+dims = re.findall(r'<article class="dim(?: on)?"><h2>(.*?)</h2><p class="lead">(.*?)</p><div class="fact"><strong>(.*?)</strong><span>(.*?)</span></div></article>', d4)
+names = re.findall(r'<span class="mono">(\d\d)</span><strong>(.*?)</strong>', d4)
+assert len(dims) == 4 and len(names) == 4
+s = s.replace(d4, """  <div class="dx">
+    <h2 class="a" style="--d:1">O dado em <em>4 dimensões</em></h2>
+    <ol class="dx-g a" style="--d:2">""" + ''.join(f'\n      <li class="dx-i"><span class="mono">{n} · {nm}</span><h3>{h}</h3><p>{l}</p><div class="dx-f"><strong>{f}</strong><span>{fs}</span></div></li>' for (n, nm), (h, l, f, fs) in zip(names, dims)) + """
+    </ol>
+  </div>
+""")
+rex(r"    const sec = \$\('#dimensoes'\), tabs = \$\$\('\.tab', sec\).*?    api\[I_DIM\] = \{ enter: \(\) => show\(i\), resize: \(\) => show\(i\) \};\n    show\(0\);\n",
+    """    const sec = $('#dimensoes'), its = $$('.dx-i', sec), shapes = ['sphere', 'lattice', 'clusters', 'rings'];
+    let i = 0, hold = false;
+    function show(n) {
+      i = (n + its.length) % its.length;
+      its.forEach((d, q) => d.classList.toggle('on', q === i));
+      if (cur === I_DIM) setForm({ ...FORMS[I_DIM], a: shapes[i], speed: i === 3 ? .45 : .16 }); later(60, 900);
+    }
+    its.forEach((d, k) => { d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; show(k); } }); d.addEventListener('pointerleave', () => { hold = false; }); });
+    if (!reduce) setInterval(() => { if (!hold && cur === I_DIM && !document.hidden) show(i + 1); }, 4200);
+    api[I_DIM] = { enter: () => show(i), resize: () => show(i) };
+    show(0);
+""")
+
+# 10f. Soluções (desktop): tira só a instrução de toque
+rep(' Toque em um módulo para vê-lo em destaque.</p>', '</p>')
+
+# 10g. Celular · Desafios: lista em vez de arrastar
+rex(r'\n\s*<div class="m-pager" aria-hidden="true">.*?</div>', '', 2)
+
+# 10h. Celular · Diferença: os dois lados na tela, sem alternar
+rep('<section class="m-sec m-dark m-dif" id="m-diferenca" data-side="n">', '<section class="m-sec m-dark m-dif" id="m-diferenca" data-side="t">')
+rep('<p class="m-lead">Toque nos dois lados e compare.</p>', '<p class="m-lead">No modelo tradicional, a base perde de 22% a 35% de precisão cadastral por ano, e cada contato defasado é um custo que a sua operação paga sem retorno.</p>')
+rex(r'\n\s*<div class="m-sw m-r".*?</div>', '')
+rep(' role="tabpanel">\n      <p class="m-field-t">', '>\n      <p class="m-field-t">')
+rex(r'<p class="m-field-s" aria-live="polite" data-t="(.*?)" data-n="(.*?)">.*?</p>',
+    lambda m: f'<p class="m-field-s">{m.group(1)}</p>\n      <p class="m-field-s n">{IC("check")}<span>{m.group(2)}</span></p>')
+rex(r'<li><span class="m-mk" aria-hidden="true">.*?</span><span class="k">(.*?)</span><span class="v" data-t="(.*?)" data-n="(.*?)">.*?</span></li>',
+    lambda m: f'<li><span class="k">{m.group(1)}</span><span class="v n">{IC("check")}<span>{m.group(3)}</span></span><span class="v t">{IC("x")}<span>{m.group(2)}</span></span></li>', 4)
+rep('<ul class="m-vs m-r" style="--i:3">', '<p class="m-vs-k m-r" style="--i:3" aria-hidden="true"><span class="n">' + IC('check') + 'Direto da fonte</span><span class="t">' + IC('x') + 'Modelo tradicional</span></p>\n    <ul class="m-vs m-r" style="--i:3">')
+rex(r'\n\s*<button type="button" class="m-dif-go m-r".*?</button>', '')
+rep("let side = 'n', timer = 0, seen = false;", "let side = 't', timer = 0, seen = false;")
+rep("    go.addEventListener('click', () => set(side === 't' ? 'n' : 't'));\n", '')
+
+# 10i. Celular · Soluções: os 5 módulos em lista
+def mods(m):
+    b = m.group(0)
+    ics = re.findall(r'<button type="button" role="tab"[^>]*><svg class="ic" aria-hidden="true"><use href="#i-([a-z]+)"/></svg></button>', b)
+    arts = re.findall(r'<article class="m-mod(?: on)?"><span class="m-mod-n">.*?</span><h3>(.*?)</h3><p>(.*?)</p>(<span class="m-kpi"><b>.*?</b>.*?</span>)?<span class="m-mod-for">', b)
+    assert len(ics) == 5 and len(arts) == 5, (len(ics), len(arts))
+    return f'<ol class="m-mods m-r" style="--i:1" data-only="{m.group(1)}">' + ''.join(
+        f'\n      <li class="m-card-w"><span class="m-ic">{IC(i)}</span><h3>{h}</h3><p>{p}</p>{k}</li>' for i, (h, p, k) in zip(ics, arts)) + '\n    </ol>'
+rex(r'<div class="m-rackx m-r" style="--i:1" data-only="(\w+)">.*?<div class="m-rack-nav">.*?</div>\n    </div>', mods, 2)
+rep(' Toque em um módulo da pilha para ver o que ele faz.</p>', '</p>')
+
+# 10j. Celular · Cases: "como chegamos lá" sempre aberto
+rep('<details class="m-how"><summary>Como chegamos lá</summary>', '<div class="m-how"><p class="m-how-k">Como chegamos lá</p>', 4)
+rep('</ol></details></article>', '</ol></div></article>', 4)
+
+# 10k. Celular · Grupo 360: as 6 empresas escritas; a órbita fica como ilustração
+orb = re.findall(r'<button type="button" role="tab" style="[^"]*" aria-selected="(?:true|false)" aria-controls="mEcCard" data-logo="[^"]*" data-t="([^"]*)"(?: data-here="1")? data-c="([^"]*)" data-p="([^"]*)">', s)
+assert len(orb) == 6, len(orb)
+rep('<div class="m-orbit m-r" style="--i:1" role="tablist" aria-label="Empresas do Grupo 360">', '<div class="m-orbit m-r" style="--i:1" aria-hidden="true">')
+rep('<button type="button" role="tab" style="', '<button type="button" tabindex="-1" style="', 6)
+rep(' aria-controls="mEcCard"', '', 6)
+rex(r'<div class="m-ec-card m-card-w m-r" style="--i:2" id="mEcCard".*?</div>',
+    '<ul class="m-ecl m-card-w m-r" style="--i:2">' + ''.join(
+        f'\n      <li><span class="m-ec-cat">{c}</span><h3 class="m-ec-name"><span>{t}</span>' + ('<em class="m-ec-here">você está aqui</em>' if k == 0 else '') + f'</h3><p class="m-ec-desc">{d}</p></li>' for k, (t, c, d) in enumerate(orb)) + '\n    </ul>')
+rep(' Toque em uma empresa.</p>', '</p>')
+rex(r"  \(\(\) => \{\n    const chips = \$\$\('\.m-orbit button'\), card = \$\('#mEcCard'\);.*?\n  \}\)\(\);\n", '')
+
+# 10l. Celular · Dúvidas: respostas abertas
+rex(r'<details name="m-faq"><summary>(.*?)</summary><p>(.*?)</p></details>', lambda m: f'<div class="m-qa"><h3>{m.group(1)}</h3><p>{m.group(2)}</p></div>', 6)
+rep('<div class="m-acc m-faq m-r" style="--i:1">', '<div class="m-qas m-r" style="--i:1">')
+
+CSS2 = """<style id="secoes-abertas">
+/* Desktop · Desafios: os 5 lado a lado */
+.ch-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.2vw,20px);overflow:visible;scroll-snap-type:none;cursor:auto;user-select:auto;-webkit-user-select:auto;padding:0!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+.ch,.ch:not(.cur){flex:none;min-height:0;opacity:1;transform:none;filter:none;cursor:auto;gap:16px;padding:10px 10px 22px;border-radius:24px;grid-template-rows:auto 1fr}
+.ch:not(.cur):hover{opacity:1;filter:none}
+.ch:hover,.ch:not(.cur):hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 1.5px rgba(242,147,0,.55),0 30px 60px -36px rgba(63,63,63,.42)}
+.ch-art{min-height:0;aspect-ratio:3/2;padding:12px 8px 8px;border-radius:16px}
+.ch-body{padding:0 10px;align-content:start;gap:8px}
+.ch h3{font-size:clamp(17px,1.35vw,20px)}
+.ch p{font-size:14px;line-height:1.5}
+@media(max-width:1180px){.ch-track{grid-template-columns:repeat(6,minmax(0,1fr))}.ch,.ch:not(.cur){grid-column:span 2}.ch:nth-child(4){grid-column:2/span 2}}
+/* Desktop · Quatro motivos: grade 2 x 2 */
+.mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;height:auto;container-type:normal}
+.mv-p,.mv-p.on{flex:none;display:block;box-shadow:inset 0 0 0 1px rgba(244,244,244,.12)!important}
+.mv-b{position:relative;inset:auto;opacity:1;visibility:visible;height:100%}
+.mv-in{width:auto;height:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;gap:clamp(14px,1.6vw,26px);padding:clamp(18px,1.8vw,28px)}
+.mv-copy{align-content:start;gap:14px}
+.mv-big{display:block;font-size:clamp(38px,3.4vw,54px)}
+.mv-copy h3{display:block;font-size:clamp(20px,1.7vw,26px);margin-bottom:8px}
+.mv-copy p{font-size:14.5px}
+.mv-facts{margin-top:14px;padding-top:12px;gap:8px 24px}
+.mv-facts dt{font-size:clamp(20px,1.7vw,26px)}
+.mv-vis{min-height:210px;height:auto}
+@media(max-width:1100px){.mv{height:auto}.mv-in{grid-template-columns:1fr}}
+/* Desktop · Ecossistema: lista das empresas */
+.ec-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.8vh,30px) clamp(20px,2.6vw,40px)}
+.ec-it{position:relative;display:grid;gap:5px;align-content:start;padding-left:18px}
+.ec-it::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:2px;border-radius:2px;background:var(--line-2);transition:background .5s}
+.ec-it.on::before{background:var(--orange)}
+.ec-ct{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.ec-it h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.ec-it p{font-size:14px;line-height:1.5;color:var(--ink-2);max-width:34ch}
+@media(max-width:860px){.ec-list{grid-template-columns:1fr}}
+/* Desktop · Dúvidas: perguntas e respostas à vista */
+.fqo{display:grid;gap:clamp(22px,3.6vh,40px);width:100%}
+.fqo-hd{display:grid;gap:12px}
+.fqo-l{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,72px)}
+.fqo-i{display:grid;gap:8px;align-content:start;padding:clamp(16px,2.4vh,24px) 0;border-top:1px solid var(--line-2)}
+.fqo-i dt{display:grid;grid-template-columns:30px minmax(0,1fr);font-size:clamp(16px,1.25vw,18.5px);font-weight:600;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
+.fqo-i dt span{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--orange);padding-top:.3em}
+.fqo-i dd{margin:0 0 0 30px;font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:60ch}
+.fqo-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-top:clamp(14px,2vh,22px);border-top:1px solid var(--line-2);font-size:14.5px;color:var(--ink-2)}
+.fqo-cta b{display:block;font-weight:600;color:var(--ink)}
+@media(max-width:860px){.fqo-l{grid-template-columns:1fr}}
+/* Desktop · Dimensões: as 4 juntas, esfera à direita */
+.dx{display:grid;gap:clamp(22px,4vh,44px);align-content:center;flex:1;min-height:0;width:min(56%,640px)}
+.dx-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.4vh,36px) clamp(22px,3vw,48px)}
+.dx-i{position:relative;display:grid;gap:8px;align-content:start;padding-top:14px;border-top:1px solid var(--line-2)}
+.dx-i::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease-x)}
+.dx-i.on::before{transform:scaleX(1)}
+.dx-i .mono{color:var(--orange)}
+.dx-i h3{font-size:clamp(20px,1.9vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+.dx-i h3 em{font-style:normal;color:var(--orange)}
+.dx-i p{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.dx-f{display:grid;gap:2px;margin-top:4px}
+.dx-f strong{font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.dx-f span{font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+@media(max-width:860px){.dx{width:100%;padding-top:30vh}}
+/* Celular · Desafios em lista */
+.m-car{display:grid;gap:10px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+.m-ch{flex:none;grid-template-rows:none;grid-template-columns:34% minmax(0,1fr)}
+.m-ch .m-art{aspect-ratio:auto;height:100%;min-height:112px;border-bottom:0;border-right:1px solid var(--line)}
+.m-ch-b{padding:14px 16px 16px;gap:6px}
+#cel .m-ch-b h3{font-size:15.5px;line-height:1.25}
+.m-ch-b p{font-size:14px;line-height:1.45}
+@media(min-width:620px){html.cel .m-ch{flex-basis:auto}}
+/* Celular · Diferença com os dois lados */
+.m-field-s{min-height:0}
+.m-field-s.n{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.m-field-s.n .ic{width:15px;height:15px;margin-top:3px;stroke-width:2.2;color:var(--orange)}
+.m-vs-k{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 6px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.m-vs-k span{display:inline-flex;align-items:center;gap:7px}
+.m-vs-k .ic,.m-vs .v .ic{width:14px;height:14px;stroke-width:2.2;flex:none}
+.m-vs-k .n .ic,.m-vs .v.n .ic{color:var(--orange)}
+.m-vs li{grid-template-columns:minmax(0,1fr);gap:6px}
+.m-vs .v{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px}
+.m-vs .v .ic{margin-top:3px}
+.m-vs .v.t{color:var(--ink-3)}
+/* Celular · Soluções em lista */
+.m-mods{list-style:none;padding:0;display:grid;gap:10px}
+.m-mods li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:5px 14px;padding:16px;align-content:start}
+.m-mods .m-ic{grid-row:1/4;width:40px;height:40px;border-radius:14px}
+#cel .m-mods h3{font-size:15.5px;line-height:1.25;letter-spacing:-.02em}
+.m-mods p{font-size:14px;line-height:1.45;color:var(--ink-2)}
+.m-mods .m-kpi{grid-column:2;justify-self:start;margin:4px 0 0}
+/* Celular · Cases */
+.m-how-k{padding:13px 2px 2px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+/* Celular · Grupo 360 */
+.m-orbit{pointer-events:none}
+.m-ecl{list-style:none;padding:4px 18px;display:grid}
+.m-ecl li{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.m-ecl li:first-child{border-top:0}
+.m-ecl .m-ec-cat{font-size:11px}
+#cel .m-ecl .m-ec-name{font-size:17px!important;font-weight:600;letter-spacing:-.02em}
+.m-ecl .m-ec-desc{font-size:14px;line-height:1.45}
+/* Celular · Dúvidas */
+.m-qas{display:grid}
+.m-qa{display:grid;gap:6px;padding:16px 2px;border-top:1px solid var(--line)}
+.m-qa:first-child{border-top:0;padding-top:0}
+#cel .m-qa h3{font-size:15.5px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
+.m-qa p{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+</style>
+"""
+rep('</head>', CSS2 + '</head>')
+
+# ---------- 11. Celular: texto maior, respiro e linha fina no lugar de caixa ----------
+CSS3 = """<style id="celular-claro">
+#cel .m-sec{padding-top:72px;gap:26px}
+#cel .m-hero{padding-top:calc(86px + env(safe-area-inset-top));gap:14px}
+#cel .m-dark{margin-top:72px;padding:46px 18px 38px}
+#cel .m-faq-box{margin-top:72px;padding:44px 20px 14px}
+#cel .m-hd{gap:14px}
+#cel .m-dark .m-hd,#cel .m-faq-box .m-hd{padding-inline:0}
+#cel .m-hd .m-kick{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:14px;border-bottom:1px solid var(--line-2);font-size:11.5px;letter-spacing:.14em;color:var(--ink-2)}
+#cel .m-hd .m-kick::before{content:attr(data-n);width:auto;height:auto;border-radius:0;background:none;box-shadow:none;color:var(--orange)}
+#cel h2{font-size:clamp(29px,8.2vw,36px);line-height:1.12}
+#cel .m-lead{font-size:17px;line-height:1.55}
+#cel .m-hero .m-lead{font-size:16.5px;max-width:36ch}
+#cel .m-form-in .m-lead{font-size:15.5px;line-height:1.5}
+/* Desafios: número, título, texto e a ilustração como apoio */
+#cel .m-car{gap:0}
+#cel .m-ch{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 0 32px;border-top:1px solid var(--line-2);background:none;box-shadow:none;border-radius:0;overflow:visible}
+#cel .m-ch:first-child{border-top:0;padding-top:0}
+#cel .m-ch:last-child{padding-bottom:0}
+#cel .m-ch .m-ch-b{order:1;padding:0;gap:10px}
+#cel .m-ch .m-art{order:2;aspect-ratio:240/150;height:auto;min-height:0;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+#cel .m-ch-b span{font-size:46px;font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--orange)}
+#cel .m-ch-b h3{font-size:22px;line-height:1.18;letter-spacing:-.025em;font-weight:600}
+#cel .m-ch-b p{font-size:16.5px;line-height:1.55}
+/* Diferença */
+#cel .m-field{padding:22px 18px 20px;gap:16px}
+#cel .m-field-s{font-size:16px;line-height:1.5}
+#cel .m-vs{padding:0}
+#cel .m-vs-k{padding:0;font-size:13.5px}
+#cel .m-vs li{padding:18px 0;gap:8px}
+#cel .m-vs .k{font-size:11.5px;letter-spacing:.12em}
+#cel .m-vs .v{font-size:16.5px;line-height:1.45}
+#cel .m-vs .v.n{font-weight:500}
+#cel .m-vs .v.t{font-size:15.5px}
+#cel .m-vs .v .ic{margin-top:5px}
+/* Dimensões */
+#cel .m-dims{gap:0}
+#cel .m-dims li{gap:10px;padding:28px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--line-2)}
+#cel .m-dims li:first-child{border-top:0;padding-top:0}
+#cel .m-dims li:last-child{padding-bottom:0}
+#cel .m-dims .n{font-size:11.5px}
+#cel .m-dims h3{font-size:23px;font-weight:600;line-height:1.15}
+#cel .m-dims p{font-size:16.5px;line-height:1.55}
+#cel .m-dims .m-dim-f{margin-top:8px;padding-top:0;border-top:0;gap:4px}
+#cel .m-dims .m-dim-f b{font-size:32px;font-weight:400;letter-spacing:-.04em;line-height:1.05}
+#cel .m-dims .m-dim-f span{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+/* Soluções e Quatro motivos: linhas com ícone, sem caixa */
+#cel .m-mods,#cel .m-four{grid-template-columns:minmax(0,1fr);gap:0}
+#cel .m-mods li,#cel .m-four li,#cel .m-four li:nth-child(1){grid-template-columns:44px minmax(0,1fr);gap:6px 16px;min-height:0;padding:22px 0;background:none;color:inherit;box-shadow:none;border-radius:0;border-top:1px solid var(--line-2)}
+#cel .m-mods li:first-child,#cel .m-four li:first-child{border-top:0;padding-top:0}
+#cel .m-mods .m-ic,#cel .m-four .m-ic{grid-row:1/4;width:44px;height:44px;border-radius:14px;margin:0}
+#cel .m-four .n{display:none}
+#cel .m-mods h3,#cel .m-four h3{font-size:18.5px;line-height:1.25;font-weight:600;align-self:center}
+#cel .m-mods p,#cel .m-four p,#cel .m-four li:nth-child(1) p{grid-column:2;font-size:16px;line-height:1.5;color:var(--ink-2)}
+#cel .m-mods .m-kpi{font-size:13.5px;margin-top:6px}
+#cel .m-note{font-size:16px;line-height:1.5;text-align:left;padding:0}
+/* Cases */
+#cel .m-case{gap:16px;padding:24px 20px}
+#cel .m-cap{font-size:16px}
+#cel .m-res{font-size:16px;line-height:1.4;padding:15px 16px}
+#cel .m-how-k{font-size:12px;letter-spacing:.12em;padding-top:16px}
+#cel .m-how ol{gap:12px}
+#cel .m-how li{font-size:16px;line-height:1.35}
+#cel .m-auth{font-size:16.5px;line-height:1.55;text-align:left;padding:8px 0 0}
+/* Grupo 360 */
+#cel .m-ecl{padding:0;background:none;box-shadow:none;border-radius:0}
+#cel .m-ecl li{gap:6px;padding:20px 0;border-top:1px solid var(--line-2)}
+#cel .m-ecl li:first-child{border-top:0}
+#cel .m-ecl .m-ec-cat{font-size:11.5px}
+#cel .m-ecl .m-ec-name{font-size:20px!important}
+#cel .m-ecl .m-ec-desc{font-size:16px;line-height:1.5}
+/* Governança, Dúvidas e fechamento */
+#cel .m-seal{padding:24px 20px 20px;gap:18px}
+#cel .m-seal-l li{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0}
+#cel .m-seal-l b{font-size:19px}
+#cel .m-seal-l span{font-size:16px;line-height:1.45}
+#cel .m-qa{gap:8px;padding:20px 0}
+#cel .m-qa:first-child{padding-top:0}
+#cel .m-qa h3{font-size:18px;line-height:1.3}
+#cel .m-qa p{font-size:16px;line-height:1.55}
+#cel .m-end .steps li{font-size:16px;line-height:1.45}
+</style>
+"""
+rep('</head>', CSS3 + '</head>')
+
+# ---------- 12. Leitura no desktop e peso na abertura do celular ----------
+CSS4 = """<style id="ajustes-finos">
+#cel .m-hero .stats span{font-size:14px;line-height:1.35;color:var(--ink-2)}
+#cel form label{font-size:14px}
+#cel .m-sec:not(.m-hero):not(.m-faq-box){content-visibility:auto;contain-intrinsic-size:auto 1300px}
+.ch p{font-size:15px}
+.mv-copy p{font-size:15.5px}
+.ec-it p{font-size:15.5px}
+.fqo-i dd{font-size:15.5px}
+.dx-i p{font-size:15.5px}
+.dx-f span{font-size:13.5px}
+</style>
+"""
+rep('</head>', CSS4 + '</head>')
+# no celular, os logos só carregam quando a faixa de clientes ou o Grupo 360 se aproximam da tela
+rep("  putLogos(C);\n", "  const logosOn = () => { putLogos(C);\n")
+rep("    if (im.complete && im.naturalWidth) paint(); else im.addEventListener('load', paint, { once: true });\n  });\n",
+    "    if (im.complete && im.naturalWidth) paint(); else im.addEventListener('load', paint, { once: true });\n  });\n  };\n"
+    "  if ('IntersectionObserver' in window) { const lo = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { lo.disconnect(); logosOn(); } }, { rootMargin: '900px 0px' }); $$('.m-marq, .m-orbit').forEach(el => lo.observe(el)); } else logosOn();\n")
+# o script de logos do desktop não roda no celular (antes baixava ~25 imagens que o celular nem mostra)
+rep("(() => {\n  const img = (src, alt) => { const i = new Image();", "(() => {\n  if (document.documentElement.classList.contains('cel')) return;\n  const img = (src, alt) => { const i = new Image();")
+
+# fechamento do celular: mesma troca
+rep('<h2>Vamos juntos <em>além dos dados</em></h2>\n      <p class="m-lead">Uma conversa de diagnóstico mostra onde os dados direto da fonte podem gerar resultado na sua operação.</p>',
+    '<h2 data-only="varejo">Vamos juntos <em>além dos dados</em></h2>\n      <h2 data-only="financeiro">Teste os dados <em>na sua própria base</em></h2>\n'
+    '      <p class="m-lead" data-only="varejo">Uma conversa de diagnóstico mostra onde os dados direto da fonte podem gerar resultado na sua operação.</p>\n'
+    '      <p class="m-lead" data-only="financeiro">Separe 1% da sua base e veja, sem custo, quantos contatos voltam a ser alcançáveis com dados direto da fonte.</p>')
+
+# ---------- 13. Número de capítulo fixo no HTML e barra fixa fora do caminho ----------
+# (contador de CSS não atravessa seções com content-visibility, então o número vai escrito)
+_n = [0]
+def _num(m):
+    _n[0] += 1
+    return '%s<p class="m-kick" data-n="%02d">' % (m.group(1), _n[0])
+s, _k = re.subn(r'(<div class="m-hd[^"]*">\s*)<p class="m-kick">', _num, s)
+assert _k == 9, _k
+# a barra fixa some também quando o botão do fechamento está na tela (antes ficavam dois botões iguais colados)
+rep("    new IntersectionObserver(([e]) => root.classList.toggle('m-bar-off', e.isIntersecting), { rootMargin: '0px 0px -12px 0px' }).observe($('#mFormHome'));",
+    "    { const vis = new Set(); const bo = new IntersectionObserver(es => { es.forEach(e => vis[e.isIntersecting ? 'add' : 'delete'](e.target)); root.classList.toggle('m-bar-off', vis.size > 0); }, { rootMargin: '0px 0px -12px 0px' }); [$('#mFormHome'), $('#m-contato [data-m-open]')].forEach(el => el && bo.observe(el)); }")
+
+io.open(DST, 'w', encoding='utf-8', newline='\n').write(s)
+print('ok', len(s))
