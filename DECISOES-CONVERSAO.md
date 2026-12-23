@@ -14,7 +14,7 @@ Branch: `lp/formulario-no-topo`. O `main` continua igual ao que está em produç
 | Grupo 360 | Só o item ativo tinha texto | Desktop: lista das 6 empresas ao lado do desenho. Celular: toque na órbita, com contador e botão "Próxima empresa" |
 | Dúvidas | Clique para abrir | Mantido o clique (decisão de 23/12); no celular a primeira resposta já vem aberta |
 | A diferença (celular) | Botão para alternar os lados | Dois blocos em sequência: modelo tradicional (apagado) e direto da fonte (em destaque) |
-| 4 dimensões (celular) | 4 caixas iguais | Trilha numerada de 1 a 4, com a prova de cada passo numa caixa à parte |
+| 4 dimensões | Abas (desktop) e 4 caixas iguais (celular) | Trilha numerada de 1 a 4 no celular e no desktop, com a prova de cada passo numa caixa à parte. No desktop a esfera de partículas acompanha o passo ativo |
 | Celular | Texto de 13–14px em caixas | Texto de 16–17px, linha fina no lugar de caixa, capítulo numerado |
 
 Ofertas aprovadas em reunião:

@@ -254,7 +254,7 @@ names = re.findall(r'<span class="mono">(\d\d)</span><strong>(.*?)</strong>', d4
 assert len(dims) == 4 and len(names) == 4
 s = s.replace(d4, """  <div class="dx">
     <h2 class="a" style="--d:1">O dado em <em>4 dimensões</em></h2>
-    <ol class="dx-g a" style="--d:2">""" + ''.join(f'\n      <li class="dx-i"><span class="mono">{n} · {nm}</span><h3>{h}</h3><p>{l}</p><div class="dx-f"><strong>{f}</strong><span>{fs}</span></div></li>' for (n, nm), (h, l, f, fs) in zip(names, dims)) + """
+    <ol class="dx-g a" style="--d:2">""" + ''.join(f'\n      <li class="dx-i"><span class="dx-n"><i>{int(n)}</i>{nm}</span><h3>{h}</h3><p>{l}</p><div class="dx-f"><strong>{f}</strong><span>{fs}</span></div></li>' for (n, nm), (h, l, f, fs) in zip(names, dims)) + """
     </ol>
   </div>
 """)
@@ -377,19 +377,21 @@ CSS2 = """<style id="secoes-abertas">
 .ec-it p{font-size:14px;line-height:1.5;color:var(--ink-2);max-width:34ch}
 @media(max-width:860px){.ec-list{grid-template-columns:1fr}}
 /* Desktop · Dúvidas: perguntas e respostas à vista */
-/* Desktop · Dimensões: as 4 juntas, esfera à direita */
-.dx{display:grid;gap:clamp(22px,4vh,44px);align-content:center;flex:1;min-height:0;width:min(56%,640px)}
-.dx-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.4vh,36px) clamp(22px,3vw,48px)}
-.dx-i{position:relative;display:grid;gap:8px;align-content:start;padding-top:14px;border-top:1px solid var(--line-2)}
-.dx-i::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease-x)}
-.dx-i.on::before{transform:scaleX(1)}
-.dx-i .mono{color:var(--orange)}
-.dx-i h3{font-size:clamp(20px,1.9vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
-.dx-i h3 em{font-style:normal;color:var(--orange)}
-.dx-i p{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
-.dx-f{display:grid;gap:2px;margin-top:4px}
-.dx-f strong{font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
-.dx-f span{font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+/* Desktop · Dimensões: trilha numerada de 1 a 4 (como no celular), esfera à direita */
+.dx{display:grid;gap:clamp(22px,3.6vh,40px);align-content:center;flex:1;min-height:0;width:min(58%,700px)}
+.dx-g{--g:clamp(20px,3.2vh,34px);list-style:none;margin:0;padding:0 0 0 58px;display:grid;gap:var(--g)}
+.dx-i{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.6fr);grid-template-rows:auto auto 1fr;gap:4px 28px;align-items:start}
+.dx-i:not(:last-child)::after{content:"";position:absolute;left:-40.5px;top:44px;bottom:calc(-1*var(--g) + 8px);width:1px;background:rgba(242,147,0,.4)}
+.dx-n{grid-column:1/-1;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:36px;color:var(--ink-2)}
+.dx-n i{position:absolute;left:-58px;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:700;letter-spacing:0;line-height:1;color:var(--orange);box-shadow:inset 0 0 0 1.5px rgba(242,147,0,.7);transition:background .5s,color .5s}
+.dx-i.on .dx-n i{background:var(--orange);color:#fff}
+.dx-i h3{grid-column:1;font-size:clamp(20px,1.75vw,26px);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+.dx-i h3 em{font-style:normal;color:inherit}
+.dx-i p{grid-column:1;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.dx-f{grid-column:2;grid-row:2/span 2;display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07)}
+.dx-f strong{font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--orange)}
+.dx-f span{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+@media(max-width:1180px){.dx-i{grid-template-columns:minmax(0,1fr)}.dx-f{grid-column:1;grid-row:auto;margin-top:6px}}
 @media(max-width:860px){.dx{width:100%;padding-top:30vh}}
 /* Celular · Desafios em lista */
 .m-car{display:grid;gap:10px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
@@ -481,8 +483,6 @@ CSS4 = """<style id="ajustes-finos">
 .ch p{font-size:15px}
 .mv-copy p{font-size:15.5px}
 .ec-it p{font-size:15.5px}
-.dx-i p{font-size:15.5px}
-.dx-f span{font-size:13.5px}
 </style>
 """
 rep('</head>', CSS4 + '</head>')

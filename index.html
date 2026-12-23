@@ -1896,19 +1896,21 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
 .ec-it p{font-size:14px;line-height:1.5;color:var(--ink-2);max-width:34ch}
 @media(max-width:860px){.ec-list{grid-template-columns:1fr}}
 /* Desktop · Dúvidas: perguntas e respostas à vista */
-/* Desktop · Dimensões: as 4 juntas, esfera à direita */
-.dx{display:grid;gap:clamp(22px,4vh,44px);align-content:center;flex:1;min-height:0;width:min(56%,640px)}
-.dx-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.4vh,36px) clamp(22px,3vw,48px)}
-.dx-i{position:relative;display:grid;gap:8px;align-content:start;padding-top:14px;border-top:1px solid var(--line-2)}
-.dx-i::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease-x)}
-.dx-i.on::before{transform:scaleX(1)}
-.dx-i .mono{color:var(--orange)}
-.dx-i h3{font-size:clamp(20px,1.9vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
-.dx-i h3 em{font-style:normal;color:var(--orange)}
-.dx-i p{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
-.dx-f{display:grid;gap:2px;margin-top:4px}
-.dx-f strong{font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
-.dx-f span{font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+/* Desktop · Dimensões: trilha numerada de 1 a 4 (como no celular), esfera à direita */
+.dx{display:grid;gap:clamp(22px,3.6vh,40px);align-content:center;flex:1;min-height:0;width:min(58%,700px)}
+.dx-g{--g:clamp(20px,3.2vh,34px);list-style:none;margin:0;padding:0 0 0 58px;display:grid;gap:var(--g)}
+.dx-i{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.6fr);grid-template-rows:auto auto 1fr;gap:4px 28px;align-items:start}
+.dx-i:not(:last-child)::after{content:"";position:absolute;left:-40.5px;top:44px;bottom:calc(-1*var(--g) + 8px);width:1px;background:rgba(242,147,0,.4)}
+.dx-n{grid-column:1/-1;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:36px;color:var(--ink-2)}
+.dx-n i{position:absolute;left:-58px;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:700;letter-spacing:0;line-height:1;color:var(--orange);box-shadow:inset 0 0 0 1.5px rgba(242,147,0,.7);transition:background .5s,color .5s}
+.dx-i.on .dx-n i{background:var(--orange);color:#fff}
+.dx-i h3{grid-column:1;font-size:clamp(20px,1.75vw,26px);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+.dx-i h3 em{font-style:normal;color:inherit}
+.dx-i p{grid-column:1;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.dx-f{grid-column:2;grid-row:2/span 2;display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07)}
+.dx-f strong{font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--orange)}
+.dx-f span{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+@media(max-width:1180px){.dx-i{grid-template-columns:minmax(0,1fr)}.dx-f{grid-column:1;grid-row:auto;margin-top:6px}}
 @media(max-width:860px){.dx{width:100%;padding-top:30vh}}
 /* Celular · Desafios em lista */
 .m-car{display:grid;gap:10px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
@@ -1992,8 +1994,6 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
 .ch p{font-size:15px}
 .mv-copy p{font-size:15.5px}
 .ec-it p{font-size:15.5px}
-.dx-i p{font-size:15.5px}
-.dx-f span{font-size:13.5px}
 </style>
 <style id="formatos-proprios">
 /* A diferença: primeiro o modelo tradicional (apagado), depois o direto da fonte (em destaque) */
@@ -2651,10 +2651,10 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
   <div class="dx">
     <h2 class="a" style="--d:1">O dado em <em>4 dimensões</em></h2>
     <ol class="dx-g a" style="--d:2">
-      <li class="dx-i"><span class="mono">01 · Fonte</span><h3>Tudo começa <em>na origem.</em></h3><p>Captação e validação direta na fonte oficial e nas operadoras, sem cadastros reciclados de terceiros.</p><div class="dx-f"><strong>+255M e +70M</strong><span>perfis de pessoas físicas e empresas mapeadas continuamente</span></div></li>
-      <li class="dx-i"><span class="mono">02 · Qualidade</span><h3>Do ruído <em>à ordem.</em></h3><p>Padronização, higienização e enriquecimento que eliminam duplicidades e garantem confiabilidade à sua base.</p><div class="dx-f"><strong>22–35%</strong><span>é a perda anual de precisão cadastral no modelo tradicional</span></div></li>
-      <li class="dx-i"><span class="mono">03 · Inteligência</span><h3>Padrões que <em>viram decisão.</em></h3><p>Clusters sob medida e scores para venda, cobrança, risco e fraude.</p><div class="dx-f"><strong>Do cadastro ao score</strong><span>soluções em dados para venda, cobrança, risco e fraude</span></div></li>
-      <li class="dx-i"><span class="mono">04 · Tempo</span><h3>Dado vivo, <em>todos os dias.</em></h3><p>Atualização diária e máxima completude cadastral.</p><div class="dx-f"><strong>&lt;180ms</strong><span>de tempo de resposta nas consultas via API</span></div></li>
+      <li class="dx-i"><span class="dx-n"><i>1</i>Fonte</span><h3>Tudo começa <em>na origem.</em></h3><p>Captação e validação direta na fonte oficial e nas operadoras, sem cadastros reciclados de terceiros.</p><div class="dx-f"><strong>+255M e +70M</strong><span>perfis de pessoas físicas e empresas mapeadas continuamente</span></div></li>
+      <li class="dx-i"><span class="dx-n"><i>2</i>Qualidade</span><h3>Do ruído <em>à ordem.</em></h3><p>Padronização, higienização e enriquecimento que eliminam duplicidades e garantem confiabilidade à sua base.</p><div class="dx-f"><strong>22–35%</strong><span>é a perda anual de precisão cadastral no modelo tradicional</span></div></li>
+      <li class="dx-i"><span class="dx-n"><i>3</i>Inteligência</span><h3>Padrões que <em>viram decisão.</em></h3><p>Clusters sob medida e scores para venda, cobrança, risco e fraude.</p><div class="dx-f"><strong>Do cadastro ao score</strong><span>soluções em dados para venda, cobrança, risco e fraude</span></div></li>
+      <li class="dx-i"><span class="dx-n"><i>4</i>Tempo</span><h3>Dado vivo, <em>todos os dias.</em></h3><p>Atualização diária e máxima completude cadastral.</p><div class="dx-f"><strong>&lt;180ms</strong><span>de tempo de resposta nas consultas via API</span></div></li>
     </ol>
   </div>
  </div></div>
