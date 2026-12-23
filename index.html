@@ -1896,16 +1896,6 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
 .ec-it p{font-size:14px;line-height:1.5;color:var(--ink-2);max-width:34ch}
 @media(max-width:860px){.ec-list{grid-template-columns:1fr}}
 /* Desktop · Dúvidas: perguntas e respostas à vista */
-.fqo{display:grid;gap:clamp(22px,3.6vh,40px);width:100%}
-.fqo-hd{display:grid;gap:12px}
-.fqo-l{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,72px)}
-.fqo-i{display:grid;gap:8px;align-content:start;padding:clamp(16px,2.4vh,24px) 0;border-top:1px solid var(--line-2)}
-.fqo-i dt{display:grid;grid-template-columns:30px minmax(0,1fr);font-size:clamp(16px,1.25vw,18.5px);font-weight:600;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
-.fqo-i dt span{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--orange);padding-top:.3em}
-.fqo-i dd{margin:0 0 0 30px;font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:60ch}
-.fqo-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-top:clamp(14px,2vh,22px);border-top:1px solid var(--line-2);font-size:14.5px;color:var(--ink-2)}
-.fqo-cta b{display:block;font-weight:600;color:var(--ink)}
-@media(max-width:860px){.fqo-l{grid-template-columns:1fr}}
 /* Desktop · Dimensões: as 4 juntas, esfera à direita */
 .dx{display:grid;gap:clamp(22px,4vh,44px);align-content:center;flex:1;min-height:0;width:min(56%,640px)}
 .dx-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.4vh,36px) clamp(22px,3vw,48px)}
@@ -1932,14 +1922,6 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
 .m-field-s{min-height:0}
 .m-field-s.n{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
 .m-field-s.n .ic{width:15px;height:15px;margin-top:3px;stroke-width:2.2;color:var(--orange)}
-.m-vs-k{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 6px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
-.m-vs-k span{display:inline-flex;align-items:center;gap:7px}
-.m-vs-k .ic,.m-vs .v .ic{width:14px;height:14px;stroke-width:2.2;flex:none}
-.m-vs-k .n .ic,.m-vs .v.n .ic{color:var(--orange)}
-.m-vs li{grid-template-columns:minmax(0,1fr);gap:6px}
-.m-vs .v{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px}
-.m-vs .v .ic{margin-top:3px}
-.m-vs .v.t{color:var(--ink-3)}
 /* Celular · Soluções em lista */
 .m-mods{list-style:none;padding:0;display:grid;gap:10px}
 .m-mods li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:5px 14px;padding:16px;align-content:start}
@@ -1950,19 +1932,7 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
 /* Celular · Cases */
 .m-how-k{padding:13px 2px 2px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 /* Celular · Grupo 360 */
-.m-orbit{pointer-events:none}
-.m-ecl{list-style:none;padding:4px 18px;display:grid}
-.m-ecl li{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
-.m-ecl li:first-child{border-top:0}
-.m-ecl .m-ec-cat{font-size:11px}
-#cel .m-ecl .m-ec-name{font-size:17px!important;font-weight:600;letter-spacing:-.02em}
-.m-ecl .m-ec-desc{font-size:14px;line-height:1.45}
 /* Celular · Dúvidas */
-.m-qas{display:grid}
-.m-qa{display:grid;gap:6px;padding:16px 2px;border-top:1px solid var(--line)}
-.m-qa:first-child{border-top:0;padding-top:0}
-#cel .m-qa h3{font-size:15.5px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
-.m-qa p{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 </style>
 <style id="celular-claro">
 #cel .m-sec{padding-top:72px;gap:26px}
@@ -1988,27 +1958,7 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
 #cel .m-ch-b h3{font-size:22px;line-height:1.18;letter-spacing:-.025em;font-weight:600}
 #cel .m-ch-b p{font-size:16.5px;line-height:1.55}
 /* Diferença */
-#cel .m-field{padding:22px 18px 20px;gap:16px}
-#cel .m-field-s{font-size:16px;line-height:1.5}
-#cel .m-vs{padding:0}
-#cel .m-vs-k{padding:0;font-size:13.5px}
-#cel .m-vs li{padding:18px 0;gap:8px}
-#cel .m-vs .k{font-size:11.5px;letter-spacing:.12em}
-#cel .m-vs .v{font-size:16.5px;line-height:1.45}
-#cel .m-vs .v.n{font-weight:500}
-#cel .m-vs .v.t{font-size:15.5px}
-#cel .m-vs .v .ic{margin-top:5px}
 /* Dimensões */
-#cel .m-dims{gap:0}
-#cel .m-dims li{gap:10px;padding:28px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--line-2)}
-#cel .m-dims li:first-child{border-top:0;padding-top:0}
-#cel .m-dims li:last-child{padding-bottom:0}
-#cel .m-dims .n{font-size:11.5px}
-#cel .m-dims h3{font-size:23px;font-weight:600;line-height:1.15}
-#cel .m-dims p{font-size:16.5px;line-height:1.55}
-#cel .m-dims .m-dim-f{margin-top:8px;padding-top:0;border-top:0;gap:4px}
-#cel .m-dims .m-dim-f b{font-size:32px;font-weight:400;letter-spacing:-.04em;line-height:1.05}
-#cel .m-dims .m-dim-f span{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 /* Soluções e Quatro motivos: linhas com ícone, sem caixa */
 #cel .m-mods,#cel .m-four{grid-template-columns:minmax(0,1fr);gap:0}
 #cel .m-mods li,#cel .m-four li,#cel .m-four li:nth-child(1){grid-template-columns:44px minmax(0,1fr);gap:6px 16px;min-height:0;padding:22px 0;background:none;color:inherit;box-shadow:none;border-radius:0;border-top:1px solid var(--line-2)}
@@ -2028,21 +1978,11 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
 #cel .m-how li{font-size:16px;line-height:1.35}
 #cel .m-auth{font-size:16.5px;line-height:1.55;text-align:left;padding:8px 0 0}
 /* Grupo 360 */
-#cel .m-ecl{padding:0;background:none;box-shadow:none;border-radius:0}
-#cel .m-ecl li{gap:6px;padding:20px 0;border-top:1px solid var(--line-2)}
-#cel .m-ecl li:first-child{border-top:0}
-#cel .m-ecl .m-ec-cat{font-size:11.5px}
-#cel .m-ecl .m-ec-name{font-size:20px!important}
-#cel .m-ecl .m-ec-desc{font-size:16px;line-height:1.5}
 /* Governança, Dúvidas e fechamento */
 #cel .m-seal{padding:24px 20px 20px;gap:18px}
 #cel .m-seal-l li{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0}
 #cel .m-seal-l b{font-size:19px}
 #cel .m-seal-l span{font-size:16px;line-height:1.45}
-#cel .m-qa{gap:8px;padding:20px 0}
-#cel .m-qa:first-child{padding-top:0}
-#cel .m-qa h3{font-size:18px;line-height:1.3}
-#cel .m-qa p{font-size:16px;line-height:1.55}
 #cel .m-end .steps li{font-size:16px;line-height:1.45}
 </style>
 <style id="ajustes-finos">
@@ -2052,9 +1992,55 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
 .ch p{font-size:15px}
 .mv-copy p{font-size:15.5px}
 .ec-it p{font-size:15.5px}
-.fqo-i dd{font-size:15.5px}
 .dx-i p{font-size:15.5px}
 .dx-f span{font-size:13.5px}
+</style>
+<style id="formatos-proprios">
+/* A diferença: primeiro o modelo tradicional (apagado), depois o direto da fonte (em destaque) */
+#cel .m-dif{gap:26px}
+.m-cx-cap{font-size:16px;line-height:1.45;color:var(--ink-2)}
+.m-cx-cap b{font-weight:600;color:var(--ink)}
+.m-cx{display:grid;gap:14px}
+.m-cx.n{margin-top:6px;padding:24px 18px 10px;border-radius:24px;background:rgba(242,147,0,.1);box-shadow:inset 0 0 0 1px rgba(242,147,0,.6)}
+.m-cx-tag{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.m-cx.n .m-cx-tag{color:var(--orange)}
+.m-cx-n{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:-4px}
+.m-cx-n b{font-size:46px;font-weight:500;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.m-cx.n .m-cx-n b{color:var(--orange)}
+.m-cx-n span{font-size:16px;color:var(--ink-2)}
+.m-cx.n .m-dots i{background:var(--orange)}
+.m-cx .m-tl-k{margin-top:-6px}
+.m-cx .m-tl-k b{color:var(--ink)}
+#cel .m-cx .m-dots-k{justify-content:flex-start;gap:6px 16px;font-size:13px}
+#cel .m-cx .m-dots-k>span:first-child{display:inline-flex;flex-basis:auto;color:var(--ink-3)}
+.m-cx.n .m-dots-k .k-ok i{background:var(--orange)}
+.m-cx-l{list-style:none;margin:4px 0 0;padding:0;display:grid}
+.m-cx-l li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.45;color:var(--ink-2)}
+.m-cx-l .ic{width:18px;height:18px;margin-top:3px;stroke-width:2.2;color:var(--ink-3)}
+.m-cx.n .m-cx-l li{color:var(--ink);font-weight:500;border-top-color:rgba(242,147,0,.28)}
+.m-cx.n .m-cx-l .ic{color:var(--orange)}
+/* 4 dimensões: trilha de 1 a 4; a prova de cada passo fica numa caixa à parte */
+#cel .m-dims{position:relative;gap:36px;padding-left:48px}
+#cel .m-dims::before{content:"";position:absolute;left:15.5px;top:16px;bottom:40px;width:1px;background:linear-gradient(var(--orange),rgba(242,147,0,.2))}
+#cel .m-dims li{position:relative;gap:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#cel .m-dims .n{display:block;font-size:12px;line-height:32px;letter-spacing:.16em;color:var(--ink-2)}
+#cel .m-dims .n i{position:absolute;left:-48px;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:700;letter-spacing:0;line-height:1;color:#fff;background:var(--orange)}
+#cel .m-dims h3{font-size:23px;font-weight:600;line-height:1.15;letter-spacing:-.025em}
+#cel .m-dims p{font-size:16.5px;line-height:1.55}
+#cel .m-dims .m-dim-f{display:grid;gap:4px;margin-top:8px;padding:14px 16px;border:0;border-radius:16px;background:rgba(255,255,255,.07)}
+#cel .m-dims .m-dim-f b{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--orange)}
+#cel .m-dims .m-dim-f span{font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+/* Grupo 360: toque na órbita ou em "próxima empresa" */
+#cel .m-ec-card{gap:10px;padding:24px 20px 12px;min-height:0}
+#cel .m-ec-name{font-size:26px!important;font-weight:600}
+#cel .m-ec-desc{font-size:16.5px;line-height:1.5;min-height:4.5em}
+.m-ec-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}
+.m-ec-ct{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.m-ec-next{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-size:16px;font-weight:600;color:var(--orange)}
+.m-ec-next .ic{width:16px;height:16px;stroke-width:2.2}
+/* Dúvidas: sanfona com texto maior */
+#cel .m-faq summary{min-height:64px;padding:16px 16px 16px 18px;font-size:17.5px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
+#cel .m-faq details p{padding:0 18px 20px;font-size:16px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -2177,23 +2163,33 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
       <h2><em>Direto da fonte</em> × modelo tradicional</h2>
       <p class="m-lead">No modelo tradicional, a base perde de 22% a 35% de precisão cadastral por ano, e cada contato defasado é um custo que a sua operação paga sem retorno.</p>
     </div>
-    <div class="m-field m-r" style="--i:2" id="mField">
-      <p class="m-field-t">Os mesmos 100 cadastros, 12&nbsp;meses depois</p>
-      <div class="m-field-h"><span>Mês <b class="m-month">0</b> de 12</span><strong><b class="m-valid">100</b>cadastros válidos</strong></div>
+    <p class="m-cx-cap m-r" style="--i:1">Os mesmos 100 cadastros, 12&nbsp;meses depois. Cada ponto é <b>1&nbsp;cadastro</b>.</p>
+    <div class="m-cx t m-r" style="--i:2" id="mField">
+      <p class="m-cx-tag">Modelo tradicional</p>
+      <p class="m-cx-n"><b class="m-valid">100</b><span>de 100 seguem válidos</span></p>
       <div class="m-dots" data-dots role="img" aria-label="De cada 100 cadastros, a base no modelo tradicional tem de 22 a 35 desatualizados em 12 meses; na base direto da fonte, os 100 seguem válidos."></div>
       <div class="m-tl" aria-hidden="true"><i></i></div>
-      <p class="m-tl-k" aria-hidden="true"><span>hoje</span><span>12 meses</span></p>
-      <p class="m-dots-k" aria-hidden="true"><span>Cada ponto = <b>1 cadastro</b></span><span class="k-ok"><i></i>válido e atualizado</span><span class="k-l"><i></i>desatualizado</span><span class="k-q"><i></i>pode estar desatualizado</span></p>
-      <p class="m-field-s">No modelo tradicional, de 22 a 35 de cada 100 cadastros perdem a validade em um ano. Cada contato defasado é custo sem retorno.</p>
-      <p class="m-field-s n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Direto da fonte, os 100 seguem válidos: atualização diária na fonte oficial e nas operadoras.</span></p>
+      <p class="m-tl-k" aria-hidden="true"><span>hoje</span><span>mês <b class="m-month">0</b> de 12</span></p>
+      <p class="m-dots-k" aria-hidden="true"><span class="k-ok"><i></i>válido</span><span class="k-l"><i></i>desatualizado</span><span class="k-q"><i></i>pode estar desatualizado</span></p>
+      <ul class="m-cx-l">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Cadastros reciclados e listas repassadas por terceiros.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Perda anual de 22% a 35% de precisão cadastral.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Venda de pacotes de consultas, sem apoio analítico.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Burocracia contratual e semanas para liberar testes.</span></li>
+      </ul>
     </div>
-    <p class="m-vs-k m-r" style="--i:3" aria-hidden="true"><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Direto da fonte</span><span class="t"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Modelo tradicional</span></p>
-    <ul class="m-vs m-r" style="--i:3">
-      <li><span class="k">De onde vem o dado</span><span class="v n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Captação e validação direta na fonte oficial e nas operadoras.</span></span><span class="v t"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Cadastros reciclados e listas repassadas por terceiros.</span></span></li>
-      <li><span class="k">Atualização</span><span class="v n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Atualização diária e máxima completude cadastral.</span></span><span class="v t"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Perda anual de 22% a 35% de precisão cadastral.</span></span></li>
-      <li><span class="k">Como entrega</span><span class="v n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Modelo híbrido: consultoria + APIs diretas.</span></span><span class="v t"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Venda de pacotes de consultas, sem apoio analítico.</span></span></li>
-      <li><span class="k">Para começar</span><span class="v n"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Menos etapas, menos papelada, mais proximidade.</span></span><span class="v t"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Burocracia contratual e semanas para liberar testes.</span></span></li>
-    </ul>
+    <div class="m-cx n m-r" style="--i:3">
+      <p class="m-cx-tag">Direto da fonte</p>
+      <p class="m-cx-n"><b>100</b><span>de 100 seguem válidos</span></p>
+      <div class="m-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="m-dots-k" aria-hidden="true"><span class="k-ok"><i></i>válido</span><span>atualização diária na fonte oficial e nas operadoras</span></p>
+      <ul class="m-cx-l">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Captação e validação direta na fonte oficial e nas operadoras.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Atualização diária e máxima completude cadastral.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Modelo híbrido: consultoria + APIs diretas.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Menos etapas, menos papelada, mais proximidade.</span></li>
+      </ul>
+    </div>
   </section>
 
   <section class="m-sec m-dark" id="m-dimensoes">
@@ -2202,10 +2198,10 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
       <h2>O dado em <em>4 dimensões</em></h2>
     </div>
     <ol class="m-dims m-r" style="--i:1">
-      <li><span class="n">01 · Fonte</span><h3>Tudo começa na origem.</h3><p>Captação e validação direta na fonte oficial e nas operadoras, sem cadastros reciclados de terceiros.</p><p class="m-dim-f"><b>+255M e +70M</b><span>perfis de pessoas físicas e empresas mapeadas continuamente</span></p></li>
-      <li><span class="n">02 · Qualidade</span><h3>Do ruído à ordem.</h3><p>Padronização, higienização e enriquecimento que eliminam duplicidades e garantem confiabilidade à sua base.</p><p class="m-dim-f"><b>22–35%</b><span>é a perda anual de precisão cadastral no modelo tradicional</span></p></li>
-      <li><span class="n">03 · Inteligência</span><h3>Padrões que viram decisão.</h3><p>Clusters sob medida e scores para venda, cobrança, risco e fraude.</p><p class="m-dim-f"><b>Do cadastro ao score</b><span>soluções em dados para venda, cobrança, risco e fraude</span></p></li>
-      <li><span class="n">04 · Tempo</span><h3>Dado vivo, todos os dias.</h3><p>Atualização diária e máxima completude cadastral.</p><p class="m-dim-f"><b>&lt;180ms</b><span>de tempo de resposta nas consultas via API</span></p></li>
+      <li><span class="n"><i>1</i>Fonte</span><h3>Tudo começa na origem.</h3><p>Captação e validação direta na fonte oficial e nas operadoras, sem cadastros reciclados de terceiros.</p><p class="m-dim-f"><b>+255M e +70M</b><span>perfis de pessoas físicas e empresas mapeadas continuamente</span></p></li>
+      <li><span class="n"><i>2</i>Qualidade</span><h3>Do ruído à ordem.</h3><p>Padronização, higienização e enriquecimento que eliminam duplicidades e garantem confiabilidade à sua base.</p><p class="m-dim-f"><b>22–35%</b><span>é a perda anual de precisão cadastral no modelo tradicional</span></p></li>
+      <li><span class="n"><i>3</i>Inteligência</span><h3>Padrões que viram decisão.</h3><p>Clusters sob medida e scores para venda, cobrança, risco e fraude.</p><p class="m-dim-f"><b>Do cadastro ao score</b><span>soluções em dados para venda, cobrança, risco e fraude</span></p></li>
+      <li><span class="n"><i>4</i>Tempo</span><h3>Dado vivo, todos os dias.</h3><p>Atualização diária e máxima completude cadastral.</p><p class="m-dim-f"><b>&lt;180ms</b><span>de tempo de resposta nas consultas via API</span></p></li>
     </ol>
   </section>
 
@@ -2267,27 +2263,25 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
     <div class="m-hd m-r">
       <p class="m-kick" data-n="07">Grupo 360</p>
       <h2>Muito mais do que um <em>birô de dados</em></h2>
-      <p class="m-lead">A IU360 é o braço de dados do Grupo 360, um ecossistema que conecta marcas, dados e performance.</p>
+      <p class="m-lead">A IU360 é o braço de dados do Grupo 360, um ecossistema que conecta marcas, dados e performance. Toque em uma empresa.</p>
     </div>
-    <div class="m-orbit m-r" style="--i:1" aria-hidden="true">
+    <div class="m-orbit m-r" style="--i:1" role="tablist" aria-label="Empresas do Grupo 360">
       <svg class="m-orbit-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.250" vector-effect="non-scaling-stroke"/></svg>
       <span class="m-orbit-run" aria-hidden="true"><i></i></span>
       <span class="m-orbit-core" aria-hidden="true"><svg viewBox="0 0 186.29 156.38"><use href="#lg-360grupo"/></svg></span>
-      <button type="button" tabindex="-1" style="left:50%;top:12%" aria-selected="true" data-logo="logos/grupo/cor/iu360.svg" data-t="IU360" data-here="1" data-c="Big Data Analytics" data-p="Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.">IU360</button>
-      <button type="button" tabindex="-1" style="left:82.900%;top:31%" aria-selected="false" data-logo="logos/grupo/cor/cative.png" data-t="Agência Cative" data-c="Marketing de performance" data-p="Agência de performance 360° focada em marketing e previsibilidade.">Cative</button>
-      <button type="button" tabindex="-1" style="left:82.900%;top:69%" aria-selected="false" data-logo="logos/grupo/cor/direct.png" data-t="Direct Smart Data" data-c="Automação multicanal" data-p="Plataforma completa para automação de e-mail, SMS e WhatsApp.">Direct</button>
-      <button type="button" tabindex="-1" style="left:50%;top:88%" aria-selected="false" data-logo="logos/grupo/cor/pesquisa-ativa.png" data-t="Pesquisa Ativa" data-c="Pesquisa de mercado" data-p="Método de pesquisa ultrarrápida com insights em tempo real.">Pesquisa Ativa</button>
-      <button type="button" tabindex="-1" style="left:17.100%;top:69%" aria-selected="false" data-logo="logos/grupo/cor/control-ai.png" data-t="Control.ai" data-c="Bens em garantia" data-p="Solução inovadora para gestão e negociação de bens em garantia.">Control.ai</button>
-      <button type="button" tabindex="-1" style="left:17.100%;top:31%" aria-selected="false" data-logo="logos/grupo/cor/hub3.png" data-t="HUB3" data-c="Estruturação comercial" data-p="Estruturação comercial e expansão para varejo e atacado.">HUB3</button>
+      <button type="button" role="tab" style="left:50%;top:12%" aria-selected="true" aria-controls="mEcCard" data-logo="logos/grupo/cor/iu360.svg" data-t="IU360" data-here="1" data-c="Big Data Analytics" data-p="Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.">IU360</button>
+      <button type="button" role="tab" style="left:82.900%;top:31%" aria-selected="false" aria-controls="mEcCard" data-logo="logos/grupo/cor/cative.png" data-t="Agência Cative" data-c="Marketing de performance" data-p="Agência de performance 360° focada em marketing e previsibilidade.">Cative</button>
+      <button type="button" role="tab" style="left:82.900%;top:69%" aria-selected="false" aria-controls="mEcCard" data-logo="logos/grupo/cor/direct.png" data-t="Direct Smart Data" data-c="Automação multicanal" data-p="Plataforma completa para automação de e-mail, SMS e WhatsApp.">Direct</button>
+      <button type="button" role="tab" style="left:50%;top:88%" aria-selected="false" aria-controls="mEcCard" data-logo="logos/grupo/cor/pesquisa-ativa.png" data-t="Pesquisa Ativa" data-c="Pesquisa de mercado" data-p="Método de pesquisa ultrarrápida com insights em tempo real.">Pesquisa Ativa</button>
+      <button type="button" role="tab" style="left:17.100%;top:69%" aria-selected="false" aria-controls="mEcCard" data-logo="logos/grupo/cor/control-ai.png" data-t="Control.ai" data-c="Bens em garantia" data-p="Solução inovadora para gestão e negociação de bens em garantia.">Control.ai</button>
+      <button type="button" role="tab" style="left:17.100%;top:31%" aria-selected="false" aria-controls="mEcCard" data-logo="logos/grupo/cor/hub3.png" data-t="HUB3" data-c="Estruturação comercial" data-p="Estruturação comercial e expansão para varejo e atacado.">HUB3</button>
     </div>
-    <ul class="m-ecl m-card-w m-r" style="--i:2">
-      <li><span class="m-ec-cat">Big Data Analytics</span><h3 class="m-ec-name"><span>IU360</span><em class="m-ec-here">você está aqui</em></h3><p class="m-ec-desc">Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.</p></li>
-      <li><span class="m-ec-cat">Marketing de performance</span><h3 class="m-ec-name"><span>Agência Cative</span></h3><p class="m-ec-desc">Agência de performance 360° focada em marketing e previsibilidade.</p></li>
-      <li><span class="m-ec-cat">Automação multicanal</span><h3 class="m-ec-name"><span>Direct Smart Data</span></h3><p class="m-ec-desc">Plataforma completa para automação de e-mail, SMS e WhatsApp.</p></li>
-      <li><span class="m-ec-cat">Pesquisa de mercado</span><h3 class="m-ec-name"><span>Pesquisa Ativa</span></h3><p class="m-ec-desc">Método de pesquisa ultrarrápida com insights em tempo real.</p></li>
-      <li><span class="m-ec-cat">Bens em garantia</span><h3 class="m-ec-name"><span>Control.ai</span></h3><p class="m-ec-desc">Solução inovadora para gestão e negociação de bens em garantia.</p></li>
-      <li><span class="m-ec-cat">Estruturação comercial</span><h3 class="m-ec-name"><span>HUB3</span></h3><p class="m-ec-desc">Estruturação comercial e expansão para varejo e atacado.</p></li>
-    </ul>
+    <div class="m-ec-card m-card-w m-r" style="--i:2" id="mEcCard" role="tabpanel" aria-live="polite">
+      <span class="m-ec-cat">Big Data Analytics</span>
+      <h3 class="m-ec-name"><span>IU360</span><em class="m-ec-here">você está aqui</em></h3>
+      <p class="m-ec-desc">Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.</p>
+      <p class="m-ec-nav"><span class="m-ec-ct">1 de 6</span><button type="button" class="m-ec-next">Próxima empresa <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></p>
+    </div>
   </section>
 
   <section class="m-sec" id="m-governanca">
@@ -2310,13 +2304,13 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
       <p class="m-kick" data-n="08">Dúvidas</p>
       <h2>Perguntas <em>frequentes</em></h2>
     </div>
-    <div class="m-qas m-r" style="--i:1">
-      <div class="m-qa"><h3>O que significa “dados direto da fonte” e qual a diferença para outras empresas?</h3><p>Enquanto birôs secundários comercializam cadastros reciclados, que perdem de 22% a 35% de precisão por ano, a IU360 capta e valida os dados direto na fonte oficial e nas operadoras e atualiza a base todos os dias.</p></div>
-      <div class="m-qa"><h3>Os dados são tratados conforme a LGPD?</h3><p>Sim, cada tratamento tem base legal analisada conforme os artigos 7º e 11 da LGPD, a IU360 tem DPO formalmente nomeado, passa por auditoria periódica de adequação e é certificada pela OneTrust.</p></div>
-      <div class="m-qa"><h3>Minha empresa já possui agência de marketing ou consultoria interna. Por que a IU360?</h3><p>A IU360 não substitui sua agência ou seu time: ela entrega a camada de dados e de análise que alimenta o trabalho deles, com base higienizada, enriquecida e segmentada em clusters.</p></div>
-      <div class="m-qa"><h3>Quais empresas podem contratar as soluções da IU360?</h3><p>Operações de varejo, redes de franquias e agências que buscam crescimento, e bancos, financeiras e empresas de cobrança e risco que processam grandes volumes.</p></div>
-      <div class="m-qa"><h3>É possível integrar as soluções aos sistemas da empresa?</h3><p>Sim. As soluções de enriquecimento e validação podem ser integradas via APIs e conectores direto ao seu CRM, esteira ou discador.</p></div>
-      <div class="m-qa"><h3>Como começa e como saber qual solução é a certa para minha empresa?</h3><p>Tudo começa com uma conversa de diagnóstico, em que um especialista entende o momento da sua empresa e indica o caminho entre apoio consultivo, APIs ou o modelo híbrido, com menos etapas e menos papelada do que no modelo tradicional.</p></div>
+    <div class="m-acc m-faq m-r" style="--i:1">
+      <details name="m-faq" open><summary>O que significa “dados direto da fonte” e qual a diferença para outras empresas?</summary><p>Enquanto birôs secundários comercializam cadastros reciclados, que perdem de 22% a 35% de precisão por ano, a IU360 capta e valida os dados direto na fonte oficial e nas operadoras e atualiza a base todos os dias.</p></details>
+      <details name="m-faq"><summary>Os dados são tratados conforme a LGPD?</summary><p>Sim, cada tratamento tem base legal analisada conforme os artigos 7º e 11 da LGPD, a IU360 tem DPO formalmente nomeado, passa por auditoria periódica de adequação e é certificada pela OneTrust.</p></details>
+      <details name="m-faq"><summary>Minha empresa já possui agência de marketing ou consultoria interna. Por que a IU360?</summary><p>A IU360 não substitui sua agência ou seu time: ela entrega a camada de dados e de análise que alimenta o trabalho deles, com base higienizada, enriquecida e segmentada em clusters.</p></details>
+      <details name="m-faq"><summary>Quais empresas podem contratar as soluções da IU360?</summary><p>Operações de varejo, redes de franquias e agências que buscam crescimento, e bancos, financeiras e empresas de cobrança e risco que processam grandes volumes.</p></details>
+      <details name="m-faq"><summary>É possível integrar as soluções aos sistemas da empresa?</summary><p>Sim. As soluções de enriquecimento e validação podem ser integradas via APIs e conectores direto ao seu CRM, esteira ou discador.</p></details>
+      <details name="m-faq"><summary>Como começa e como saber qual solução é a certa para minha empresa?</summary><p>Tudo começa com uma conversa de diagnóstico, em que um especialista entende o momento da sua empresa e indica o caminho entre apoio consultivo, APIs ou o modelo híbrido, com menos etapas e menos papelada do que no modelo tradicional.</p></details>
     </div>
   </section>
 
@@ -2467,7 +2461,6 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
       timer = setInterval(() => { paint(++m); if (m >= 12) clearInterval(timer); }, 210); }
     function set(s) { side = s; sec.dataset.side = s;
       tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.side === s)));
-      swap.forEach(e => { e.textContent = e.dataset[s]; }); $('span', go).textContent = go.dataset[s];
       if (!reduce) { sec.classList.remove('sw'); void sec.offsetWidth; sec.classList.add('sw'); }
       run(); }
     tabs.forEach(b => b.addEventListener('click', () => { if (b.dataset.side !== side) set(b.dataset.side); }));
@@ -2492,6 +2485,16 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
     $$('[data-m-count]').forEach(el => cio.observe(el));
   }
 
+  (() => {
+    const chips = $$('.m-orbit button'), card = $('#mEcCard');
+    chips.forEach(b => b.addEventListener('click', () => {
+      chips.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      $('.m-ec-cat', card).textContent = b.dataset.c; $('.m-ec-name span', card).textContent = b.dataset.t; $('.m-ec-here', card).hidden = !b.dataset.here; $('.m-ec-desc', card).textContent = b.dataset.p;
+      if (!reduce) { card.classList.remove('sw'); void card.offsetWidth; card.classList.add('sw'); }
+      $('.m-ec-ct', card).textContent = (chips.indexOf(b) + 1) + ' de ' + chips.length;
+    }));
+    $('.m-ec-next', card).addEventListener('click', () => chips[(chips.findIndex(c => c.getAttribute('aria-selected') === 'true') + 1) % chips.length].click());
+  })();
 
   let openS = null, lastFocus = null;
   const leadForm = $('#mLead'), formHome = $('#mFormHome'), formSlot = $('#mFormSheetSlot');
@@ -2841,20 +2844,29 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
 
 <section class="scene" id="faq" data-name="Dúvidas">
  <div class="sc-scroll"><div class="sc-in">
-  <div class="fqo">
-    <header class="fqo-hd">
-      <h2 class="a" style="--d:1">Perguntas <em>frequentes</em></h2>
-      <p class="lead a" style="--d:2">Se a sua dúvida não estiver aqui, um especialista responde direto com você.</p>
-    </header>
-    <dl class="fqo-l a" style="--d:3">
-      <div class="fqo-i"><dt><span>01</span>O que significa “dados direto da fonte” e qual a diferença para outras empresas?</dt><dd>Enquanto birôs secundários comercializam cadastros reciclados, que perdem de 22% a 35% de precisão por ano, a IU360 capta e valida os dados direto na fonte oficial e nas operadoras e atualiza a base todos os dias.</dd></div>
-      <div class="fqo-i"><dt><span>02</span>Os dados são tratados conforme a LGPD?</dt><dd>Sim, cada tratamento tem base legal analisada conforme os artigos 7º e 11 da LGPD, a IU360 tem DPO formalmente nomeado, passa por auditoria periódica de adequação e é certificada pela OneTrust.</dd></div>
-      <div class="fqo-i"><dt><span>03</span>Minha empresa já possui agência de marketing ou consultoria interna. Por que a IU360?</dt><dd>A IU360 não substitui sua agência ou seu time: ela entrega a camada de dados e de análise que alimenta o trabalho deles, com base higienizada, enriquecida e segmentada em clusters.</dd></div>
-      <div class="fqo-i"><dt><span>04</span>Quais empresas podem contratar as soluções da IU360?</dt><dd>Operações de varejo, redes de franquias e agências que buscam crescimento, e bancos, financeiras e empresas de cobrança e risco que processam grandes volumes.</dd></div>
-      <div class="fqo-i"><dt><span>05</span>É possível integrar as soluções aos sistemas da empresa?</dt><dd>Sim. As soluções de enriquecimento e validação podem ser integradas via APIs e conectores direto ao seu CRM, esteira ou discador.</dd></div>
-      <div class="fqo-i"><dt><span>06</span>Como começa e como saber qual solução é a certa para minha empresa?</dt><dd>Tudo começa com uma conversa de diagnóstico, em que um especialista entende o momento da sua empresa e indica o caminho entre apoio consultivo, APIs ou o modelo híbrido, com menos etapas e menos papelada do que no modelo tradicional.</dd></div>
-    </dl>
-    <footer class="fqo-cta a" style="--d:4"><span>Sua dúvida não está aqui?<b>Um especialista responde na conversa de diagnóstico.</b></span><a href="#inicio" data-go="0" data-cta class="btn btn-p"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic"><use href="#i-arrow"/></svg></a></footer>
+  <div class="fq" id="fq">
+    <div class="fq-l">
+      <div class="fq-head">
+        <h2 class="a" style="--d:1">Perguntas <em>frequentes</em></h2>
+        <p class="lead a" style="--d:2">Escolha uma pergunta. Se a sua não estiver aqui, um especialista responde direto com você.</p>
+      </div>
+      <div class="fq-list a" style="--d:3" role="tablist" aria-label="Perguntas frequentes" aria-orientation="vertical">
+        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q1" aria-controls="fq-panel" aria-selected="true"><span class="fq-n">01</span><span class="fq-t">O que significa “dados direto da fonte” e qual a diferença para outras empresas?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>Enquanto birôs secundários comercializam cadastros reciclados, que perdem de 22% a 35% de precisão por ano, a IU360 capta e valida os dados direto na fonte oficial e nas operadoras e atualiza a base todos os dias.</p></div></div>
+        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q6" aria-controls="fq-panel" aria-selected="false" tabindex="-1"><span class="fq-n">02</span><span class="fq-t">Os dados são tratados conforme a LGPD?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>Sim, cada tratamento tem base legal analisada conforme os artigos 7º e 11 da LGPD, a IU360 tem DPO formalmente nomeado, passa por auditoria periódica de adequação e é certificada pela OneTrust.</p></div></div>
+        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q2" aria-controls="fq-panel" aria-selected="false" tabindex="-1"><span class="fq-n">03</span><span class="fq-t">Minha empresa já possui agência de marketing ou consultoria interna. Por que a IU360?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>A IU360 não substitui sua agência ou seu time: ela entrega a camada de dados e de análise que alimenta o trabalho deles, com base higienizada, enriquecida e segmentada em clusters.</p></div></div>
+        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q3" aria-controls="fq-panel" aria-selected="false" tabindex="-1"><span class="fq-n">04</span><span class="fq-t">Quais empresas podem contratar as soluções da IU360?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>Operações de varejo, redes de franquias e agências que buscam crescimento, e bancos, financeiras e empresas de cobrança e risco que processam grandes volumes.</p></div></div>
+        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q4" aria-controls="fq-panel" aria-selected="false" tabindex="-1"><span class="fq-n">05</span><span class="fq-t">É possível integrar as soluções aos sistemas da empresa?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>Sim. As soluções de enriquecimento e validação podem ser integradas via APIs e conectores direto ao seu CRM, esteira ou discador.</p></div></div>
+        <div class="fq-i"><button type="button" class="fq-q" role="tab" id="fq-q5" aria-controls="fq-panel" aria-selected="false" tabindex="-1"><span class="fq-n">06</span><span class="fq-t">Como começa e como saber qual solução é a certa para minha empresa?</span><svg class="ic fq-ar"><use href="#i-right"/></svg></button><div class="fq-a"><p>Tudo começa com uma conversa de diagnóstico, em que um especialista entende o momento da sua empresa e indica o caminho entre apoio consultivo, APIs ou o modelo híbrido, com menos etapas e menos papelada do que no modelo tradicional.</p></div></div>
+      </div>
+    </div>
+    <article class="fq-panel a" style="--d:4" id="fq-panel" role="tabpanel" aria-labelledby="fq-q1" aria-live="polite">
+      <header class="fq-top"><span class="fq-dots" aria-hidden="true"></span><span class="fq-pn">Resposta <b class="fq-sw">01</b> / 06</span></header>
+      <div class="fq-main">
+        <div class="fq-gauge"><div class="cps" aria-hidden="true"><svg class="cps-face" viewBox="0 0 200 200"><circle class="cps-bz" cx="100" cy="100" r="88"/><circle class="cps-arc" cx="100" cy="100" r="88" pathLength="360" transform="rotate(-90 100 100)"/><g class="cps-tk"></g><circle class="cps-in" cx="100" cy="100" r="58"/><text class="cps-c cps-n" x="100" y="38">N</text><text class="cps-c" x="164" y="104">L</text><text class="cps-c" x="100" y="170">S</text><text class="cps-c" x="36" y="104">O</text></svg><span class="cps-ptr"><i></i></span><span class="cps-val"><b>0</b>°</span><span class="cps-lg"><svg class="lg" viewBox="0 0 46 26"><use href="#lg-iu360"/></svg></span></div></div>
+        <div class="fq-txt"><h3 class="fq-pt fq-sw"></h3><p class="fq-pa fq-sw"></p></div>
+      </div>
+      <footer class="fq-cta"><span>Sua dúvida não está aqui?<b>Um especialista responde na conversa de diagnóstico.</b></span><a href="#inicio" data-go="0" data-cta class="btn btn-p"><span data-only="varejo">Quero meu diagnóstico gratuito</span><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic"><use href="#i-arrow"/></svg></a></footer>
+    </article>
   </div>
  </div></div>
 </section>

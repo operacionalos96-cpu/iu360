@@ -11,9 +11,10 @@ Branch: `lp/formulario-no-topo`. O `main` continua igual ao que está em produç
 | Menu | Capítulos + menu no celular | Só logo e um botão que leva ao formulário |
 | Desafios | Carrossel | 5 itens abertos |
 | Quatro motivos | Abas com troca automática | 4 itens abertos |
-| Grupo 360 | Só o item ativo tinha texto | Lista das 6 empresas ao lado do desenho |
-| Dúvidas | Sanfona (abrir para ler) | 6 respostas abertas |
-| A diferença (celular) | Botão para alternar os lados | Os dois lados na mesma tela |
+| Grupo 360 | Só o item ativo tinha texto | Desktop: lista das 6 empresas ao lado do desenho. Celular: toque na órbita, com contador e botão "Próxima empresa" |
+| Dúvidas | Clique para abrir | Mantido o clique (decisão de 23/12); no celular a primeira resposta já vem aberta |
+| A diferença (celular) | Botão para alternar os lados | Dois blocos em sequência: modelo tradicional (apagado) e direto da fonte (em destaque) |
+| 4 dimensões (celular) | 4 caixas iguais | Trilha numerada de 1 a 4, com a prova de cada passo numa caixa à parte |
 | Celular | Texto de 13–14px em caixas | Texto de 16–17px, linha fina no lugar de caixa, capítulo numerado |
 
 Ofertas aprovadas em reunião:
@@ -39,16 +40,20 @@ Ficou de fora por não ter base sólida: "título é lido 5× mais que o texto",
 
 ## Desempenho
 
-Lighthouse 12, perfil de celular, servidor local com compressão (`ferramentas/servidor-gzip.py`):
+Lighthouse 12, perfil de celular, servidor local com compressão (`ferramentas/servidor-gzip.py`).
 
-| Página | Nota | Primeira pintura | Maior elemento | Tempo travado |
-|---|---|---|---|---|
-| `franquias/` | 96, 96 e 98 (3 medições) | 1,3 s | 1,5–1,6 s | 140–220 ms |
-| `cobranca/` | 99 e 99 (2 medições) | 1,3 s | 1,6 s | 100–120 ms |
+A nota local oscila muito com a carga da máquina. A mesma página, sem nenhuma mudança, deu de 73 a 98 em medições seguidas.
 
-Referência anterior na mesma máquina: página no ar `franquias` = 30; esta branch antes dos ajustes = 52.
+| Página | Medições em 23/12 (versão atual) | Mediana |
+|---|---|---|
+| `franquias/` | 76, 70, 68, 94, 96, 97, 80, 90, 73 | 80 |
+| `cobranca/` | 69, 74, 78, 73, 80, 80, 92, 98 | 79 |
 
-O que subiu a nota:
+Com a máquina parada: primeira pintura em 1,3 s, maior elemento em 1,5–1,6 s e tempo travado de 190–260 ms. O que derruba a nota nas medições ruins é o tempo travado, que passa de 1 s.
+
+Referência anterior na mesma máquina: página no ar `franquias` = 30; esta branch antes dos ajustes de desempenho = 52.
+
+O que foi feito:
 
 1. No celular, os logos só carregam quando a faixa de clientes se aproxima da tela (antes, cerca de 25 imagens na abertura).
 2. O script de logos do computador não roda mais no celular.

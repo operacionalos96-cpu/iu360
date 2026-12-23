@@ -245,20 +245,7 @@ rep("card.classList.add('home'); lay(); pick(0);", "lay(); pick(0);")
 rep("const chips = [...document.querySelectorAll('#ec .ec-chip')];", "const chips = [...document.querySelectorAll('#ec .ec-it')];")
 rex(r"\n  chips\.forEach\(ch => \{ const name = ch\.dataset\.t, f = LOGOS\.grupoCor\[name\].*?\}\);\n", '\n')
 
-# 10d. Dúvidas (desktop): as 6 respostas na tela
-fq = grab(r'<div class="fq" id="fq">.*?</article>\n  </div>')
-qa = re.findall(r'<span class="fq-t">(.*?)</span>.*?<div class="fq-a"><p>(.*?)</p></div>', fq, re.S)
-cta = re.search(r'<footer class="fq-cta">(.*?)</footer>', fq, re.S).group(1)
-assert len(qa) == 6
-s = s.replace(fq, """<div class="fqo">
-    <header class="fqo-hd">
-      <h2 class="a" style="--d:1">Perguntas <em>frequentes</em></h2>
-      <p class="lead a" style="--d:2">Se a sua dúvida não estiver aqui, um especialista responde direto com você.</p>
-    </header>
-    <dl class="fqo-l a" style="--d:3">""" + ''.join(f'\n      <div class="fqo-i"><dt><span>{k + 1:02d}</span>{q}</dt><dd>{a_}</dd></div>' for k, (q, a_) in enumerate(qa)) + f"""
-    </dl>
-    <footer class="fqo-cta a" style="--d:4">{cta}</footer>
-  </div>""")
+# 10d. Dúvidas (desktop): fica a versão original, com clique (lista de perguntas + painel da resposta)
 
 # 10e. Dimensões (desktop): as 4 juntas; a esfera de partículas segue como ilustração
 d4 = grab(r'  <div class="d4">.*?</div>\n  <div class="tabs a".*?</div>\n')
@@ -291,19 +278,39 @@ rep(' Toque em um módulo para vê-lo em destaque.</p>', '</p>')
 # 10g. Celular · Desafios: lista em vez de arrastar
 rex(r'\n\s*<div class="m-pager" aria-hidden="true">.*?</div>', '', 2)
 
-# 10h. Celular · Diferença: os dois lados na tela, sem alternar
-rep('<section class="m-sec m-dark m-dif" id="m-diferenca" data-side="n">', '<section class="m-sec m-dark m-dif" id="m-diferenca" data-side="t">')
-rep('<p class="m-lead">Toque nos dois lados e compare.</p>', '<p class="m-lead">No modelo tradicional, a base perde de 22% a 35% de precisão cadastral por ano, e cada contato defasado é um custo que a sua operação paga sem retorno.</p>')
-rex(r'\n\s*<div class="m-sw m-r".*?</div>', '')
-rep(' role="tabpanel">\n      <p class="m-field-t">', '>\n      <p class="m-field-t">')
-rex(r'<p class="m-field-s" aria-live="polite" data-t="(.*?)" data-n="(.*?)">.*?</p>',
-    lambda m: f'<p class="m-field-s">{m.group(1)}</p>\n      <p class="m-field-s n">{IC("check")}<span>{m.group(2)}</span></p>')
-rex(r'<li><span class="m-mk" aria-hidden="true">.*?</span><span class="k">(.*?)</span><span class="v" data-t="(.*?)" data-n="(.*?)">.*?</span></li>',
-    lambda m: f'<li><span class="k">{m.group(1)}</span><span class="v n">{IC("check")}<span>{m.group(3)}</span></span><span class="v t">{IC("x")}<span>{m.group(2)}</span></span></li>', 4)
-rep('<ul class="m-vs m-r" style="--i:3">', '<p class="m-vs-k m-r" style="--i:3" aria-hidden="true"><span class="n">' + IC('check') + 'Direto da fonte</span><span class="t">' + IC('x') + 'Modelo tradicional</span></p>\n    <ul class="m-vs m-r" style="--i:3">')
-rex(r'\n\s*<button type="button" class="m-dif-go m-r".*?</button>', '')
+# 10h. Celular · Diferença: dois blocos na ordem de leitura (o modelo tradicional, depois o direto da fonte)
+dif = grab(r'<section class="m-sec m-dark m-dif" id="m-diferenca" data-side="n">.*?</section>')
+hd = re.search(r'<div class="m-hd m-r">.*?</div>', dif, re.S).group(0)
+hd = hd.replace('<p class="m-lead">Toque nos dois lados e compare.</p>', '<p class="m-lead">No modelo tradicional, a base perde de 22% a 35% de precisão cadastral por ano, e cada contato defasado é um custo que a sua operação paga sem retorno.</p>')
+assert 'No modelo tradicional' in hd
+aria = re.search(r'<div class="m-dots" data-dots role="img" aria-label="(.*?)">', dif).group(1)
+rows = re.findall(r'<span class="v" data-t="(.*?)" data-n="(.*?)">', dif)
+assert len(rows) == 4, len(rows)
+s = s.replace(dif, f"""<section class="m-sec m-dark m-dif" id="m-diferenca" data-side="t">
+    {hd}
+    <p class="m-cx-cap m-r" style="--i:1">Os mesmos 100 cadastros, 12&nbsp;meses depois. Cada ponto é <b>1&nbsp;cadastro</b>.</p>
+    <div class="m-cx t m-r" style="--i:2" id="mField">
+      <p class="m-cx-tag">Modelo tradicional</p>
+      <p class="m-cx-n"><b class="m-valid">100</b><span>de 100 seguem válidos</span></p>
+      <div class="m-dots" data-dots role="img" aria-label="{aria}"></div>
+      <div class="m-tl" aria-hidden="true"><i></i></div>
+      <p class="m-tl-k" aria-hidden="true"><span>hoje</span><span>mês <b class="m-month">0</b> de 12</span></p>
+      <p class="m-dots-k" aria-hidden="true"><span class="k-ok"><i></i>válido</span><span class="k-l"><i></i>desatualizado</span><span class="k-q"><i></i>pode estar desatualizado</span></p>
+      <ul class="m-cx-l">""" + ''.join(f'\n        <li>{IC("x")}<span>{t}</span></li>' for t, n in rows) + f"""
+      </ul>
+    </div>
+    <div class="m-cx n m-r" style="--i:3">
+      <p class="m-cx-tag">Direto da fonte</p>
+      <p class="m-cx-n"><b>100</b><span>de 100 seguem válidos</span></p>
+      <div class="m-dots" aria-hidden="true">{'<i></i>' * 100}</div>
+      <p class="m-dots-k" aria-hidden="true"><span class="k-ok"><i></i>válido</span><span>atualização diária na fonte oficial e nas operadoras</span></p>
+      <ul class="m-cx-l">""" + ''.join(f'\n        <li>{IC("check")}<span>{n}</span></li>' for t, n in rows) + """
+      </ul>
+    </div>
+  </section>""")
 rep("let side = 'n', timer = 0, seen = false;", "let side = 't', timer = 0, seen = false;")
 rep("    go.addEventListener('click', () => set(side === 't' ? 'n' : 't'));\n", '')
+rep("      swap.forEach(e => { e.textContent = e.dataset[s]; }); $('span', go).textContent = go.dataset[s];\n", '')
 
 # 10i. Celular · Soluções: os 5 módulos em lista
 def mods(m):
@@ -320,21 +327,21 @@ rep(' Toque em um módulo da pilha para ver o que ele faz.</p>', '</p>')
 rep('<details class="m-how"><summary>Como chegamos lá</summary>', '<div class="m-how"><p class="m-how-k">Como chegamos lá</p>', 4)
 rep('</ol></details></article>', '</ol></div></article>', 4)
 
-# 10k. Celular · Grupo 360: as 6 empresas escritas; a órbita fica como ilustração
-orb = re.findall(r'<button type="button" role="tab" style="[^"]*" aria-selected="(?:true|false)" aria-controls="mEcCard" data-logo="[^"]*" data-t="([^"]*)"(?: data-here="1")? data-c="([^"]*)" data-p="([^"]*)">', s)
-assert len(orb) == 6, len(orb)
-rep('<div class="m-orbit m-r" style="--i:1" role="tablist" aria-label="Empresas do Grupo 360">', '<div class="m-orbit m-r" style="--i:1" aria-hidden="true">')
-rep('<button type="button" role="tab" style="', '<button type="button" tabindex="-1" style="', 6)
-rep(' aria-controls="mEcCard"', '', 6)
-rex(r'<div class="m-ec-card m-card-w m-r" style="--i:2" id="mEcCard".*?</div>',
-    '<ul class="m-ecl m-card-w m-r" style="--i:2">' + ''.join(
-        f'\n      <li><span class="m-ec-cat">{c}</span><h3 class="m-ec-name"><span>{t}</span>' + ('<em class="m-ec-here">você está aqui</em>' if k == 0 else '') + f'</h3><p class="m-ec-desc">{d}</p></li>' for k, (t, c, d) in enumerate(orb)) + '\n    </ul>')
-rep(' Toque em uma empresa.</p>', '</p>')
-rex(r"  \(\(\) => \{\n    const chips = \$\$\('\.m-orbit button'\), card = \$\('#mEcCard'\);.*?\n  \}\)\(\);\n", '')
+# 10k. Celular · Grupo 360: fica o clique na órbita; o cartão ganha contador e "próxima empresa"
+rep('<p class="m-ec-desc">Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.</p>\n    </div>',
+    '<p class="m-ec-desc">Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.</p>\n'
+    '      <p class="m-ec-nav"><span class="m-ec-ct">1 de 6</span><button type="button" class="m-ec-next">Próxima empresa ' + IC('right') + '</button></p>\n    </div>')
+rep("      if (!reduce) { card.classList.remove('sw'); void card.offsetWidth; card.classList.add('sw'); }\n    }));\n  })();\n",
+    "      if (!reduce) { card.classList.remove('sw'); void card.offsetWidth; card.classList.add('sw'); }\n"
+    "      $('.m-ec-ct', card).textContent = (chips.indexOf(b) + 1) + ' de ' + chips.length;\n    }));\n"
+    "    $('.m-ec-next', card).addEventListener('click', () => chips[(chips.findIndex(c => c.getAttribute('aria-selected') === 'true') + 1) % chips.length].click());\n"
+    "  })();\n")
 
-# 10l. Celular · Dúvidas: respostas abertas
-rex(r'<details name="m-faq"><summary>(.*?)</summary><p>(.*?)</p></details>', lambda m: f'<div class="m-qa"><h3>{m.group(1)}</h3><p>{m.group(2)}</p></div>', 6)
-rep('<div class="m-acc m-faq m-r" style="--i:1">', '<div class="m-qas m-r" style="--i:1">')
+# 10l. Celular · Dúvidas: fica a sanfona original (toque para abrir); a primeira já vem aberta
+rep('<details name="m-faq"><summary>O que significa', '<details name="m-faq" open><summary>O que significa')
+
+# 10m. Celular · Dimensões: trilha numerada (1 a 4) no lugar do "01 · Fonte"
+rex(r'<li><span class="n">0(\d) · (.*?)</span><h3>', lambda m: f'<li><span class="n"><i>{m.group(1)}</i>{m.group(2)}</span><h3>', 4)
 
 CSS2 = """<style id="secoes-abertas">
 /* Desktop · Desafios: os 5 lado a lado */
@@ -370,16 +377,6 @@ CSS2 = """<style id="secoes-abertas">
 .ec-it p{font-size:14px;line-height:1.5;color:var(--ink-2);max-width:34ch}
 @media(max-width:860px){.ec-list{grid-template-columns:1fr}}
 /* Desktop · Dúvidas: perguntas e respostas à vista */
-.fqo{display:grid;gap:clamp(22px,3.6vh,40px);width:100%}
-.fqo-hd{display:grid;gap:12px}
-.fqo-l{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,72px)}
-.fqo-i{display:grid;gap:8px;align-content:start;padding:clamp(16px,2.4vh,24px) 0;border-top:1px solid var(--line-2)}
-.fqo-i dt{display:grid;grid-template-columns:30px minmax(0,1fr);font-size:clamp(16px,1.25vw,18.5px);font-weight:600;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
-.fqo-i dt span{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--orange);padding-top:.3em}
-.fqo-i dd{margin:0 0 0 30px;font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:60ch}
-.fqo-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-top:clamp(14px,2vh,22px);border-top:1px solid var(--line-2);font-size:14.5px;color:var(--ink-2)}
-.fqo-cta b{display:block;font-weight:600;color:var(--ink)}
-@media(max-width:860px){.fqo-l{grid-template-columns:1fr}}
 /* Desktop · Dimensões: as 4 juntas, esfera à direita */
 .dx{display:grid;gap:clamp(22px,4vh,44px);align-content:center;flex:1;min-height:0;width:min(56%,640px)}
 .dx-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.4vh,36px) clamp(22px,3vw,48px)}
@@ -406,14 +403,6 @@ CSS2 = """<style id="secoes-abertas">
 .m-field-s{min-height:0}
 .m-field-s.n{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
 .m-field-s.n .ic{width:15px;height:15px;margin-top:3px;stroke-width:2.2;color:var(--orange)}
-.m-vs-k{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 6px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
-.m-vs-k span{display:inline-flex;align-items:center;gap:7px}
-.m-vs-k .ic,.m-vs .v .ic{width:14px;height:14px;stroke-width:2.2;flex:none}
-.m-vs-k .n .ic,.m-vs .v.n .ic{color:var(--orange)}
-.m-vs li{grid-template-columns:minmax(0,1fr);gap:6px}
-.m-vs .v{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px}
-.m-vs .v .ic{margin-top:3px}
-.m-vs .v.t{color:var(--ink-3)}
 /* Celular · Soluções em lista */
 .m-mods{list-style:none;padding:0;display:grid;gap:10px}
 .m-mods li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:5px 14px;padding:16px;align-content:start}
@@ -424,19 +413,7 @@ CSS2 = """<style id="secoes-abertas">
 /* Celular · Cases */
 .m-how-k{padding:13px 2px 2px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 /* Celular · Grupo 360 */
-.m-orbit{pointer-events:none}
-.m-ecl{list-style:none;padding:4px 18px;display:grid}
-.m-ecl li{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
-.m-ecl li:first-child{border-top:0}
-.m-ecl .m-ec-cat{font-size:11px}
-#cel .m-ecl .m-ec-name{font-size:17px!important;font-weight:600;letter-spacing:-.02em}
-.m-ecl .m-ec-desc{font-size:14px;line-height:1.45}
 /* Celular · Dúvidas */
-.m-qas{display:grid}
-.m-qa{display:grid;gap:6px;padding:16px 2px;border-top:1px solid var(--line)}
-.m-qa:first-child{border-top:0;padding-top:0}
-#cel .m-qa h3{font-size:15.5px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
-.m-qa p{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 </style>
 """
 rep('</head>', CSS2 + '</head>')
@@ -466,27 +443,7 @@ CSS3 = """<style id="celular-claro">
 #cel .m-ch-b h3{font-size:22px;line-height:1.18;letter-spacing:-.025em;font-weight:600}
 #cel .m-ch-b p{font-size:16.5px;line-height:1.55}
 /* Diferença */
-#cel .m-field{padding:22px 18px 20px;gap:16px}
-#cel .m-field-s{font-size:16px;line-height:1.5}
-#cel .m-vs{padding:0}
-#cel .m-vs-k{padding:0;font-size:13.5px}
-#cel .m-vs li{padding:18px 0;gap:8px}
-#cel .m-vs .k{font-size:11.5px;letter-spacing:.12em}
-#cel .m-vs .v{font-size:16.5px;line-height:1.45}
-#cel .m-vs .v.n{font-weight:500}
-#cel .m-vs .v.t{font-size:15.5px}
-#cel .m-vs .v .ic{margin-top:5px}
 /* Dimensões */
-#cel .m-dims{gap:0}
-#cel .m-dims li{gap:10px;padding:28px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--line-2)}
-#cel .m-dims li:first-child{border-top:0;padding-top:0}
-#cel .m-dims li:last-child{padding-bottom:0}
-#cel .m-dims .n{font-size:11.5px}
-#cel .m-dims h3{font-size:23px;font-weight:600;line-height:1.15}
-#cel .m-dims p{font-size:16.5px;line-height:1.55}
-#cel .m-dims .m-dim-f{margin-top:8px;padding-top:0;border-top:0;gap:4px}
-#cel .m-dims .m-dim-f b{font-size:32px;font-weight:400;letter-spacing:-.04em;line-height:1.05}
-#cel .m-dims .m-dim-f span{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 /* Soluções e Quatro motivos: linhas com ícone, sem caixa */
 #cel .m-mods,#cel .m-four{grid-template-columns:minmax(0,1fr);gap:0}
 #cel .m-mods li,#cel .m-four li,#cel .m-four li:nth-child(1){grid-template-columns:44px minmax(0,1fr);gap:6px 16px;min-height:0;padding:22px 0;background:none;color:inherit;box-shadow:none;border-radius:0;border-top:1px solid var(--line-2)}
@@ -506,21 +463,11 @@ CSS3 = """<style id="celular-claro">
 #cel .m-how li{font-size:16px;line-height:1.35}
 #cel .m-auth{font-size:16.5px;line-height:1.55;text-align:left;padding:8px 0 0}
 /* Grupo 360 */
-#cel .m-ecl{padding:0;background:none;box-shadow:none;border-radius:0}
-#cel .m-ecl li{gap:6px;padding:20px 0;border-top:1px solid var(--line-2)}
-#cel .m-ecl li:first-child{border-top:0}
-#cel .m-ecl .m-ec-cat{font-size:11.5px}
-#cel .m-ecl .m-ec-name{font-size:20px!important}
-#cel .m-ecl .m-ec-desc{font-size:16px;line-height:1.5}
 /* Governança, Dúvidas e fechamento */
 #cel .m-seal{padding:24px 20px 20px;gap:18px}
 #cel .m-seal-l li{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0}
 #cel .m-seal-l b{font-size:19px}
 #cel .m-seal-l span{font-size:16px;line-height:1.45}
-#cel .m-qa{gap:8px;padding:20px 0}
-#cel .m-qa:first-child{padding-top:0}
-#cel .m-qa h3{font-size:18px;line-height:1.3}
-#cel .m-qa p{font-size:16px;line-height:1.55}
 #cel .m-end .steps li{font-size:16px;line-height:1.45}
 </style>
 """
@@ -534,7 +481,6 @@ CSS4 = """<style id="ajustes-finos">
 .ch p{font-size:15px}
 .mv-copy p{font-size:15.5px}
 .ec-it p{font-size:15.5px}
-.fqo-i dd{font-size:15.5px}
 .dx-i p{font-size:15.5px}
 .dx-f span{font-size:13.5px}
 </style>
@@ -547,6 +493,57 @@ rep("    if (im.complete && im.naturalWidth) paint(); else im.addEventListener('
     "  if ('IntersectionObserver' in window) { const lo = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { lo.disconnect(); logosOn(); } }, { rootMargin: '900px 0px' }); $$('.m-marq, .m-orbit').forEach(el => lo.observe(el)); } else logosOn();\n")
 # o script de logos do desktop não roda no celular (antes baixava ~25 imagens que o celular nem mostra)
 rep("(() => {\n  const img = (src, alt) => { const i = new Image();", "(() => {\n  if (document.documentElement.classList.contains('cel')) return;\n  const img = (src, alt) => { const i = new Image();")
+
+# ---------- 12b. Celular: cada seção com um formato próprio ----------
+CSS5 = """<style id="formatos-proprios">
+/* A diferença: primeiro o modelo tradicional (apagado), depois o direto da fonte (em destaque) */
+#cel .m-dif{gap:26px}
+.m-cx-cap{font-size:16px;line-height:1.45;color:var(--ink-2)}
+.m-cx-cap b{font-weight:600;color:var(--ink)}
+.m-cx{display:grid;gap:14px}
+.m-cx.n{margin-top:6px;padding:24px 18px 10px;border-radius:24px;background:rgba(242,147,0,.1);box-shadow:inset 0 0 0 1px rgba(242,147,0,.6)}
+.m-cx-tag{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.m-cx.n .m-cx-tag{color:var(--orange)}
+.m-cx-n{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:-4px}
+.m-cx-n b{font-size:46px;font-weight:500;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.m-cx.n .m-cx-n b{color:var(--orange)}
+.m-cx-n span{font-size:16px;color:var(--ink-2)}
+.m-cx.n .m-dots i{background:var(--orange)}
+.m-cx .m-tl-k{margin-top:-6px}
+.m-cx .m-tl-k b{color:var(--ink)}
+#cel .m-cx .m-dots-k{justify-content:flex-start;gap:6px 16px;font-size:13px}
+#cel .m-cx .m-dots-k>span:first-child{display:inline-flex;flex-basis:auto;color:var(--ink-3)}
+.m-cx.n .m-dots-k .k-ok i{background:var(--orange)}
+.m-cx-l{list-style:none;margin:4px 0 0;padding:0;display:grid}
+.m-cx-l li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.45;color:var(--ink-2)}
+.m-cx-l .ic{width:18px;height:18px;margin-top:3px;stroke-width:2.2;color:var(--ink-3)}
+.m-cx.n .m-cx-l li{color:var(--ink);font-weight:500;border-top-color:rgba(242,147,0,.28)}
+.m-cx.n .m-cx-l .ic{color:var(--orange)}
+/* 4 dimensões: trilha de 1 a 4; a prova de cada passo fica numa caixa à parte */
+#cel .m-dims{position:relative;gap:36px;padding-left:48px}
+#cel .m-dims::before{content:"";position:absolute;left:15.5px;top:16px;bottom:40px;width:1px;background:linear-gradient(var(--orange),rgba(242,147,0,.2))}
+#cel .m-dims li{position:relative;gap:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#cel .m-dims .n{display:block;font-size:12px;line-height:32px;letter-spacing:.16em;color:var(--ink-2)}
+#cel .m-dims .n i{position:absolute;left:-48px;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:700;letter-spacing:0;line-height:1;color:#fff;background:var(--orange)}
+#cel .m-dims h3{font-size:23px;font-weight:600;line-height:1.15;letter-spacing:-.025em}
+#cel .m-dims p{font-size:16.5px;line-height:1.55}
+#cel .m-dims .m-dim-f{display:grid;gap:4px;margin-top:8px;padding:14px 16px;border:0;border-radius:16px;background:rgba(255,255,255,.07)}
+#cel .m-dims .m-dim-f b{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--orange)}
+#cel .m-dims .m-dim-f span{font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+/* Grupo 360: toque na órbita ou em "próxima empresa" */
+#cel .m-ec-card{gap:10px;padding:24px 20px 12px;min-height:0}
+#cel .m-ec-name{font-size:26px!important;font-weight:600}
+#cel .m-ec-desc{font-size:16.5px;line-height:1.5;min-height:4.5em}
+.m-ec-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}
+.m-ec-ct{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.m-ec-next{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-size:16px;font-weight:600;color:var(--orange)}
+.m-ec-next .ic{width:16px;height:16px;stroke-width:2.2}
+/* Dúvidas: sanfona com texto maior */
+#cel .m-faq summary{min-height:64px;padding:16px 16px 16px 18px;font-size:17.5px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
+#cel .m-faq details p{padding:0 18px 20px;font-size:16px;line-height:1.55}
+</style>
+"""
+rep('</head>', CSS5 + '</head>')
 
 # fechamento do celular: mesma troca
 rep('<h2>Vamos juntos <em>além dos dados</em></h2>\n      <p class="m-lead">Uma conversa de diagnóstico mostra onde os dados direto da fonte podem gerar resultado na sua operação.</p>',
