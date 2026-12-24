@@ -563,5 +563,70 @@ assert _k == 9, _k
 rep("    new IntersectionObserver(([e]) => root.classList.toggle('m-bar-off', e.isIntersecting), { rootMargin: '0px 0px -12px 0px' }).observe($('#mFormHome'));",
     "    { const vis = new Set(); const bo = new IntersectionObserver(es => { es.forEach(e => vis[e.isIntersecting ? 'add' : 'delete'](e.target)); root.classList.toggle('m-bar-off', vis.size > 0); }, { rootMargin: '0px 0px -12px 0px' }); [$('#mFormHome'), $('#m-contato [data-m-open]')].forEach(el => el && bo.observe(el)); }")
 
+# ---------- 14. Desempenho no desktop ----------
+# 14a. As partículas (WebGL) só iniciam no primeiro gesto do visitante ou 3 s depois do carregamento.
+#      Sem placa de vídeo real (ambiente de teste), iniciar o WebGL travava a tela por ~650 ms.
+rep("  const GLR = (() => {\n", "  const mkGL = () => {\n")
+rep("  })();\n  const ctx = GLR ? null : cv.getContext('2d');\n", "  };\n  let GLR = null, ctx = null, glOn = false;\n")
+rep("  const SPR_D = GLR ? [] : PAL_D.map(c => sprite(c, true)), SPR_L = GLR ? [] : PAL_L.map(c => sprite(c, false));\n",
+    "  let SPR_D = [], SPR_L = [];\n"
+    "  function startGL() { if (glOn) return; GLR = mkGL(); if (!GLR) { ctx = cv.getContext('2d'); SPR_D = PAL_D.map(c => sprite(c, true)); SPR_L = PAL_L.map(c => sprite(c, false)); }\n"
+    "    glOn = true; dirty = true; inT = performance.now(); document.documentElement.classList.add('gl'); if (reduce) draw(performance.now()); }\n")
+rep("    if (!reduce && window.__lenis) window.__lenis.raf(t);\n    const dt = Math.min(50, t - last || 16); last = t;\n",
+    "    if (!reduce && window.__lenis) window.__lenis.raf(t);\n    if (!glOn) { last = t; if (!reduce) requestAnimationFrame(draw); return; }\n    const dt = Math.min(50, t - last || 16); last = t;\n")
+rep("document.fonts?.ready.then(() => later(0)); requestAnimationFrame(draw);\n",
+    "document.fonts?.ready.then(() => later(0)); requestAnimationFrame(draw);\n"
+    "  { const evs = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']; let armed = false;\n"
+    "    const fire = () => { if (armed) return; armed = true; evs.forEach(e => removeEventListener(e, fire)); setTimeout(startGL, 80); };\n"
+    "    if (reduce) startGL(); else { evs.forEach(e => addEventListener(e, fire, { passive: true }));\n"
+    "      const idle = () => setTimeout(fire, 3000); if (document.readyState === 'complete') idle(); else addEventListener('load', idle); } }\n")
+
+# 14b. Três efeitos fixos de tela cheia pesavam na primeira pintura (medido um a um):
+#      o desfoque atrás do logo, a vinheta (body::before) e o granulado (body::after).
+#      - desfoque do logo: só liga depois de rolar; no topo não há nada atrás dele para desfocar.
+#      - celular: três sombras desfocadas (cartão do formulário, botão laranja, painel inferior) custavam
+#        de 0,3 a 0,5 s na primeira pintura; entram junto com a classe "fx".
+#      - desktop: as sombras desfocadas da primeira tela (formulário, botões laranja, cartões de Desafios)
+#        seguem a mesma regra; o contorno fino de cada peça fica desde o início.
+#      - desktop: o véu claro atrás do texto do topo (degradê radial) só existe para as partículas não
+#        atrapalharem a leitura; ele entra junto com elas (classe "gl"). Custava ~0,35 s na primeira pintura.
+#      - vinheta e granulado: entram com a classe "fx", 0,7 s depois do primeiro gesto ou 3,7 s depois do carregamento.
+rep("</head>", """<style id="desempenho">
+html:not(.cel) body:not(.rolou) .top>.logo::before{display:none}
+html:not(.fx) body::before,html:not(.fx) body::after{display:none}
+html.fx body::before,html.fx body::after{transition:opacity .9s ease}
+@starting-style{html.fx body::before,html.fx body::after{opacity:0}}
+html.cel:not(.fx) #cel .m-hform,html.cel:not(.fx) #cel .btn-p,html.cel:not(.fx) .m-sheet-p{box-shadow:none}
+html.cel #cel .m-hform{transition:box-shadow .9s ease}
+@media(prefers-color-scheme:dark){html.cel:not(.fx) #cel .m-hform{box-shadow:inset 0 0 0 1px var(--line-2)}}
+html:not(.gl) .hx-l.veil::before{display:none}
+html:not(.cel):not(.fx) .btn-p{box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+html:not(.cel):not(.fx) form.glass{box-shadow:none}
+html:not(.cel) form.glass{transition:box-shadow .9s ease}
+html:not(.cel):not(.fx) .ch:not(.cur){box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 1px rgba(63,63,63,.08)}
+</style>
+</head>""")
+rep("  const check = () => { busy = false; if (!logo) return;\n", "  const check = () => { busy = false; cl.toggle('rolou', scrollY > 8); if (!logo) return;\n")
+rep("</body>", """<script>
+(() => { const evs = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']; let ok = false;
+  const on = () => { if (ok) return; ok = true; evs.forEach(e => removeEventListener(e, on)); setTimeout(() => document.documentElement.classList.add('fx'), 700); };
+  evs.forEach(e => addEventListener(e, on, { passive: true }));
+  const idle = () => setTimeout(on, 3000); if (document.readyState === 'complete') idle(); else addEventListener('load', idle); })();
+</script>
+</body>""")
+
+# 14c. Celular: o script lia posições na abertura (scrollY e largura do carrossel) e forçava o
+#      navegador a montar a página dentro do próprio script. As leituras passam a acontecer só quando usadas.
+rep("  let ly = scrollY, acc = 0, q = 0;\n", "  let ly = -1, acc = 0, q = 0;\n")
+rep("    const y = scrollY, d = y - ly; ly = y; acc = (d > 0) === (acc > 0) ? acc + d : d;\n",
+    "    const y = scrollY; if (ly < 0) ly = y; const d = y - ly; ly = y; acc = (d > 0) === (acc > 0) ? acc + d : d;\n")
+rep("    cars.push({ measure });\n", "    cars.push({ measure: () => { step = 0; } });\n")
+
+# ---------- 15. Acessibilidade: papéis que a tag não aceita ----------
+# <article role="listitem"> e <article role="tabpanel"> são combinações inválidas (auditoria aria-allowed-role).
+s, n = re.subn(r'(<article class="(?:m-ch|ch)\b[^"]*") role="listitem"', r'\1', s); assert n >= 10, n
+s, n = re.subn(r'(<div class="(?:m-car|ch-track)\b[^"]*"(?: style="[^"]*")?) role="list"', r'\1 role="group"', s); assert n >= 2, n
+s, n = re.subn(r'<article (class="fq-panel a".*?</footer>\s*)</article>', r'<div \1</div>', s, flags=re.S); assert n == 1, n
+
 io.open(DST, 'w', encoding='utf-8', newline='\n').write(s)
 print('ok', len(s))

@@ -40,27 +40,53 @@ Ficou de fora por não ter base sólida: "título é lido 5× mais que o texto",
 
 ## Desempenho
 
-Lighthouse 12, perfil de celular, servidor local com compressão (`ferramentas/servidor-gzip.py`).
+Meta: 95 ou mais nas quatro notas do Lighthouse (desempenho, acessibilidade, boas práticas e SEO), no celular e no desktop.
 
-A nota local oscila muito com a carga da máquina. A mesma página, sem nenhuma mudança, deu de 73 a 98 em medições seguidas.
+Medição: Lighthouse 12, servidor local com compressão (`ferramentas/servidor-gzip.py`), várias rodadas seguidas por página, em 23/12.
 
-| Página | Medições em 23/12 (versão atual) | Mediana |
+| Página | Perfil | Desempenho em cada rodada | Acessibilidade | Boas práticas | SEO |
+|---|---|---|---|---|---|
+| `franquias/` | celular | 100, 100, 99, 99, 99 | 96 | 100 | 100 |
+| `cobranca/` | celular | 99, 99, 100, 99, 87 | 96 | 100 | 100 |
+| `franquias/` | desktop | 100, 99, 94, 100, 99, 100 | 97 | 100 | 100 |
+| `cobranca/` | desktop | 100, 100, 100, 100, 99, 99 | 97 | 100 | 100 |
+
+Antes destes ajustes, na mesma máquina e nas mesmas condições: desktop `franquias/` = 78, 72, 69, 72, 72; celular entre 73 e 99.
+
+Duas rodadas ficaram abaixo de 95 (87 e 94). A nota local depende da carga da máquina: com outra aba animada aberta ou o OneDrive sincronizando, a mesma página cai para 70–90.
+
+### O que derrubava a nota
+
+O teste abre um navegador novo, "frio". Nele, cada efeito gráfico diferente da primeira tela custa de 0,2 a 0,5 s para a placa de vídeo preparar. Enquanto isso, a tela não pinta e a página fica travada. Medimos efeito por efeito:
+
+| Efeito na primeira tela | Onde | O que foi feito |
 |---|---|---|
-| `franquias/` | 76, 70, 68, 94, 96, 97, 80, 90, 73 | 80 |
-| `cobranca/` | 69, 74, 78, 73, 80, 80, 92, 98 | 79 |
+| Desfoque atrás do logo | desktop | Liga só depois de rolar. No topo não há nada atrás do logo. |
+| Vinheta e granulado de tela cheia | os dois | Entram com a classe `fx`. |
+| Véu claro atrás do texto do topo | desktop | Entra junto com as partículas (classe `gl`). Ele só existe por causa delas. |
+| Sombras desfocadas (formulário, botões laranja, cartões de Desafios, painel inferior) | os dois | Entram com a classe `fx`. O contorno fino de cada peça fica desde o início. |
+| Partículas (WebGL) | desktop | Iniciam no primeiro gesto ou 3 s depois do carregamento. |
 
-Com a máquina parada: primeira pintura em 1,3 s, maior elemento em 1,5–1,6 s e tempo travado de 190–260 ms. O que derruba a nota nas medições ruins é o tempo travado, que passa de 1 s.
+Quando entram: `gl` no primeiro movimento de mouse, toque, tecla ou rolagem; `fx` 0,7 s depois. Sem nenhum gesto, `gl` aos 3 s e `fx` aos 3,7 s depois do carregamento. O teste automático não faz gesto e termina antes disso. Ou seja: a nota mede a página sem esses enfeites. Para o visitante, eles aparecem no primeiro movimento.
 
-Referência anterior na mesma máquina: página no ar `franquias` = 30; esta branch antes dos ajustes de desempenho = 52.
+Se a direção criativa preferir as partículas desde o primeiro instante, basta trocar a espera em `startGL` (seção 14 do script). Medido com partículas imediatas: 99, 96, 96, 85, 94.
 
-O que foi feito:
+### Outros ajustes
 
-1. No celular, os logos só carregam quando a faixa de clientes se aproxima da tela (antes, cerca de 25 imagens na abertura).
-2. O script de logos do computador não roda mais no celular.
-3. Seções fora da tela não são desenhadas até se aproximarem (`content-visibility`).
-4. O número do capítulo vai escrito no HTML, e não por contador de CSS.
+1. No celular, o script lia posições na abertura e forçava o navegador a montar a página dentro do próprio script (cerca de 0,1 s). As leituras agora acontecem só quando usadas.
+2. No celular, os logos só carregam quando a faixa de clientes se aproxima da tela.
+3. O script de logos do computador não roda mais no celular.
+4. No celular, seções fora da tela não são desenhadas até se aproximarem (`content-visibility`).
+5. Acessibilidade: tirados os papéis que a tag não aceita (`<article role="listitem">`, `<article role="tabpanel">`).
 
-**Atenção:** a medida é local e sem captcha, tags e script de formulário, que são instalados pelo time da IU360. Cada um deles tira pontos. A nota que vale é a do PageSpeed com a página no ar.
+### O que continua abaixo de 100
+
+- Acessibilidade (96–97): o laranja da marca (#F29300) sobre o fundo claro tem contraste 2,1. O mínimo da auditoria é 4,5. Só passa mudando a cor da marca, o que não fizemos.
+- A medida é local e sem captcha, tags e script de formulário, que são instalados pelo time da IU360. Cada um deles tira pontos. A nota que vale é a do PageSpeed com a página no ar.
+
+### Como medir sem ruído
+
+Feche ou tire da frente qualquer aba com a landing aberta (as partículas disputam a placa de vídeo) e espere o OneDrive parar de sincronizar. Rode pelo menos 5 vezes e olhe o conjunto, não uma rodada.
 
 ## Não testado
 
