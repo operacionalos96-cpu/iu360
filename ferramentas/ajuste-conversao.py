@@ -283,6 +283,9 @@ dif = grab(r'<section class="m-sec m-dark m-dif" id="m-diferenca" data-side="n">
 hd = re.search(r'<div class="m-hd m-r">.*?</div>', dif, re.S).group(0)
 hd = hd.replace('<p class="m-lead">Toque nos dois lados e compare.</p>', '<p class="m-lead">No modelo tradicional, a base perde de 22% a 35% de precisão cadastral por ano, e cada contato defasado é um custo que a sua operação paga sem retorno.</p>')
 assert 'No modelo tradicional' in hd
+# o título segue a mesma ordem dos blocos (e do desktop): tradicional primeiro
+hd = hd.replace('<h2><em>Direto da fonte</em> × modelo tradicional</h2>', '<h2>Modelo tradicional × <em>dados direto da fonte</em></h2>')
+assert '<h2>Modelo tradicional × <em>dados direto da fonte</em></h2>' in hd
 aria = re.search(r'<div class="m-dots" data-dots role="img" aria-label="(.*?)">', dif).group(1)
 rows = re.findall(r'<span class="v" data-t="(.*?)" data-n="(.*?)">', dif)
 assert len(rows) == 4, len(rows)
