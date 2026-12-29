@@ -794,6 +794,7 @@ p.vs-b{color:#E6E6E6}
 
 /* 1. Topo: ilha grafite, cartão do formulário branco e o mostrador de 360° no lugar do globo */
 [data-pg=cob] .hero{margin:8px;padding-top:56px;border-radius:28px;background:var(--ink);color:#fff;--pad:12px}
+[data-pg=cob] .top{top:8px;--lg-iu:#fff}
 [data-pg=cob] .hero h1,[data-pg=cob] .hero .chip,[data-pg=cob] .proof b,[data-pg=cob] .sub b{color:#fff}
 [data-pg=cob] .sub,[data-pg=cob] .proof span{color:#D6D6D6}
 [data-pg=cob] .dl{position:absolute;z-index:0;pointer-events:none;--d:150px;width:var(--d);height:var(--d);left:100%;top:10px;margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);animation:dl 240s linear infinite}
@@ -827,10 +828,12 @@ p.vs-b{color:#E6E6E6}
 [data-pg=cob] .lg2 i.o{background:var(--or)}
 
 @media(min-width:700px){
+  [data-pg=cob] .top{top:12px}
   [data-pg=cob] .hero{margin:12px;padding-top:104px;border-radius:36px;--pad:28px}
 }
 @media(min-width:1000px){
   [data-pg=cob] .hero{margin:16px;border-radius:44px;--pad:32px;min-height:min(calc(100vh - 32px),900px);padding:104px 0 64px}
+  [data-pg=cob] .top{top:24px}
   [data-pg=cob] .dl{--d:min(840px,58vw);left:calc(50% + min(26vw,365px) + 120px);top:50%}
 
   [data-pg=cob] .s2-g{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"mk mk" "sc h" "sc bud"}
