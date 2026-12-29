@@ -99,6 +99,26 @@ Motivo: o botão "Continuar" terminava em 786px. Um iPhone de 390×844 mostra pe
 - Medido em emulação: o botão termina em 663px (375 de largura, `franquias/`), 659px (390, `cobranca/`) e 655px (360, `cobranca/`).
 - Em celulares de 667px de altura ou menos, com as barras do navegador, o botão ainda fica cortado. Para caber ali seria preciso tirar texto do topo.
 
+### Ordem nova: Resultados depois de "A diferença" (29/12, commit separado)
+
+Versão para os founders compararem. Está num commit só dela, então desfazer é um `git revert` desse commit.
+
+- Ordem: Início, Desafios, A diferença, **Resultados**, 4 dimensões, Soluções, Quatro motivos, Grupo 360, Governança, Dúvidas, Contato. Antes, Resultados vinha depois de Soluções.
+- Nenhum texto mudou. No celular, os números das seções foram refeitos (03 Resultados, 04 Como funciona, 05 Soluções).
+- Desktop: o bloco escuro contínuo, que era Resultados + Quatro motivos, passou a ser Resultados + 4 dimensões. Quatro motivos voltou a ser um bloco inteiro, com os quatro cantos arredondados.
+- Celular: ficam três blocos escuros seguidos (A diferença, Resultados, 4 dimensões). Funciona, mas pesa. Ponto para a direção criativa decidir.
+
+Simulação de 200 visitantes (modelo com hipóteses, não é dado de visitante real; mesma semente, antes e depois):
+
+| Chegam a Resultados | Antes | Depois |
+|---|---|---|
+| Celular (160 visitantes) | 14 | 38 |
+| Desktop (40 visitantes) | 9 | 16 |
+
+Em 400 repetições no celular, a faixa foi de 12–18% para 19–27%. O custo: no desktop, as 4 dimensões caem de 18 para 12 de 40. No celular ficam iguais (32 para 34 de 160). O atrito por letra pequena cai de 100 para 8 visitantes; o de contraste quase não muda (123 para 119), porque sobram os títulos em laranja.
+
+Lighthouse depois da ordem nova (2 rodadas no celular e 1 no desktop por página): desempenho 100 em todas, acessibilidade 96 e 97, boas práticas 100, SEO 100, LCP 1,5 s no celular e 0,6 s no desktop.
+
 Referência do desenho das dimensões: a seção de público A, B e C da LP do Listai (um desenho concreto que mostra o que a copy diz, com legenda sincronizada).
 
 ## Desempenho
