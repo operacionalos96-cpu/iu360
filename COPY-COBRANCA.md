@@ -124,7 +124,7 @@ O título do topo, o mesmo botão e: Um especialista chama você no WhatsApp par
 
 | Bloco | O que mostra |
 |---|---|
-| 2 | Oito pessoas, cada uma com uma ligação. Sete ligações viram um x (ninguém atende). Uma vira um check: "Quem atende". |
+| 2 | À esquerda, a "Base defasada": quatro números riscados, cada um com um x. No meio, a atualização. À direita, a "Base atualizada": os números conferidos, e a ligação sai dela e chega em "Quem atende". |
 | 3, passo 1 | Um celular com a fila do discador: três contatos com número atualizado e dois bloqueados, um por óbito e um por ser de terceiro. |
 | 3, passo 2 | O cliente no centro, sobre o mostrador de 360°. Em volta, quatro canais (telefone, e-mail, mensagem e aplicativo de conversa). Só um, em laranja, está ligado a ele: "Canal ideal". |
 | 3, passo 3 | Colunas por carteira. A Carteira A, em laranja, tem a maior chance de recuperação. |

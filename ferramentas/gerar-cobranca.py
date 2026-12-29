@@ -106,37 +106,68 @@ def fone(c, k=1.0, cx=0.0, cy=0.0):
                q(-6, cx), q(-6, cy), f(3.1 * k), c, q(6, cx), q(6, cy), f(3.1 * k), c))
 
 
-# ---------------------------------------------------------------- 2. o discador liga para oito, só um atende
-def cena_discador():
-    I = Iso(100)
-    px, py = 1.25, 1.55
-    cells = sorted(((i, j) for j in range(2) for i in range(4)), key=lambda c: (c[0] * px + c[1] * py))
-    quem = (2, 0)
-    o, chip, r = [], None, 0
-    for (i, j) in cells:
-        X, Y = I.p(i * px, j * py)
-        is_q = (i, j) == quem
-        m = 'matrix(%s %s %s)' % (MAT, f(X), f(Y))
-        for dy in (9, 6, 3):
-            o.append('<rect x="-42" y="-42" width="84" height="84" rx="14" transform="translate(0 %d) %s" fill="#2C2C2C"/>' % (dy, m))
-        o.append('<rect x="-42" y="-42" width="84" height="84" rx="14" transform="%s" fill="#525252"/>' % m)
-        if is_q:
-            o.append('<rect class="by" x="-39" y="-39" width="78" height="78" rx="12" transform="%s" fill="none" stroke="%s" stroke-width="4"/>' % (m, OR))
-        o.append('<g transform="translate(%s %s)"><ellipse cy="-12" rx="29" ry="13" fill="#000" fill-opacity=".3"/>' % (f(X), f(Y))
-                 + PAWN % ('#8A8A8A', '#ABABAB'))
-        liga = '<g transform="translate(0 -131)"><circle r="16" fill="%s"/>%s</g>' % (OR, fone('#fff'))
-        if is_q:
-            o.append('<g class="by">' + ORB_B % '#fff' + PAWN % (OR, OR) + ORB_F % ('#fff', '#fff') + '</g>')
-            o.append(liga + '<g class="by" transform="translate(0 -131)"><circle r="16" fill="#fff"/>%s</g>' % (CHECK % '#3F3F3F'))
-            chip = (X, Y - 153)
-        else:
-            o.append('<g transform="translate(0 -131)"><circle r="16" fill="#2C2C2C"/>%s</g>' % (XIS % '#ABABAB'))
-            o.append('<g class="c0" style="--r:%d">%s</g>' % (r, liga))
-            r += 1
-        o.append('</g>')
-    vb = (-215, -152, 620, 482)
+# ---------------------------------------------------------------- 2. da base defasada à base atualizada, e a ligação chega em quem atende
+def cena_base():
+    vb = (0, -45, 620, 620)
+    ox, oy, W, H = 50, 30, 180, 214
+    xr = 290                                   # onde começa a base atualizada, no plano do desenho
+
+    def tela(x, y):                            # ponto do plano em pé -> ponto da tela
+        return (ox + .866 * x, oy + .5 * x + y)
+
+    def placa(x0, fundo, frente):
+        g = ''
+        for t in (10, 6.5, 3):
+            g += '<rect x="%d" width="%d" height="%d" rx="18" transform="translate(%s %s)" fill="%s"/>' % (x0, W, H, f(t), f(-1.08 * t), fundo)
+        return g + '<rect x="%d" width="%d" height="%d" rx="18" fill="%s"/>' % (x0, W, H, frente)
+
+    def numero(x0, y, cor):                    # o número, no formato (••) ••••-••••
+        g = ''
+        for dx in (46, 53, 64, 71, 78, 85, 102, 109, 116, 123):
+            g += '<circle cx="%d" cy="%d" r="2.4" fill="%s"/>' % (x0 + dx, y, cor)
+        return g + '<rect x="%d" y="%s" width="6" height="2.4" rx="1.2" fill="%s"/>' % (x0 + 90, f(y - 1.2), cor)
+
+    o = []
+    # sombra das duas placas no chão
+    for x0 in (0, xr):
+        a, b = tela(x0, H), tela(x0 + W, H)
+        o.append('<path d="M%s %sL%s %sL%s %sL%s %sZ" fill="#000" fill-opacity=".2"/>' % (
+            f(a[0]), f(a[1]), f(b[0]), f(b[1]), f(b[0] - 35), f(b[1] + 20), f(a[0] - 35), f(a[1] + 20)))
+    o.append('<g transform="translate(%d %d) %s">' % (ox, oy, PL))
+    # base defasada
+    o.append(placa(0, '#2C2C2C', '#525252') + '<rect x="14" y="15" width="58" height="7" rx="3.5" fill="#fff" fill-opacity=".3"/>')
+    for k in range(4):
+        y = 34 + k * 44
+        o.append('<rect x="10" y="%d" width="160" height="36" rx="10" fill="#fff" fill-opacity=".12"/><circle cx="28" cy="%d" r="10" fill="#fff" fill-opacity=".2"/>%s%s'
+                 % (y, y + 18, fone('#ABABAB', .58, 28, y + 18), numero(0, y + 18, '#ABABAB')))
+        o.append('<g class="ua" style="--i:%d"><path d="M42 %dH128" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>'
+                 '<g transform="translate(152 %d)"><circle r="10" fill="#2C2C2C"/><path d="m-3.6-3.6 7.2 7.2m0-7.2-7.2 7.2" fill="none" stroke="#ABABAB" stroke-width="2.4" stroke-linecap="round"/></g></g>'
+                 % (k, y + 18, OR, y + 18))
+    # a atualização, no meio
+    o.append('<g class="ua" style="--i:5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M192 107H207M263 107H278M271 100l7 7-7 7" stroke="%s" stroke-width="4"/>'
+             '<circle cx="235" cy="107" r="23" fill="#2C2C2C" stroke="%s" stroke-width="3"/>'
+             '<path d="M244 101A11 11 0 1 0 246 110M245 93v8h-8" stroke="#fff" stroke-width="3"/></g>' % (OR, OR))
+    # base atualizada
+    o.append('<g class="ua" style="--i:6">' + placa(xr, '#BDBDBD', '#fff')
+             + '<rect x="%d" y="15" width="58" height="7" rx="3.5" fill="%s"/><rect x="%d" y="15" width="30" height="7" rx="3.5" fill="#DCDCDC"/></g>' % (xr + 14, OR, xr + 78))
+    for k in range(4):
+        y = 34 + k * 44
+        o.append('<g class="ua" style="--i:%d"><rect x="%d" y="%d" width="160" height="36" rx="10" fill="#F4F4F4"/><circle cx="%d" cy="%d" r="10" fill="#3F3F3F"/>%s%s'
+                 '<g transform="translate(%d %d)"><circle r="10" fill="%s"/><path d="m-4.5 0 3.2 3.2 6-6.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
+                 % (7 + k, xr + 10, y, xr + 28, y + 18, fone('#fff', .58, xr + 28, y + 18), numero(xr, y + 18, '#3F3F3F'), xr + 152, y + 18, OR))
+    o.append('</g>')
+    # a ligação sai da base atualizada e chega em quem atende
+    px_, py_ = 556, 492
+    o.append('<g class="ua" style="--i:12"><path d="M474 322C500 292 532 304 %d %d" fill="none" stroke="%s" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>'
+             '<g transform="translate(470 326)"><circle r="16" fill="%s"/>%s</g></g>' % (px_ - 10, py_ - 148, OR, OR, fone('#fff')))
+    o.append(pawn(px_, py_, OR, OR, sh='.3', orb='#fff'))
+    o.append('<g class="ua" style="--i:13" transform="translate(%d %d)"><circle r="16" fill="#fff"/>%s</g>' % (px_, py_ - 131, CHECK % '#3F3F3F'))
     svg = '<svg viewBox="%d %d %d %d" aria-hidden="true" focusable="false">%s</svg>' % (vb + (''.join(o),))
-    return svg + '<span class="sc-c" style="left:%s;top:%s">Quem atende</span>' % (pct(chip[0], vb[0], vb[2]), pct(chip[1], vb[1], vb[3]))
+    c1, c2 = tela(4, 0), tela(xr + 4, 0)                 # as etiquetas saem do canto alto de cada placa, sem cobrir o desenho
+    chips = ('<span class="sb-c d ua" style="--i:4;left:%s;top:%s">Base defasada</span>' % (pct(c1[0], vb[0], vb[2]), pct(c1[1] - 10, vb[1], vb[3]))
+             + '<span class="sb-c ua" style="--i:11;left:%s;top:%s">Base atualizada</span>' % (pct(c2[0], vb[0], vb[2]), pct(c2[1] - 10, vb[1], vb[3]))
+             + '<span class="sb-c q ua" style="--i:14;left:%s;top:%s">Quem atende</span>' % (pct(px_, vb[0], vb[2]), pct(py_ + 12, vb[1], vb[3])))
+    return svg + chips
 
 
 # ---------------------------------------------------------------- 3.1 a fila do discador, com os números atualizados e os bloqueados
@@ -278,8 +309,8 @@ rep('<h2>Quem trata todo cliente igual <b>gasta verba</b> com quem não compra</
 sub(r'<p class="lead">Sem saber quem compra mais.*?</p>',
     '<p class="lead">Com a base defasada, o discador insiste em números que mudaram, em terceiros e em óbitos, e <b>o contato efetivo não acontece</b>.</p>')
 sub(r'aria-label="Desenho ilustrativo: oito pessoas recebem a mesma verba[^"]*"',
-    'aria-label="Desenho ilustrativo: o discador liga para oito pessoas. Só uma atende. As outras sete ligações caem em números desatualizados."')
-sub(r'<div class="sc-i">.*?</span></div>', '<div class="sc-i">%s</div>' % cena_discador())
+    'aria-label="Desenho ilustrativo: à esquerda, a base defasada, com os números riscados. Depois da atualização, a base atualizada, com os números conferidos, e a ligação chega em quem atende."')
+sub(r'<div class="sc-i">.*?</span></div>', '<div class="sc-i">%s</div>' % cena_base())
 rep('<p class="bud-l">Para onde vai a sua verba</p>', '<p class="bud-l">Para onde vai a sua discagem</p>')
 rep('<li><i class="o"></i>Chega em quem compra</li><li><i></i>Fica com quem não compra</li>', '<li><i class="o"></i>Chega em quem atende</li><li><i></i>Cai em número desatualizado</li>')
 
@@ -448,6 +479,11 @@ CSS = r'''/* ===== Página de cobrança: fila do discador, canal ideal e grade d
 
 /* 2. O problema: faixa clara, com a cena em um palco grafite à esquerda */
 [data-pg=cob] .s2 .sc{background:var(--ink)}
+.sc .ua,.sc-i .ua{transition:opacity .35s linear;transition-delay:calc(var(--i)*130ms + .3s)}
+.js .sc:not(.in) .ua{opacity:0}
+.sb-c{position:absolute;transform:translate(0,-100%);padding:7px 12px;border-radius:980px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;line-height:1.15;letter-spacing:0;white-space:nowrap}
+.sb-c.d{background:#606060;color:#fff}
+.sb-c.q{transform:translate(-76%,0);background:var(--or)}
 [data-pg=cob] .s2 .bud{background:var(--mist)}
 [data-pg=cob] .bud-b{background:#DCDCDC}
 [data-pg=cob] .lg2{color:var(--ink2)}
