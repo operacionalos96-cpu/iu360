@@ -2042,6 +2042,227 @@ body.at-start .top>.btn{opacity:0;pointer-events:none}
 #cel .m-faq summary{min-height:64px;padding:16px 16px 16px 18px;font-size:17.5px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
 #cel .m-faq details p{padding:0 18px 20px;font-size:16px;line-height:1.55}
 </style>
+<style id="ritmo">
+/* Celular · ritmo e alinhamento (29/12/2026)
+   Uma escala só de espaços: seção 64 · cabeçalho→conteúdo 24 · entre itens 18 · dentro do item 8.
+   Uma escala só de tipos: título de seção 28–34 · título de item 19 · leitura 16 · legenda 14 · rótulo 12.
+   Todo texto parte da mesma margem esquerda. Texto de leitura nunca abaixo de 16px. Nada fica escondido atrás de clique. */
+.m-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#cel .m-sec:not(.m-hero){gap:24px}
+#cel .m-sec:not(.m-hero):not(.m-dark):not(.m-faq-box){padding-top:64px}
+#cel .m-dark{margin-top:64px;padding:40px 18px 32px}
+#cel .m-faq-box{margin-top:64px;padding:40px 20px 14px}
+#cel .m-fim{margin-top:12px}
+#cel .m-hd{gap:12px}
+#cel .m-hd .m-kick{margin-bottom:4px;padding-bottom:12px}
+#cel h2{font-size:clamp(28px,7.8vw,34px);line-height:1.12}
+#cel .m-hd .m-lead{font-size:16.5px;line-height:1.5}
+#cel .m-sec:not(.m-hero):not(.m-faq-box){contain-intrinsic-size:auto 1000px}
+/* 01 Desafios: título e ilustração na mesma linha, texto na largura toda. Sem número: a ordem aqui não é sequência */
+#cel .m-ch{grid-template-columns:minmax(0,1fr) 118px;gap:10px 16px;align-items:center;padding:20px 0}
+#cel .m-ch:first-child{padding-top:0}
+#cel .m-ch:last-child{padding-bottom:0}
+#cel .m-ch .m-ch-b{display:contents}
+#cel .m-ch-b span{display:none}
+#cel .m-ch-b h3{grid-column:1;grid-row:1;font-size:19px;line-height:1.22}
+#cel .m-ch .m-art{grid-column:2;grid-row:1;order:0;border-radius:16px}
+#cel .m-ch-b p{grid-column:1/-1;grid-row:2;font-size:16px;line-height:1.5}
+/* 02 A diferença: os dois modelos lado a lado e cada argumento em par (antes → depois) */
+#cel .m-vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px}
+#cel .m-vs .m-cx-cap{grid-column:1/-1;font-size:15px;line-height:1.4}
+#cel .m-vs .m-cx{align-content:start;gap:8px;margin:0;padding:16px 14px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
+#cel .m-vs .m-cx.n{background:rgba(242,147,0,.1);box-shadow:inset 0 0 0 1px rgba(242,147,0,.6)}
+#cel .m-vs .m-cx-tag{max-width:124px;font-size:14px;line-height:1.25;letter-spacing:.08em}
+#cel .m-vs .m-cx-n{display:grid;gap:4px;margin:0}
+#cel .m-vs .m-cx-n b{font-size:34px;white-space:nowrap}
+#cel .m-vs .m-cx-n span{font-size:14px;line-height:1.3;text-wrap:balance}
+#cel .m-vs .m-dots{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:6px}
+.m-vs-t{grid-column:1/-1;display:grid;gap:8px;margin-top:2px}
+#cel .m-vs-t .m-tl-k{margin:0}
+#cel .m-vs .m-dots-k{grid-column:1/-1;justify-content:flex-start;gap:6px 16px;font-size:14px}
+#cel .m-vs .m-dots-k>span:first-child{display:inline-flex;flex-basis:auto;color:var(--ink-3)}
+.m-pairs{list-style:none;margin:0;padding:0;display:grid}
+.m-pairs li{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
+.m-pairs li:last-child{padding-bottom:4px}
+.m-pairs p{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.4}
+.m-pairs .o{color:var(--ink-2)}
+.m-pairs .y{color:var(--ink);font-weight:600}
+.m-pairs .ic{width:18px;height:18px;margin-top:2px;stroke-width:2.2}
+.m-pairs .o .ic{color:var(--ink-3)}
+.m-pairs .y .ic{color:var(--orange)}
+/* 03 Quatro dimensões: mesma trilha, a prova de cada passo vira uma linha com filete, sem caixa */
+#cel .m-dims{gap:28px}
+#cel .m-dims li{gap:6px}
+#cel .m-dims h3{font-size:21px}
+#cel .m-dims p{font-size:16px;line-height:1.5}
+#cel .m-dims .m-dim-f{gap:2px;margin-top:6px;padding:1px 0 1px 14px;border-radius:0;background:none;border-left:2px solid var(--orange)}
+#cel .m-dims .m-dim-f b{font-size:20px}
+#cel .m-dims .m-dim-f span{font-size:14.5px;line-height:1.4}
+#cel .m-dims::before{bottom:64px}
+/* 04 Soluções: ícone na linha do título, texto na largura toda */
+#cel .m-mods li{grid-template-columns:36px minmax(0,1fr);gap:8px 12px;align-items:center;padding:18px 0}
+#cel .m-mods li:first-child{padding-top:0}
+#cel .m-mods .m-ic{grid-row:1;width:36px;height:36px;border-radius:12px}
+#cel .m-mods h3{font-size:19px;line-height:1.22}
+#cel .m-mods p{grid-column:1/-1;font-size:16px;line-height:1.5}
+#cel .m-mods .m-kpi{grid-column:1/-1;margin:0}
+/* 05 Cases: número e legenda na mesma linha, resultado sem caixa dentro de caixa, passos compactos */
+#cel .m-case{grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:end;padding:20px 18px 18px}
+#cel .m-case>*{grid-column:1/-1}
+#cel .m-case .m-num{grid-column:1;font-size:54px}
+#cel .m-case .m-num.txt{grid-column:1/-1;font-size:28px}
+#cel .m-case .m-cap{grid-column:2;margin:0 0 5px;font-size:16px;line-height:1.3}
+#cel .m-case .m-num.txt+.m-cap{grid-column:1/-1;margin:-6px 0 0}
+#cel .m-res{gap:10px;padding:14px 0 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--line);font-size:16.5px;line-height:1.35}
+#cel .m-res .m-ok{width:22px;height:22px;margin-top:0}
+#cel .m-how-k{padding-top:14px}
+#cel .m-how ol{gap:8px;padding-top:10px}
+#cel .m-how li{gap:10px;font-size:16px;line-height:1.3;color:var(--ink-2)}
+#cel .m-how li .m-ic{width:20px;height:20px;background:none}
+#cel .m-how li .m-ic .ic{width:16px;height:16px}
+#cel .m-marq-k{text-align:left}
+/* 06 a 09: mesmo passo entre linhas */
+#cel .m-four li{padding:18px 0}
+#cel .m-four li:first-child{padding-top:0}
+#cel .m-four h3{font-size:19px;line-height:1.22}
+#cel .m-orbit{width:min(100%,320px)}
+#cel .m-seal-l li{padding:12px 0}
+#cel .m-faq summary{min-height:60px;padding:14px 16px 14px 18px;font-size:17px}
+/* Desktop · Quatro motivos, cartão 02: com o desenho em coluna estreita, as etiquetas passavam da borda do cartão e
+   "Seu negócio" cruzava as linhas. Abaixo de 340px de coluna o diagrama encolhe na horizontal e as etiquetas ficam compactas */
+.mv-vis.v-col{container-type:inline-size}
+@container (max-width:340px){
+  .v-biz>svg{width:78%}
+  .v-biz-hub{left:14%}
+  .v-biz-me{left:14%;font-size:10.5px;line-height:1.25;white-space:normal;width:min-content;text-align:center}
+  .v-pill{left:48.5%;padding:6px 11px 6px 9px;gap:6px;font-size:12px}
+}
+/* Desktop · Grupo 360: uma empresa por vez. O mostrador comanda a troca (clique no círculo, setas ou passagem automática) */
+.ec-list{grid-template-columns:minmax(0,1fr);gap:0}
+.ec-it{grid-area:1/1;gap:14px;padding-left:0;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .6s var(--ease-x),visibility 0s .3s}
+.ec-it.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .22s,transform .7s var(--ease-x) .22s,visibility 0s}
+.ec-it::before{display:none}
+.ec-ct{font-size:14px;letter-spacing:.12em}
+.ec-it h3{gap:8px 16px;font-size:clamp(34px,min(4vw,6.4vh),58px);letter-spacing:-.045em;line-height:1}
+.ec-it p{font-size:clamp(16px,1.25vw,18px);line-height:1.6;max-width:40ch}
+.ec-it .ec-here{display:inline-block}
+.ec-ctl{display:flex;align-items:center;gap:10px}
+.ec-arw{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);transition:color .3s,box-shadow .3s,transform .4s var(--ease-x)}
+.ec-arw:hover{color:var(--orange-deep);box-shadow:inset 0 0 0 1px var(--orange);transform:translateY(-2px)}
+.ec-arw .ic{width:18px;height:18px;stroke-width:2}
+.ec-ctl .ec-pick{margin:0 0 0 10px}
+@media(prefers-reduced-motion:reduce){.ec-it,.ec-it.on{transition:none;transform:none}}
+/* Desktop · O dado em 4 dimensões: desenho explicativo. 100 pontos = 100 cadastros; cada passo reorganiza os mesmos pontos */
+.dv{position:absolute;left:79%;top:50%;z-index:1;width:min(32vw,56vh,430px);translate:-50% -50%;display:grid;gap:14px;pointer-events:none}
+@media(max-width:999px){.dv{display:none}}
+.dv-b{position:relative;aspect-ratio:1}
+.dv-f{position:absolute;inset:0}
+.dv-f i{position:absolute;left:0;top:0;width:2.4%;aspect-ratio:1;margin:-1.2% 0 0 -1.2%;border-radius:50%;background:#F4F4F4;transition:transform 1.05s var(--ease-x),background-color .5s,box-shadow .5s,opacity .5s}
+.dv-f.jump i{transition:none}
+.dv-w{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--orange);stroke-width:.5;stroke-linecap:round;opacity:0;transition:opacity .5s}
+.dv-w circle{fill:var(--orange);stroke:none}
+.dv-w .no{stroke:rgba(244,244,244,.4);stroke-dasharray:1.4 1.6}
+.dv-w circle.no{fill:rgba(244,244,244,.4)}
+.dv-w .x{stroke:rgba(244,244,244,.7);stroke-width:.7}
+.dv[data-step="0"] .dv-w{opacity:1}
+.dv-l{position:absolute;translate:0 -50%;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--ink-2);opacity:0;transition:opacity .5s,color .4s}
+.dv-l.c{translate:-50% -50%}
+.dv-l.no{color:var(--ink-3);text-decoration:line-through}
+.dv[data-step="0"] .dv-l[data-s="0"],.dv[data-step="1"] .dv-l[data-s="1"],.dv[data-step="2"] .dv-l[data-s="2"],.dv[data-step="3"] .dv-l[data-s="3"]{opacity:1}
+.dv[data-step="1"] .dv-l[data-s="1"]{color:var(--ink-3)}
+.dv.p1 .dv-l[data-p="1"],.dv.p2 .dv-l[data-p="2"],.dv.p3 .dv-l[data-p="3"],.dv[data-q="0"] .dv-l[data-q="0"],.dv[data-q="1"] .dv-l[data-q="1"],.dv[data-q="2"] .dv-l[data-q="2"],.dv[data-q="3"] .dv-l[data-q="3"],.dv-l.on{color:var(--orange)}
+.dv[data-step="0"] .dv-f i{background:var(--orange)}
+.dv[data-step="1"] .dv-f i{background:rgba(244,244,244,.55)}
+.dv[data-step="1"] .dv-f i.x{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(244,244,244,.5)}
+.dv[data-step="1"].p2 .dv-f i{background:#F4F4F4;box-shadow:none}
+.dv[data-step="1"].p3 .dv-f i{background:var(--orange)}
+.dv[data-step="2"] .dv-f i{background:rgba(244,244,244,.6)}
+.dv[data-step="2"][data-q="0"] .dv-f i:nth-child(4n+1),.dv[data-step="2"][data-q="1"] .dv-f i:nth-child(4n+2),.dv[data-step="2"][data-q="2"] .dv-f i:nth-child(4n+3),.dv[data-step="2"][data-q="3"] .dv-f i:nth-child(4n){background:var(--orange)}
+.dv[data-step="3"] .dv-f i{background:var(--orange);animation:dvPulse 2.6s ease-in-out infinite;animation-delay:calc(var(--c) * .2s)}
+.dv-sw{position:absolute;left:20%;top:15%;width:1px;height:64%;background:linear-gradient(transparent,var(--orange),transparent);opacity:0}
+.dv[data-step="3"] .dv-sw{animation:dvSweep 2.6s linear infinite}
+@keyframes dvPulse{0%,22%,100%{opacity:.38}8%{opacity:1}}
+@keyframes dvSweep{0%{transform:translateX(0);opacity:0}6%,84%{opacity:.9}92%,100%{transform:translateX(calc(.6 * min(32vw,56vh,430px)));opacity:0}}
+.dv-cap{display:grid;margin:0;text-align:center;justify-items:center}
+.dv-cap span{grid-area:1/1;max-width:34ch;font-size:15px;line-height:1.45;color:var(--ink-2);opacity:0;transition:opacity .5s;text-wrap:balance}
+.dv[data-step="0"] .dv-cap [data-s="0"],.dv[data-step="1"] .dv-cap [data-s="1"],.dv[data-step="2"] .dv-cap [data-s="2"],.dv[data-step="3"] .dv-cap [data-s="3"]{opacity:1}
+.scene.off .dv *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.dv-f i{transition:none;animation:none!important;opacity:1}.dv-sw{display:none}}
+/* ===== letra mínima e contraste (29/12): leitura e rótulos em 14px ou mais ===== */
+:root{--ink-3:#606060}
+.scene.stage,.m-dark{--ink-3:rgba(244,244,244,.68)}
+.m-form-in{--ink-3:#606060}
+@media (prefers-color-scheme:dark){html.cel,html.cel .m-form-in{--ink-3:rgba(244,244,244,.68)}}
+/* celular */
+#cel .m-kick,#cel #m-dimensoes span.n,#cel .m-how-k,#cel .m-marq-k,#cel .m-gv-f,#cel .m-ec-cat,#cel .m-tl-k{font-size:14px}
+#cel .m-eb,#mLead .m-prog,#mLead .fine,#cel .m-kpi,#cel .m-case .case-tag,#cel .m-ft-l a,#cel .m-ft small,#cel #m-contato li>b{font-size:14px}
+#mLead .fine{line-height:1.45}
+#cel .m-hd .m-kick{font-size:14px;letter-spacing:.12em}
+#cel .m-mods .m-kpi{font-size:14px}
+#cel .m-mod-n{font-size:14px}
+#cel #m-contato li>b{color:var(--ink)}
+#cel #m-dimensoes .n i{color:#3F3F3F}
+#cel .m-ec-here{font-size:14px;padding:3px 9px;color:#3F3F3F}
+#cel .m-case .case-tag,#cel .m-vs .m-cx.n .m-cx-tag{color:var(--ink)}
+@media (prefers-color-scheme:light){
+  #cel .m-eb,#cel .m-kpi b,#cel #m-porque p b,#cel .m-ec-next{color:var(--ink)}
+  #cel .m-ec-next .ic{color:var(--orange)}
+  #cel .m-ec-cat,#cel #m-governanca .m-kick{color:var(--ink-2)}
+}
+/* desktop */
+#inicio .hero-eb{font-size:14px;letter-spacing:.06em;color:var(--ink)}
+#inicio form label,#inicio form legend,#inicio form label span,#inicio .fine,#inicio .stats span{font-size:14px}
+#inicio .stats span{line-height:1.25}
+#inicio form{gap:12px}
+#inicio .stats{margin-top:clamp(4px,1vh,12px)}
+#diferenca .clk-h,#diferenca .clk-lg,#diferenca .clk-p .clk-lg{font-size:14px}
+#dimensoes .dx-n{font-size:14px;letter-spacing:.14em}
+#dimensoes .dx-f span{font-size:14px}
+.dv{container-type:inline-size}
+@container (max-width:429px){
+  .dv-l[data-s="1"]{letter-spacing:.03em}
+  .dv-l[data-s="1"][data-p="1"]{left:17%!important}
+  .dv-l[data-s="1"][data-p="3"]{left:80%!important}
+  .dv-l[data-s="1"][data-p="2"]{top:100%!important}
+  .dv-cap{margin-top:8px}
+}
+#solucoes .mx-d{font-size:14px;line-height:1.5}
+#solucoes .mx-kpi{font-size:14px;color:var(--ink-2)}
+#solucoes .mx-kpi b{color:var(--ink)}
+#resultados .case-tag{font-size:14px;color:var(--ink)}
+#resultados .case-k{font-size:14px}
+#resultados .case-res .case-k{color:var(--ink)}
+#resultados .case-how .case-k{color:var(--ink-2)}
+#resultados p.mono{font-size:14px}
+#diferenciais dd,#diferenciais .v-cp span,#diferenciais .v-loop-lb span{font-size:14px}
+#diferenciais .v-cap b,#diferenciais .v-loop-cap{font-size:14px}
+#diferenciais .v-cap span{font-size:clamp(14px,1vw,14.5px)}
+#ecossistema .ec-count{font-size:14px}
+#ecossistema .ec-ct{color:var(--ink-2)}
+#ecossistema .ec-here{font-size:14px;color:#3F3F3F}
+#ecossistema .ec-pick{font-size:14px}
+#confianca .gv-node b,#confianca .gv-k,#confianca .gv-foot span{font-size:14px}
+#faq .fq-q .fq-n{font-size:14px}
+#faq .fq-pn{font-size:14px}
+#contato li>b{font-size:14px}
+.ft .ft-h{font-size:14px;color:rgba(244,244,244,.68)}
+.ft .ft-bot{font-size:14px;color:rgba(244,244,244,.68)}
+.ft .ft-ext{font-size:14px}
+
+/* ===== primeira tela do celular mais curta (29/12): "Continuar" mais perto do topo ===== */
+#cel .m-hero{padding-top:calc(80px + env(safe-area-inset-top));gap:12px}
+#cel .m-hero h1{font-size:clamp(30px,8.2vw,42px)}
+#cel .m-hform{margin-top:2px;padding-top:16px}
+#mLead{gap:12px}
+#mLead .m-fs.on{gap:10px}
+#mLead .f{gap:4px}
+#cel #mLead label{line-height:1.3}
+#cel #mLead input[type=text],#cel #mLead input[type=email],#cel #mLead input[type=tel],#cel #mLead select{min-height:48px}
+#cel #mLead .btn{min-height:52px}
+#mLead .m-fs.on>.btn,#mLead .m-fs.on>.m-row{margin-top:4px}
+#mLead .m-next{margin:0;font-size:15px;line-height:1.45;text-align:center;color:var(--ink-2)}
+#mLead .fine{text-align:center}
+</style>
 <style id="desempenho">
 html:not(.cel) body:not(.rolou) .top>.logo::before{display:none}
 html:not(.fx) body::before,html:not(.fx) body::after{display:none}
@@ -2113,7 +2334,6 @@ html:not(.cel):not(.fx) .ch:not(.cur){box-shadow:inset 0 0 0 1px rgba(255,255,25
     <p class="m-lead" data-only="financeiro">Rodamos atualização cadastral e scores de cobrança em 1% da sua base, sem custo, para você medir o ganho de contato antes de contratar.</p>
     <div class="m-form-in m-hform" id="mFormHome">
         <form id="mLead" novalidate>
-          <p class="m-lead">Um especialista chama você no WhatsApp para <span data-only="financeiro">combinar o teste.</span></p>
           <div class="m-prog" aria-hidden="true"><i class="on"></i><i></i><span>Etapa <b>1</b> de 2</span></div>
           <fieldset class="m-fs on" data-step="1">
             <div class="f"><label for="m-nome">Nome completo</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></div>
@@ -2130,6 +2350,7 @@ html:not(.cel):not(.fx) .ch:not(.cur){box-shadow:inset 0 0 0 1px rgba(255,255,25
               <label><input type="radio" name="fat" value="10-50+"><span>R$10M a R$50M +</span></label></div></fieldset>
             <div class="m-row"><button type="button" class="btn btn-g m-back" id="mBack">Voltar</button><button class="btn btn-p" type="submit"><span data-only="financeiro">Quero meu teste gratuito</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           </fieldset>
+          <p class="m-next">Um especialista chama você no WhatsApp para <span data-only="financeiro">combinar o teste.</span></p>
           <p class="fine" id="mFormMsg" role="status">Ao enviar, suas informações serão tratadas conforme a LGPD.</p>
           <div class="sent" role="status"><span class="m-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Pedido registrado.</h3><p style="color:var(--ink-2);max-width:36ch">Nosso especialista entrará em contato pelo WhatsApp informado <span data-only="financeiro">para combinar o seu teste gratuito.</span></p><button type="button" class="btn btn-g" data-m-close style="margin-top:8px">Fechar</button></div>
         </form>
@@ -2164,33 +2385,30 @@ html:not(.cel):not(.fx) .ch:not(.cur){box-shadow:inset 0 0 0 1px rgba(255,255,25
       <h2>Modelo tradicional × <em>dados direto da fonte</em></h2>
       <p class="m-lead">No modelo tradicional, a base perde de 22% a 35% de precisão cadastral por ano, e cada contato defasado é um custo que a sua operação paga sem retorno.</p>
     </div>
-    <p class="m-cx-cap m-r" style="--i:1">Os mesmos 100 cadastros, 12&nbsp;meses depois. Cada ponto é <b>1&nbsp;cadastro</b>.</p>
-    <div class="m-cx t m-r" style="--i:2" id="mField">
-      <p class="m-cx-tag">Modelo tradicional</p>
-      <p class="m-cx-n"><b class="m-valid">100</b><span>de 100 seguem válidos</span></p>
-      <div class="m-dots" data-dots role="img" aria-label="De cada 100 cadastros, a base no modelo tradicional tem de 22 a 35 desatualizados em 12 meses; na base direto da fonte, os 100 seguem válidos."></div>
-      <div class="m-tl" aria-hidden="true"><i></i></div>
-      <p class="m-tl-k" aria-hidden="true"><span>hoje</span><span>mês <b class="m-month">0</b> de 12</span></p>
+    <div class="m-vs m-r" style="--i:1" id="mField">
+      <p class="m-cx-cap">Os mesmos 100 cadastros, 12&nbsp;meses depois. Cada ponto é <b>1&nbsp;cadastro</b>.</p>
+      <div class="m-cx t">
+        <p class="m-cx-tag">Modelo tradicional</p>
+        <p class="m-cx-n"><b class="m-valid">100</b><span>de 100 seguem válidos</span></p>
+        <div class="m-dots" data-dots role="img" aria-label="De cada 100 cadastros, a base no modelo tradicional tem de 22 a 35 desatualizados em 12 meses; na base direto da fonte, os 100 seguem válidos."></div>
+      </div>
+      <div class="m-cx n">
+        <p class="m-cx-tag">Direto da fonte</p>
+        <p class="m-cx-n"><b>100</b><span>de 100 seguem válidos</span></p>
+        <div class="m-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="m-vs-t" aria-hidden="true">
+        <div class="m-tl"><i></i></div>
+        <p class="m-tl-k"><span>hoje</span><span>mês <b class="m-month">0</b> de 12</span></p>
+      </div>
       <p class="m-dots-k" aria-hidden="true"><span class="k-ok"><i></i>válido</span><span class="k-l"><i></i>desatualizado</span><span class="k-q"><i></i>pode estar desatualizado</span></p>
-      <ul class="m-cx-l">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Cadastros reciclados e listas repassadas por terceiros.</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Perda anual de 22% a 35% de precisão cadastral.</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Venda de pacotes de consultas, sem apoio analítico.</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Burocracia contratual e semanas para liberar testes.</span></li>
-      </ul>
     </div>
-    <div class="m-cx n m-r" style="--i:3">
-      <p class="m-cx-tag">Direto da fonte</p>
-      <p class="m-cx-n"><b>100</b><span>de 100 seguem válidos</span></p>
-      <div class="m-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="m-dots-k" aria-hidden="true"><span class="k-ok"><i></i>válido</span><span>atualização diária na fonte oficial e nas operadoras</span></p>
-      <ul class="m-cx-l">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Captação e validação direta na fonte oficial e nas operadoras.</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Atualização diária e máxima completude cadastral.</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Modelo híbrido: consultoria + APIs diretas.</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Menos etapas, menos papelada, mais proximidade.</span></li>
-      </ul>
-    </div>
+    <ul class="m-pairs m-r" style="--i:2">
+      <li><p class="o"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span><i class="m-sr">Modelo tradicional: </i>Cadastros reciclados e listas repassadas por terceiros.</span></p><p class="y"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><i class="m-sr">Direto da fonte: </i>Captação e validação direta na fonte oficial e nas operadoras.</span></p></li>
+      <li><p class="o"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span><i class="m-sr">Modelo tradicional: </i>Perda anual de 22% a 35% de precisão cadastral.</span></p><p class="y"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><i class="m-sr">Direto da fonte: </i>Atualização diária e máxima completude cadastral.</span></p></li>
+      <li><p class="o"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span><i class="m-sr">Modelo tradicional: </i>Venda de pacotes de consultas, sem apoio analítico.</span></p><p class="y"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><i class="m-sr">Direto da fonte: </i>Modelo híbrido: consultoria + APIs diretas.</span></p></li>
+      <li><p class="o"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span><i class="m-sr">Modelo tradicional: </i>Burocracia contratual e semanas para liberar testes.</span></p><p class="y"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><i class="m-sr">Direto da fonte: </i>Menos etapas, menos papelada, mais proximidade.</span></p></li>
+    </ul>
   </section>
 
   <section class="m-sec m-dark" id="m-dimensoes">
@@ -2632,6 +2850,18 @@ html:not(.cel):not(.fx) .ch:not(.cur){box-shadow:inset 0 0 0 1px rgba(255,255,25
       <li class="dx-i"><span class="dx-n"><i>4</i>Tempo</span><h3>Dado vivo, <em>todos os dias.</em></h3><p>Atualização diária e máxima completude cadastral.</p><div class="dx-f"><strong>&lt;180ms</strong><span>de tempo de resposta nas consultas via API</span></div></li>
     </ol>
   </div>
+  <div class="dv a" style="--d:3" id="dv" data-step="0" aria-hidden="true">
+    <div class="dv-b">
+      <svg class="dv-w" viewBox="0 0 100 100"><path d="M6 27C24 27 30 41 42 45"/><path d="M6 50H41"/><path class="no" d="M6 76C17 76 23 71 28 66"/><path class="x" d="M27.4 63.6l3.2 3.2m0-3.2l-3.2 3.2"/><circle cx="6" cy="27" r="1.7"/><circle cx="6" cy="50" r="1.7"/><circle class="no" cx="6" cy="76" r="1.7"/></svg>
+      <i class="dv-sw"></i>
+      <div class="dv-f"></div>
+      <span class="dv-l" data-s="0" style="left:1%;top:20.5%">Fonte oficial</span><span class="dv-l" data-s="0" style="left:1%;top:43.5%">Operadoras</span><span class="dv-l no" data-s="0" style="left:1%;top:82.5%">Terceiros</span>
+      <span class="dv-l c" data-s="1" data-p="1" style="left:18%;top:92%">Padronização</span><span class="dv-l c" data-s="1" data-p="2" style="left:50%;top:92%">Higienização</span><span class="dv-l c" data-s="1" data-p="3" style="left:82%;top:92%">Enriquecimento</span>
+      <span class="dv-l c" data-s="2" data-q="0" style="left:28%;top:7%">Venda</span><span class="dv-l c" data-s="2" data-q="1" style="left:72%;top:7%">Cobrança</span><span class="dv-l c" data-s="2" data-q="2" style="left:28%;top:93%">Risco</span><span class="dv-l c" data-s="2" data-q="3" style="left:72%;top:93%">Fraude</span>
+      <span class="dv-l c on" data-s="3" style="left:50%;top:92%">Atualização diária</span>
+    </div>
+    <p class="dv-cap"><span data-s="0">Cada ponto é um cadastro, captado direto na fonte oficial e nas operadoras.</span><span data-s="1">Os mesmos cadastros, padronizados, higienizados e enriquecidos.</span><span data-s="2">Agrupados em clusters, com scores para cada objetivo.</span><span data-s="3">A base inteira atualizada, todos os dias.</span></p>
+  </div>
  </div></div>
 </section>
 
@@ -2699,12 +2929,12 @@ html:not(.cel):not(.fx) .ch:not(.cur){box-shadow:inset 0 0 0 1px rgba(255,255,25
           <div><h3>Inteligência que parte do seu negócio</h3><p>Dados a serviço de marketing, vendas, expansão, cobrança e risco.</p></div>
         </div>
         <div class="mv-vis v-col"><div class="v-biz" aria-hidden="true">
-          <svg class="v-biz-l" viewBox="0 0 400 320"><g fill="none" stroke="#fff" stroke-opacity=".14"><path d="M100 160C176 160 176 45 248 45"/><path d="M100 160C176 160 176 102 248 102"/><path d="M100 160H248"/><path d="M100 160C176 160 176 218 248 218"/><path d="M100 160C176 160 176 275 248 275"/></g></svg>
-          <svg class="v-biz-on" data-k="0" viewBox="0 0 400 320"><path pathLength="1" d="M100 160C176 160 176 45 248 45"/></svg>
-          <svg class="v-biz-on" data-k="1" viewBox="0 0 400 320"><path pathLength="1" d="M100 160C176 160 176 102 248 102"/></svg>
-          <svg class="v-biz-on" data-k="2" viewBox="0 0 400 320"><path pathLength="1" d="M100 160H248"/></svg>
-          <svg class="v-biz-on" data-k="3" viewBox="0 0 400 320"><path pathLength="1" d="M100 160C176 160 176 218 248 218"/></svg>
-          <svg class="v-biz-on" data-k="4" viewBox="0 0 400 320"><path pathLength="1" d="M100 160C176 160 176 275 248 275"/></svg>
+          <svg class="v-biz-l" viewBox="0 0 400 320" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-opacity=".14"><path d="M100 160C176 160 176 45 248 45"/><path d="M100 160C176 160 176 102 248 102"/><path d="M100 160H248"/><path d="M100 160C176 160 176 218 248 218"/><path d="M100 160C176 160 176 275 248 275"/></g></svg>
+          <svg class="v-biz-on" data-k="0" viewBox="0 0 400 320" preserveAspectRatio="none"><path pathLength="1" d="M100 160C176 160 176 45 248 45"/></svg>
+          <svg class="v-biz-on" data-k="1" viewBox="0 0 400 320" preserveAspectRatio="none"><path pathLength="1" d="M100 160C176 160 176 102 248 102"/></svg>
+          <svg class="v-biz-on" data-k="2" viewBox="0 0 400 320" preserveAspectRatio="none"><path pathLength="1" d="M100 160H248"/></svg>
+          <svg class="v-biz-on" data-k="3" viewBox="0 0 400 320" preserveAspectRatio="none"><path pathLength="1" d="M100 160C176 160 176 218 248 218"/></svg>
+          <svg class="v-biz-on" data-k="4" viewBox="0 0 400 320" preserveAspectRatio="none"><path pathLength="1" d="M100 160C176 160 176 275 248 275"/></svg>
           <span class="v-biz-hub"><svg class="ic"><use href="#i-store"/></svg></span><span class="v-biz-me">Seu negócio</span>
           <span class="v-pill" data-k="0" style="--y:14%"><svg class="ic"><use href="#i-target"/></svg>Marketing</span><span class="v-pill" data-k="1" style="--y:32%"><svg class="ic"><use href="#i-chart"/></svg>Vendas</span><span class="v-pill" data-k="2" style="--y:50%"><svg class="ic"><use href="#i-pin"/></svg>Expansão</span><span class="v-pill" data-k="3" style="--y:68%"><svg class="ic"><use href="#i-gauge"/></svg>Cobrança</span><span class="v-pill" data-k="4" style="--y:86%"><svg class="ic"><use href="#i-shield"/></svg>Risco</span>
         </div><p class="v-cap" data-caps='[["Marketing", "Clusters de consumo para falar com o público certo."], ["Vendas", "Contatos verificados que elevam o índice de contato efetivo."], ["Expansão", "Perfil dos clientes para achar novas praças de crescimento."], ["Cobrança", "Scores preditivos que priorizam as carteiras com mais chance de recuperação."], ["Risco", "Validação cruzada de CPF/CNPJ e vínculos em tempo real."]]' aria-live="polite"><b>Marketing</b><span>Clusters de consumo para falar com o público certo.</span></p></div>
@@ -2768,7 +2998,9 @@ html:not(.cel):not(.fx) .ch:not(.cur){box-shadow:inset 0 0 0 1px rgba(255,255,25
       <div class="ec-ring"><span class="ec-node" style="--a:0deg"><span>IU360</span></span><span class="ec-node" style="--a:60deg"><span>Cative</span></span><span class="ec-node" style="--a:120deg"><span>Direct</span></span><span class="ec-node" style="--a:180deg"><span>Pesquisa Ativa</span></span><span class="ec-node" style="--a:240deg"><span>Control.ai</span></span><span class="ec-node" style="--a:300deg"><span>HUB3</span></span></div>
       <div class="ec-core"><svg class="lg-gp" viewBox="0 0 186.29 156.38" role="img" aria-label="Grupo 360"><use href="#lg-360grupo"/></svg></div>
     </div>
-    <ul class="ec-list a" style="--d:4">
+    <div class="ec-panel a" style="--d:4">
+    <div class="ec-meta" aria-hidden="true"><span class="ec-count"><b>01</b> / 06</span><span class="ec-seg"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    <ul class="ec-list" aria-live="polite">
       <li class="ec-it" data-t="IU360"><span class="ec-ct">Big Data Analytics</span><h3>IU360<em class="ec-here">você está aqui</em></h3><p>Soluções avançadas em dados, enriquecimento e modelagem, no braço de inteligência do Grupo&nbsp;360.</p></li>
       <li class="ec-it" data-t="Agência Cative"><span class="ec-ct">Marketing de performance</span><h3>Agência Cative</h3><p>Agência de performance 360° focada em marketing e previsibilidade.</p></li>
       <li class="ec-it" data-t="Direct Smart Data"><span class="ec-ct">Automação multicanal</span><h3>Direct Smart Data</h3><p>Plataforma completa para automação de e-mail, SMS e WhatsApp.</p></li>
@@ -2776,6 +3008,8 @@ html:not(.cel):not(.fx) .ch:not(.cur){box-shadow:inset 0 0 0 1px rgba(255,255,25
       <li class="ec-it" data-t="Control.ai"><span class="ec-ct">Bens em garantia</span><h3>Control.ai</h3><p>Solução inovadora para gestão e negociação de bens em garantia.</p></li>
       <li class="ec-it" data-t="HUB3"><span class="ec-ct">Estruturação comercial</span><h3>HUB3</h3><p>Estruturação comercial e expansão para varejo e atacado.</p></li>
     </ul>
+    <div class="ec-ctl"><button type="button" class="ec-arw" data-ec-step="-1" aria-label="Empresa anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" class="ec-arw" data-ec-step="1" aria-label="Próxima empresa"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button><span class="ec-pick" aria-hidden="true">Clique em uma empresa no círculo</span></div>
+    </div>
   </div>
  </div></div>
 </section>
@@ -3262,13 +3496,35 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
   (() => {
     const sec = $('#dimensoes'), its = $$('.dx-i', sec), shapes = ['sphere', 'lattice', 'clusters', 'rings'];
     let i = 0, hold = false;
+    // Desenho explicativo: 100 pontos = 100 cadastros. Cada passo reorganiza os mesmos pontos (só transform e opacidade).
+    const dv = (() => {
+      const el = $('#dv'); if (!el) return null;
+      const f = $('.dv-f', el), N = 100, T = []; f.innerHTML = '<i></i>'.repeat(N); const d = [...f.children];
+      let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+      d.forEach((e, k) => { e.style.setProperty('--c', k % 10); if (k % 7 === 3) e.className = 'x'; });
+      const grid = k => [23 + (k % 10) * 6, 20 + Math.floor(k / 10) * 6];
+      const disc = (k, n, cx, cy, R) => { const r = R * Math.sqrt((k + .5) / n), a = k * 2.39996; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+      const noise = d.map(() => [10 + rnd() * 80, 8 + rnd() * 76]);
+      const clus = k => { const q = k % 4; return disc(Math.floor(k / 4), 25, q % 2 ? 72 : 28, q < 2 ? 30 : 70, 13); };
+      let W = 0;
+      const put = (pos, stag) => d.forEach((e, k) => { const [x, y] = pos(k); e.style.transitionDelay = (stag ? k * stag : 0) + 'ms'; e.style.transform = `translate(${(x * W / 100).toFixed(1)}px,${(y * W / 100).toFixed(1)}px)`; });
+      const at = (ms, fn) => T.push(setTimeout(fn, ms));
+      return n => { T.splice(0).forEach(clearTimeout); W = f.clientWidth; if (!W) return;
+        el.dataset.step = n; el.classList.remove('p1', 'p2', 'p3'); delete el.dataset.q;
+        if (n === 0) { if (!reduce) { f.classList.add('jump'); put(k => k % 2 ? [6, 27] : [6, 50]); void f.offsetWidth; f.classList.remove('jump'); } put(k => disc(k, N, 67, 50, 25), 9); }
+        else if (n === 1) { if (reduce) { put(grid); el.classList.add('p1', 'p2', 'p3'); return; } put(k => noise[k]); at(900, () => { put(grid); el.classList.add('p1'); }); at(2000, () => el.classList.add('p2')); at(2900, () => el.classList.add('p3')); }
+        else if (n === 2) { put(clus); let q = 0; const hl = () => { el.dataset.q = q; q = (q + 1) % 4; if (!reduce) at(1000, hl); }; at(reduce ? 0 : 800, hl); }
+        else put(grid); };
+    })();
+    const big = matchMedia('(min-width:1000px)'), fitDim = () => { FORMS[I_DIM].alpha = dv && big.matches ? 0 : 1; }; fitDim(); big.addEventListener('change', fitDim);
     function show(n) {
       i = (n + its.length) % its.length;
       its.forEach((d, q) => d.classList.toggle('on', q === i));
       if (cur === I_DIM) setForm({ ...FORMS[I_DIM], a: shapes[i], speed: i === 3 ? .45 : .16 }); later(60, 900);
+      if (dv && big.matches) dv(i);
     }
     its.forEach((d, k) => { d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; show(k); } }); d.addEventListener('pointerleave', () => { hold = false; }); });
-    if (!reduce) setInterval(() => { if (!hold && cur === I_DIM && !document.hidden) show(i + 1); }, 4200);
+    if (!reduce) setInterval(() => { if (!hold && cur === I_DIM && !document.hidden) show(i + 1); }, 5200);
     api[I_DIM] = { enter: () => show(i), resize: () => show(i) };
     show(0);
   })();
@@ -3389,7 +3645,7 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
 
   (() => {
     const ec = $('#ec'); if (!ec) return;
-    const ring = $('.ec-ring', ec), nodes = $$('.ec-node', ec), chips = $$('.ec-it', ec);
+    const ring = $('.ec-ring', ec), nodes = $$('.ec-node', ec), chips = $$('.ec-it', ec), segs = $$('.ec-seg i', ec), cnt = $('.ec-count b', ec);
     const N = nodes.length, step = 360 / N, idx = scenes.indexOf(ec.closest('.scene'));
     let sel = 0, rot = 0, auto = !reduce, seen = false, hold = false, t = 0, swapT = 0;
     { let tk = ''; for (let k = 0; k < 120; k++) { const a = k * 3 * Math.PI / 180, m = k % 10 === 0, r1 = m ? 182 : 188; tk += `<line${m ? ' class="m"' : ''} x1="${(200 + Math.cos(a) * r1).toFixed(1)}" y1="${(200 + Math.sin(a) * r1).toFixed(1)}" x2="${(200 + Math.cos(a) * 194).toFixed(1)}" y2="${(200 + Math.sin(a) * 194).toFixed(1)}"/>`; } $('.ec-tk', ec).innerHTML = tk; }
@@ -3398,11 +3654,12 @@ vec3 col=vC<.5?uC0:vC<1.5?uC1:uC2;float A=al*vA;gl_FragColor=vec4(col*A,A);}`));
       k = (k + N) % N; if (user) auto = false;
       let d = (-k * step - rot) % 360; if (d > 180) d -= 360; if (d < -180) d += 360; rot += d; sel = k; lay();
       chips.forEach((c, i) => c.classList.toggle('on', i === k));
+      segs.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('done', i < k); }); if (cnt) cnt.textContent = String(k + 1).padStart(2, '0');
       tick();
     }
     $$('[data-ec]').forEach(a => a.addEventListener('click', () => { const k = [...chips].findIndex(c => c.dataset.t === a.dataset.ec); if (k >= 0) pick(k, true); }));
     const tick = () => { clearTimeout(t); ec.classList.toggle('auto', auto); if (auto && seen && !hold) t = setTimeout(() => pick(sel + 1), 5600); };
-    chips.forEach((c, k) => c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(k); }));
+    $$('[data-ec-step]', ec).forEach(b => b.addEventListener('click', () => pick(sel + +b.dataset.ecStep, true)));
     nodes.forEach((n, k) => n.addEventListener('click', () => pick(k, true)));
     ec.addEventListener('keydown', e => { if (!e.target.classList.contains('ec-chip')) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(sel + (e.key === 'ArrowRight' ? 1 : -1), true); chips[sel].focus(); } });
     ec.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; ec.classList.add('hold'); clearTimeout(t); } });
