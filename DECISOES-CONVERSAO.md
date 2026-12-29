@@ -264,7 +264,7 @@ A página `cobranca/` foi refeita a partir da nova página de franquias. A anter
 - Como é gerada: `python ferramentas/gerar-cobranca.py` lê `franquias/index.html`, troca textos e desenhos e grava `cobranca/index.html`. Tudo o que difere entre as duas páginas está nesse arquivo.
 - Oferta: teste gratuito em 1% da base, como estava no ar. Botão "Quero meu teste gratuito".
 - Mesmos 12 blocos e a mesma ordem. Copy em `COPY-COBRANCA.md`, só com fatos da página anterior e da apresentação 2026.
-- Desenhos próprios: cena do discador (bloco 2), fila do discador e canal ideal (bloco 3) e o resultado do teste (passo 3 de "Como funciona"). O gráfico de colunas foi reaproveitado como "chance de recuperação por carteira".
+- Desenhos próprios: da base defasada à base atualizada, com a ligação chegando em quem atende (bloco 2; a primeira versão, com pessoas em ladrilhos, foi trocada porque repetia a de franquias), fila do discador e canal ideal (bloco 3) e o resultado do teste (passo 3 de "Como funciona"). O gráfico de colunas foi reaproveitado como "chance de recuperação por carteira".
 - Soluções tem cinco módulos (na de franquias são seis).
 - Formulário: o mesmo, com o segmento já em "Cobrança, Bancos & Financeiras".
 
@@ -289,7 +289,7 @@ Pedido do Igor: a página estava "muito igual" à de franquias. Mudou a forma da
 | Seção | Franquias | Cobrança |
 |---|---|---|
 | Topo | Fundo claro, cartão do formulário grafite, globo de linhas | Ilha grafite, cartão do formulário branco, mostrador de 360° girando devagar |
-| O problema | Faixa grafite, texto à esquerda | Faixa branca, cena em palco grafite à esquerda e texto à direita |
+| O problema | Faixa grafite, texto à esquerda, pessoas em ladrilhos | Faixa branca, texto à direita e, em palco grafite, a base defasada virando base atualizada |
 | O que você enxerga | Texto rola e o desenho fica preso ao lado | Três cartões lado a lado, cada passo com o seu desenho sempre à vista |
 | Desafios | Título preso à esquerda e lista riscada à direita | Um quadro só, com cinco linhas numeradas: "hoje", seta, "com os dados da IU360" |
 | Soluções | Grade de blocos de tamanhos diferentes | Título preso à esquerda e cinco módulos empilhados à direita, nome e texto juntos |
